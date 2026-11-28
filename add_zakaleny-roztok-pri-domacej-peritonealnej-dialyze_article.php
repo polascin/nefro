@@ -17,7 +17,7 @@ $articles = [[
     'excerpt' => 'Aj jediný zakalený vak môže byť prvým príznakom zápalu pobrušnice. Kedy zavolať do strediska, čo povedať pri telefonáte a prečo si vak ponechať.',
     'content' => <<<'HTML'
 <p><strong>Ak je vypustený roztok zakalený, hneď zavolajte svojmu dialyzačnému tímu, aj keď vás nič nebolí a nemáte horúčku.</strong> Nečakajte na ďalšiu výmenu. Večer, v noci alebo cez víkend použite pohotovostný kontakt svojho strediska.</p>
-<figure><img src="img/zakaleny-roztok-pri-domacej-peritonealnej-dialyze.png" alt="Cez číry roztok vo vaku vľavo vidno tmavú čiaru. Cez zakalený roztok vo vaku vpravo ju nevidno."><figcaption>Po každej výmene si všimnite, či je vypustený roztok číry.</figcaption></figure>
+<figure><img src="img/zakaleny-roztok-pri-domacej-peritonealnej-dialyze-original.png" alt="Cez číry roztok vo vaku vľavo vidno tmavú čiaru. Cez zakalený roztok vo vaku vpravo ju nevidno."><figcaption>Po každej výmene si všimnite, či je vypustený roztok číry.</figcaption></figure>
 <h2>Čo urobiť s prvým zakaleným vakom</h2>
 <p>Vak ponechajte uzavretý. Pri telefonáte povedzte, kedy ste si zákal všimli, či vás bolí brucho, máte horúčku alebo vám je nevoľno. Dialyzačný tím vám povie, kam máte prísť a ako priniesť vak na vyšetrenie.</p>
 <h2>Prečo záleží na čase</h2>
