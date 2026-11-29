@@ -1115,6 +1115,7 @@ if (!function_exists('getWeeklyDigestArticles')) {
         $stmt = $pdo->prepare("SELECT id, title, slug, excerpt, published_at
             FROM articles
             WHERE is_published = 1
+              AND SUBSTR(slug, 1, 13) <> 'minuta-nefro-'
               AND slug NOT IN ('biotin-hemodialyza-parathormon-vitamin-d', 'fosfatove-nahradne-roztoky-crrt')
               AND published_at > :since
               AND published_at <= :until
