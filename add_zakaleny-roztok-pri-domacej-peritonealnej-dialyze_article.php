@@ -8,6 +8,10 @@ if (PHP_SAPI !== 'cli') {
 require_once __DIR__ . '/db_config.php';
 require_once __DIR__ . '/article_publisher.php';
 
+if (!(($pdo ?? null) instanceof PDO)) {
+    throw new RuntimeException('Databázové pripojenie nie je dostupné.');
+}
+
 $articles = [[
     'title' => 'Zakalený roztok pri domácej peritoneálnej dialýze? Zavolajte hneď',
     'slug' => 'zakaleny-roztok-pri-domacej-peritonealnej-dialyze',
