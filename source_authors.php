@@ -25,6 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'hypomagneziemia-regionalna-citratova-antikoagulacia' => ['Francesca Di Mario', 'Giuseppe Regolisti', 'Maria Chiara Pacchiarini', 'Paolo Greco', 'Caterina Maccari', 'Tommaso Di Motta', 'Brenda Menegazzo', 'Enrico Fiaccadori', 'Umberto Maggiore'],
         'trombocyty-pri-ecmo-a-kontinualnej-nahrade-funkcie-obliciek' => ['Jung Uk Woo', 'YoHan Bae', 'Sungsil Yoon', 'Woo Sung Jang', 'Yun Seok Kim', 'Jae Bum Kim', 'Hee Jeong Lee', 'Jonghoon Yoo', 'Kyungsub Song'],
         'fosfatove-nahradne-roztoky-crrt' => ['Lu Jin', 'Zhifeng Zhou', 'Qing Xu', 'Fang Wang', 'Kun Chen', 'Xiaobo Huang', 'Mengchang Yang', 'Faming He', 'Zhiyong Peng', 'Zhanguo Liu', 'Deliang Wen', 'Youli Tang', 'Ping Feng', 'Ling Zhang'],
         'biotin-hemodialyza-parathormon-vitamin-d' => ['Richard A. Plasse', 'Stephen W. Olson', 'Christina M. Yuan', 'Robert Nee'],
