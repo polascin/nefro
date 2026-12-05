@@ -25,6 +25,13 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'drenaz-lozka-transplantovanej-oblicky-reoperacie' => ['Josephine Papet', 'Emilien Seizilles de Mazancourt', 'Fayek Taha', 'Anna Goujon', 'Adrien Beretta', 'Lionel Badet', 'Laure Bettler', 'Cécile Champy', 'Pascal Eschwege', 'Agate Escoffier', 'Arthur Galano', 'Tiphaine Ghesthem', 'Charlotte Joncour', 'Clément Larose', 'Alexandre Lemaire', 'Gautier Marcq', 'Xavier Matillon', 'Adrien Panis', 'Arthur Peyrottes', 'Maxime Pues', 'Philippe De Sousa', 'Gautier Stempfer', 'Marc-Olivier Timsit', 'Marine Uhl', 'Thibaut Waeckel', 'Kevin Kaulanjan', 'Guillaume Defortescu', 'Hugo Dupuis'],
+        'protidostickova-liecba-tromboza-fistuly' => ['Rizky Andhika', 'Indra Wijaya', 'Rizqa Adinda Syakira'],
+        'vzdialene-monitorovanie-detska-peritonealna-dialyza' => ['Ayşe Seda Pınarbaşı', 'Yeşim Özdemir Atikel', 'Beltinge Demircioğlu Kılıç', 'Mehtap Akbalık Kara', 'Aysun Karabay Bayazıt', 'Seha Saygılı', 'Sibel Yel', 'Sevcan A Bakkaloğlu'],
+        'postdilucna-hdf-dosiahnuty-konvekcny-objem' => ['X Wang', 'D K Jiang', 'K Y Li', 'N Zhu', 'L L Yang', 'W Zeng', 'X H Yue', 'Y N Deng', 'Y X Niu', 'X H Liang', 'P Wang'],
+        'finerenon-spironolakton-oblickove-prihody' => ['Ssu-Yu Pan', 'Fan-Yu Chen', 'Szu-Han Chen', 'Yu-Hsuan Lee', 'Chi-Jung Huang', 'Shu-Mei Yang', 'Yun-Yu Chen', 'Hao-Min Cheng'],
+        'finerenon-spironolakton-novovzniknute-srdcove-zlyhavanie' => ['Chih-Ning Chen', 'Chung-An Wang', 'Jui-Yi Chen', 'Vin-Cent Wu'],
+        'grapefruit-expozicia-takrolimu-envarsus' => ['Adekunle Alabi', 'Janice S Kerr', 'Mita Shah', 'Adnan Khan', 'Joseph D Ma', 'Raymond T Suhandynata', 'Jeremiah D Momper', 'Shirley M Tsunoda'],
         'dialyzacne-studie-v-klinickych-odporucaniach' => ['Katherine L Hull', 'Sherna Adenwalla', 'Victoria Cluley', 'Laura Gray', 'Matthew P M Graham-Brown', 'Daniel S March', 'Rahma Said', 'James O Burton'],
         'pleuroperitonealny-unik-peritonealna-dialyza' => ['Vincent Li', 'Matthew J Oliver', 'Massimo Nardone', 'Jiayi Bian', 'Alix Clarke', 'Robert R Quinn'],
         'hypomagneziemia-regionalna-citratova-antikoagulacia' => ['Francesca Di Mario', 'Giuseppe Regolisti', 'Maria Chiara Pacchiarini', 'Paolo Greco', 'Caterina Maccari', 'Tommaso Di Motta', 'Brenda Menegazzo', 'Enrico Fiaccadori', 'Umberto Maggiore'],

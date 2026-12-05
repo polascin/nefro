@@ -1116,7 +1116,7 @@ if (!function_exists('getWeeklyDigestArticles')) {
             FROM articles
             WHERE is_published = 1
               AND SUBSTR(slug, 1, 13) <> 'minuta-nefro-'
-              AND slug NOT IN ('biotin-hemodialyza-parathormon-vitamin-d', 'fosfatove-nahradne-roztoky-crrt', 'hypomagneziemia-regionalna-citratova-antikoagulacia', 'pleuroperitonealny-unik-peritonealna-dialyza', 'dialyzacne-studie-v-klinickych-odporucaniach')
+              AND slug NOT IN ('grapefruit-expozicia-takrolimu-envarsus', 'finerenon-spironolakton-novovzniknute-srdcove-zlyhavanie', 'finerenon-spironolakton-oblickove-prihody', 'postdilucna-hdf-dosiahnuty-konvekcny-objem', 'vzdialene-monitorovanie-detska-peritonealna-dialyza', 'protidostickova-liecba-tromboza-fistuly', 'drenaz-lozka-transplantovanej-oblicky-reoperacie', 'biotin-hemodialyza-parathormon-vitamin-d', 'fosfatove-nahradne-roztoky-crrt', 'hypomagneziemia-regionalna-citratova-antikoagulacia', 'pleuroperitonealny-unik-peritonealna-dialyza', 'dialyzacne-studie-v-klinickych-odporucaniach')
               AND published_at > :since
               AND published_at <= :until
             ORDER BY published_at DESC, id DESC");
