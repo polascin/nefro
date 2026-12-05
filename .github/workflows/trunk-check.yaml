@@ -1,9 +1,8 @@
 ---
 name: Trunk Check
 
-# Continuous quality cez Trunk. Beží na Linux runneri (žiadny WSL problém ako
-# lokálne na Windows). Lokálne git hooky (core.hooksPath=hooks) tým nerušíme —
-# Trunk zámerne nie je v git hookoch, kontroluje sa tu na strane GitHubu.
+# Linuxový runner vykoná celú sadu kontrol Trunku. Lokálny pre-commit
+# spúšťa z tej istej konfigurácie Prettier nad súbormi v indexe Gitu.
 on:
   push:
     branches: [main]
