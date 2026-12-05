@@ -20,7 +20,7 @@ Hotové. HEAD `3cef9245` (tools-only). Runtime `DEPLOY_COMMIT` ostáva
 ## Completed This Session
 
 - [x] `tools/test_crontab_cli_ops.php` (50 PASS) — povinné úlohy v
-  `crontab.example`, OMITNUTÉ sekcia, `.htaccess` `<Files>` deny, CLI guard
+      `crontab.example`, OMITNUTÉ sekcia, `.htaccess` `<Files>` deny, CLI guard
 - [x] Zapísané do `tools/regressions.json` (40 files PASS)
 - [x] Live: `ops_health.php` / `newsletter_worker.php` 403
 - [x] Claim/lease ENUM **nebol**; produkčný crontab **nebol**

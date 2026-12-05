@@ -21,7 +21,7 @@ odložené. PHPStan providers commit `246f0fc8` na main (nekolízia).
 ## Completed This Session
 
 - [x] Rozhodnutia v `state/DECISIONS.md` (cron ÁNO, newsletter sending ÁNO,
-  legal sending NIE)
+      legal sending NIE)
 - [x] `tools/crontab_lib.php`, `render_crontab.php`, `verify_crontab_parity.php`
 - [x] Inštalácia produkčného crontabu + záloha `crontab.nefro.bak.20261103T074351Z`
 - [x] `add_newsletter_sending_status_migration.php` na produkcii

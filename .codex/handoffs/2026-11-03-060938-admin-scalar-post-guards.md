@@ -20,8 +20,8 @@ Admin mutácie bez poľových polí odmietajú `pole[]` riadenou 400.
 ## Completed This Session
 
 - [x] `requestRequireScalarPost` na admin.php, articles, content_notices,
-  discussion, drugs, drugs_review, newsletter, publication_orders, providers,
-  trials, users_notice (+ reauth už z Behu 140)
+      discussion, drugs, drugs_review, newsletter, publication_orders, providers,
+      trials, users_notice (+ reauth už z Behu 140)
 - [x] Providers / notices / orders: skalárne helpers namiesto `trim((string)$_POST)`
 - [x] Wiring asserty v `tools/test_request_input.php` (118 PASS)
 - [x] Regresie 39 PASS; PHPStan 0; deploy + smoke

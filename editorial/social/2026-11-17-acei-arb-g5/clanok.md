@@ -27,13 +27,13 @@ Pri novom nasadení v G5 musí byť zrejmý konkrétny cieľ: kontrola artériov
 
 ## Kedy možno pokračovať a kedy liečbu prehodnotiť
 
-| Situácia | Primeraný postup |
-| --- | --- |
-| Tolerovaná liečba, trvajúca indikácia, stabilný tlak a zvládnuteľná kaliémia | Pokračovanie je spravidla odôvodnené. Samotný prechod do G5 nie je dôvodom na vysadenie. [1, 2] |
-| Významná albuminúria alebo proteinúria pred dialýzou | Posúdiť doterajšiu odpoveď, tlak, kaliémiu, prognózu a konkrétnu registráciu. Nové začatie v G5 vyžaduje individuálne rozhodnutie. [1, 3 až 5] |
-| Symptomatická hypotenzia alebo hyperkaliémia nezvládnuteľná napriek liečbe | Znížiť dávku alebo liečbu prerušiť či ukončiť podľa závažnosti. Akútne nebezpečný stav vyžaduje bezodkladnú liečbu. [1] |
-| Dehydratácia, obehová nestabilita alebo akútne zhoršenie funkcie obličiek | Vyšetriť príčinu, upraviť reverzibilné faktory a individuálne zvážiť dočasné prerušenie. Po stabilizácii určiť, či a kedy liečbu obnoviť. [1, 4, 5] |
-| Uremické ťažkosti pri zlyhaní obličiek | KDIGO pripúšťa redukciu alebo vysadenie s cieľom zmierniť príznaky. Takýto postup nesmie oddialiť potrebné začatie dialýzy. [1] |
+| Situácia                                                                     | Primeraný postup                                                                                                                                    |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tolerovaná liečba, trvajúca indikácia, stabilný tlak a zvládnuteľná kaliémia | Pokračovanie je spravidla odôvodnené. Samotný prechod do G5 nie je dôvodom na vysadenie. [1, 2]                                                     |
+| Významná albuminúria alebo proteinúria pred dialýzou                         | Posúdiť doterajšiu odpoveď, tlak, kaliémiu, prognózu a konkrétnu registráciu. Nové začatie v G5 vyžaduje individuálne rozhodnutie. [1, 3 až 5]      |
+| Symptomatická hypotenzia alebo hyperkaliémia nezvládnuteľná napriek liečbe   | Znížiť dávku alebo liečbu prerušiť či ukončiť podľa závažnosti. Akútne nebezpečný stav vyžaduje bezodkladnú liečbu. [1]                             |
+| Dehydratácia, obehová nestabilita alebo akútne zhoršenie funkcie obličiek    | Vyšetriť príčinu, upraviť reverzibilné faktory a individuálne zvážiť dočasné prerušenie. Po stabilizácii určiť, či a kedy liečbu obnoviť. [1, 4, 5] |
+| Uremické ťažkosti pri zlyhaní obličiek                                       | KDIGO pripúšťa redukciu alebo vysadenie s cieľom zmierniť príznaky. Takýto postup nesmie oddialiť potrebné začatie dialýzy. [1]                     |
 
 Pokles filtrácie po začatí ACEI/ARB môže súvisieť so zmenou glomerulovej hemodynamiky a nemusí znamenať štruktúrne poškodenie obličiek. KDIGO uvádza vzostup kreatinínu o viac než 30 % počas štyroch týždňov po začatí alebo zvýšení dávky ako hranicu na prehodnotenie pokračovania. Treba hľadať hypovolémiu, interakcie vrátane nesteroidových protizápalových liekov a stenózu renálnych artérií. Hranica sa týka časovej súvislosti so zmenou liečby, nie akéhokoľvek neskoršieho vzostupu kreatinínu. Pokles eGFR o 30 % nie je matematicky totožný so vzostupom kreatinínu o 30 %; KDIGO tieto ukazovatele používa v odlišných častiach dokumentu. [1]
 
