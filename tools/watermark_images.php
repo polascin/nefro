@@ -50,6 +50,13 @@ const MANIFEST_REL   = 'tools/.watermark-manifest.json';
 
 // Značkové/UI assety, ktoré sa NEvodoznakujú (regex na basename, bez prípony).
 const DENY_PATTERNS = [
+    '/^grapefruit-expozicia-takrolimu-envarsus$/i',
+    '/^finerenon-spironolakton-novovzniknute-srdcove-zlyhavanie$/i',
+    '/^finerenon-spironolakton-oblickove-prihody$/i',
+    '/^postdilucna-hdf-dosiahnuty-konvekcny-objem$/i',
+    '/^vzdialene-monitorovanie-detska-peritonealna-dialyza$/i',
+    '/^protidostickova-liecba-tromboza-fistuly$/i',
+    '/^drenaz-lozka-transplantovanej-oblicky-reoperacie$/i',
     '/^zakaleny-roztok-pri-domacej-peritonealnej-dialyze-original$/i',
     '/^naltrexon-bupropion-obezita-ckd$/i', // ilustrácia článku má zostať bez textu
     '/^nps(-.*)?$/i',                // nps.png, nps-logo, nps-abstract
