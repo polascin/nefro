@@ -20,7 +20,7 @@ Claim/lease ENUM **nebol**.
 ## Completed This Session
 
 - [x] `requestRequireScalarPost` na discussion, content_report, verify_email,
-  provider_namietka, newsletter_subscribe, logout
+      provider_namietka, newsletter_subscribe, logout
 - [x] profile delete_account: rovnaký guard ako úprava profilu
 - [x] skalárne helpers namiesto `trim((string)$_POST)` kde treba
 - [x] wiring 125 PASS; regresie 39; deploy + smoke

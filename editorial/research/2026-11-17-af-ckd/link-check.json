@@ -1,8 +1,5 @@
 [
-  [
-    "https://doi.org/10.1093/ndt/gfag263",
-    "HTTP Error 403: Forbidden"
-  ],
+  ["https://doi.org/10.1093/ndt/gfag263", "HTTP Error 403: Forbidden"],
   [
     "https://pubmed.ncbi.nlm.nih.gov/43024348/",
     203,
@@ -18,19 +15,13 @@
     203,
     "https://pubmed.ncbi.nlm.nih.gov/38490803/"
   ],
-  [
-    "https://doi.org/10.1093/eurheartj/ehag098",
-    "HTTP Error 403: Forbidden"
-  ],
+  ["https://doi.org/10.1093/eurheartj/ehag098", "HTTP Error 403: Forbidden"],
   [
     "https://pubmed.ncbi.nlm.nih.gov/42661426/",
     203,
     "https://pubmed.ncbi.nlm.nih.gov/42661426/"
   ],
-  [
-    "https://doi.org/10.1093/eurheartj/ehae176",
-    "HTTP Error 403: Forbidden"
-  ],
+  ["https://doi.org/10.1093/eurheartj/ehae176", "HTTP Error 403: Forbidden"],
   [
     "https://pubmed.ncbi.nlm.nih.gov/39210723/",
     203,
@@ -69,19 +60,13 @@
     203,
     "https://pubmed.ncbi.nlm.nih.gov/39495569/"
   ],
-  [
-    "https://doi.org/10.1056/NEJMoa2407105",
-    "HTTP Error 403: Forbidden"
-  ],
+  ["https://doi.org/10.1056/NEJMoa2407105", "HTTP Error 403: Forbidden"],
   [
     "https://pubmed.ncbi.nlm.nih.gov/39225267/",
     203,
     "https://pubmed.ncbi.nlm.nih.gov/39225267/"
   ],
-  [
-    "https://doi.org/10.1056/NEJMoa2513310",
-    "HTTP Error 403: Forbidden"
-  ],
+  ["https://doi.org/10.1056/NEJMoa2513310", "HTTP Error 403: Forbidden"],
   [
     "https://pubmed.ncbi.nlm.nih.gov/41849741/",
     203,
