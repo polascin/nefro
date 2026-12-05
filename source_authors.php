@@ -25,6 +25,20 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'riziko-zlyhania-obliciek-trojrocny-model' => ['Michele Provenzano', 'Sok Cin Tye', 'Giulia Capitoli', 'Lilio Hu', 'Tamas Szili-Torok', 'Martin H De Borst', 'Roberta Arena', 'Rosita Greco', 'Chiara Ruotolo', 'Carlo Garofalo', 'Silvio Borrelli', 'Roberto Minutolo', 'Gianluigi Zaza', 'Luca De Nicola'],
+        'senzor-glukozy-peritonealna-dialyza-ikodextrin' => ['Gerry George Mathew'],
+        'umela-inteligencia-predikcia-progresie-choroby-obliciek' => ['Alberto Arrigoni', 'Matteo Suardi', 'Andrea Remuzzi', 'Anna Caroli'],
+        'telitacicept-protilatkami-sprostredkovana-rejekcia' => ['Qianqian Ye', 'Bisong Zhu', 'Changhao Huang', 'Bo Yang', 'Lielin Wu', 'Peng Jin', 'Wei Lin', 'Weiyuan Wang', 'Meng Meng', 'Xiang Ding'],
+        'polycysticke-oblicky-objem-sonografia-ct' => ['Satomi Omotehara', 'Takahito Iwai', 'Mutsumi Nishida', 'Fumihiko Hattanda', 'Saori Nishio', 'Yusuke Kudo', 'Naoki Yamashita', 'Takanori Teshima'],
+        'tonzilitida-a-riziko-iga-nefropatie' => ['Jong Seung Kim', 'Ji Won Yang', 'Min Gu Kang', 'Jae Seok Jeong', 'Seong Jun Yang', 'Dong Il Choi', 'Hyun Lee', 'Yeon Seok You'],
+        'sarkoidoza-granulomatozna-nefritida-dialyza' => ['Ning Ding', 'Jie Zhang', 'Yumei Qiu', 'Yi Fang', 'Weichun He'],
+        'revaskularizacia-ohrozena-koncatina-dialyza' => ['Zongtai Li', 'Lefan Hu', 'Yongquan Gu'],
+        'fragmentovany-qrs-hemodialyza-kardiovaskularne-prihody' => ['Günkut Arslan', 'Mehmet Ası Oktan', 'Cihan Heybeli', 'Dayimi Kaya', 'Ahmet Aykut Sifil'],
+        'anca-vaskulitidy-statisticka-krehkost-studii' => ['Vanja Ivković', 'Annette Bruchfeld', 'Lauren Floyd', 'Sarah Soyeon Oh', 'Peong Gang Park', 'Kate I Stevens', 'Jae Il Shin', 'Andreas Kronbichler'],
+        'albuminuria-serove-bielkoviny-diabetes-oblickove-prihody' => ['Balamurugan Tangiisuran', 'Sok Cin Tye', 'Hetal Shah', 'Andrzej Galecki', 'James P Lash', 'Tom H Greene', 'Andrzej S Krolewski', 'Alessandro Doria'],
+        'dapagliflozin-zapalove-biomarkery-dapa-ckd' => ['Erik Moedt', 'Hiddo J L Heerspink', 'Pam Gottschal', 'Peter J Greasley', 'Marc S Sabatine', 'Peter Rossing', 'David C Wheeler', 'Stephan J L Bakker', 'Steven G Coca'],
+        'zivy-darca-adaptacia-filtracie-velkost-prijemcu' => ['Brian J Nankivell', 'Andrew F P Chicco', 'Meena Shingde', 'Harry Robertson', 'Jennifer Li', 'Simon M Gruenewald'],
+        'obavy-z-pohybu-domaca-peritonealna-dialyza' => ['Aimin Qiao', 'Yan Wang', 'Yuanyuan Zhang', 'Guanglei Chen', 'Haihua Bu', 'Zhihao Zhang', 'Yaping Cai', 'Kaifu Zheng'],
         'albuminuria-uacr-workshop-nkf-impact' => ['Hiddo J L Heerspink', 'Lesley Inker', 'Niels Jongs', 'Sean J Barbour', 'Jonathan Barratt', 'J M Beernink', 'Morgan Grams', 'Bengt Fellstrom', 'Kei Fukami', 'William G Herrington', 'W Greg Miller', 'Peter Rossing', 'Joseph Vassalotti', 'Kerry Willis', 'Ron Gansevoort'],
         'prijem-soli-bq123-proteinuria' => ['Dan Pugh', 'Gavin B Chapman', 'Victoria James', 'Alexandra Armstrong', 'Fiona A Chapman', 'Vanessa Melville', 'Lorraine Bruce', 'Jane Goddard', 'David J Webb', 'Matthew A Bailey', 'Neeraj Dhaun'],
         'priechodnost-fistuly-a-stepu-sietova-metaanalyza' => ['Yiwei Shang', 'Danna Zheng', 'Ran He', 'Qikai Luo', 'Shaoting Wang', 'Yourou Zhou', 'Weiye Lin', 'Qing He', 'Juan Jin', 'Qiang He'],
