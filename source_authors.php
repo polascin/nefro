@@ -25,6 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'standardizovana-umrtnost-porovnanie-dialyzacnych-stredisk' => ['Kalli G Koukounas', 'Louis Boyang', 'Christopher H Schmid', 'Rachel E Patzer', 'Adam S Wilk', 'Kelsey M Drewry', 'Rajnish Mehrotra', 'Maricruz Rivera-Hernandez', 'David J Meyers', 'Daeho Kim', 'Ankur D Shah', 'Amal N Trivedi'],
         'posudenie-sebestacnosti-volba-peritonealnej-dialyzy' => ['Jifang Lu', 'Yin Zhou', 'Shiqing Pang', 'Ruohan Lai', 'Xinyu Su', 'Wei Fang', 'Leyi Gu', 'Zhaohui Ni', 'Jiaying Huang', 'Jiangzi Yuan', 'Liang Ying', 'Na Jiang'],
         'b-flow-stenoza-fistuly-pred-angioplastikou' => ['Yayun Ji', 'Chao Wang', 'Binyu Zhang', 'Siyuan Mi', 'Li Xu', 'Tianqi Wang', 'Lujie Meng', 'Cui Pu', 'Jianqiang Fang'],
         'nutricne-riziko-albumin-peritonealna-dialyza' => ['Kazuhiro Okamura', 'Shunsuke Yamada', 'Shoji Tsuneyoshi', 'Tomoya Hamashoji', 'Kazuhiko Tsuruya', 'Tetsuro Ago', 'Toshiaki Nakano'],
