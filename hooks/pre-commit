@@ -21,6 +21,8 @@ if ! git diff --cached --check; then
 	exit 1
 fi
 
+bash hooks/check-editorial-format.sh || exit 1
+
 if command -v php >/dev/null 2>&1; then
 	php_files=$(git diff --cached --name-only --diff-filter=ACM -- '*.php')
 	if [ -n "$php_files" ]; then

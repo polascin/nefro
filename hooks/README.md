@@ -23,7 +23,8 @@ Výsledok musí byť `hooks`.
 ## Priebeh commitu
 
 1. `pre-commit` spustí sken tajomstiev (ggshield), `git diff --cached --check`,
-   PHP syntax lint staged súborov, vodoznak a konverziu nových PNG na WebP.
+   kontrolu formátu redakčných súborov, PHP syntax lint staged súborov, vodoznak
+   a konverziu nových PNG na WebP.
 1. `post-commit` na vetve `main` zavolá `deploy.sh`. Báza nasadenia je commit,
    na ktorom stojí produkcia (`deploy.sh --remote-commit`), takže sa dobehne aj
    skorší nenasadený rozdiel.
@@ -153,4 +154,13 @@ pozri `tools/crontab.example`), vrátane verejných stránok. Workflow
 
 Trunk git-hook actions musia zostať vypnuté. Trunk podľa svojej dokumentácie pri
 zapnutej action s Git triggerom automaticky preberie správu `core.hooksPath`, čím
-by obišiel projektový deploy. Trunk kontroly sa spúšťajú ručne (`trunk check`).
+by obišiel projektový deploy. Celú sadu spúšťa GitHub pri odoslaní zmien na
+`main`, pri pull requeste a vo fronte zlučovania.
+
+Pri commite kontroluje `bash hooks/check-editorial-format.sh` súbory HTML a
+Markdown v priečinku `editorial/` a v koreni repozitára. Rešpektuje výnimky
+pre publikačné návody a audity uvedené v `.trunk/trunk.yaml`. Prettier číta
+obsah pripravený na commit priamo z indexu Git. Výsledok vypíše do terminálu.
+Potrebuje Node.js s nástrojom `npx`, ktorý pri prvom použití stiahne verziu
+Prettier určenú konfiguráciou Trunku. Pri chybe hook zastaví commit a vypíše
+príkaz na opravu. Po úprave treba súbor znova pridať do indexu.
