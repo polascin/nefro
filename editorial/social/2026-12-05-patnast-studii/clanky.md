@@ -1,0 +1,19 @@
+# Zverejnené články a produkčné PDF
+
+Pätnásť článkov pokrýva pätnásť zdrojov. Článok o monotypových depozitoch bol zverejnený súbežne pod existujúcim slugom.
+
+- [Trojročné riziko zlyhania obličiek v nefrologickej ambulancii](https://nefro.polascin.net/article.php?slug=riziko-zlyhania-obliciek-trojrocny-model) · [PDF](../../../pdf/riziko-zlyhania-obliciek-trojrocny-model.pdf)
+- [Kontinuálne monitorovanie glukózy pri peritoneálnej dialýze a hranice presnosti senzora](https://nefro.polascin.net/article.php?slug=senzor-glukozy-peritonealna-dialyza-ikodextrin) · [PDF](../../../pdf/senzor-glukozy-peritonealna-dialyza-ikodextrin.pdf)
+- [Ako sa overujú modely umelej inteligencie na predpovedanie progresie chronickej choroby obličiek](https://nefro.polascin.net/article.php?slug=umela-inteligencia-predikcia-progresie-choroby-obliciek) · [PDF](../../../pdf/umela-inteligencia-predikcia-progresie-choroby-obliciek.pdf)
+- [Telitacicept pri protilátkami sprostredkovanej rejekcii transplantovanej obličky](https://nefro.polascin.net/article.php?slug=telitacicept-protilatkami-sprostredkovana-rejekcia) · [PDF](../../../pdf/telitacicept-protilatkami-sprostredkovana-rejekcia.pdf)
+- [Meranie objemu polycystických obličiek ultrazvukom a počítačovou tomografiou](https://nefro.polascin.net/article.php?slug=polycysticke-oblicky-objem-sonografia-ct) · [PDF](../../../pdf/polycysticke-oblicky-objem-sonografia-ct.pdf)
+- [Opakovaná a chronická tonzilitída vo vzťahu k výskytu IgA nefropatie](https://nefro.polascin.net/article.php?slug=tonzilitida-a-riziko-iga-nefropatie) · [PDF](../../../pdf/tonzilitida-a-riziko-iga-nefropatie.pdf)
+- [Granulomatózna intersticiálna nefritída pri pravdepodobnej sarkoidóze](https://nefro.polascin.net/article.php?slug=sarkoidoza-granulomatozna-nefritida-dialyza) · [PDF](../../../pdf/sarkoidoza-granulomatozna-nefritida-dialyza.pdf)
+- [Výber revaskularizácie pri chronickej ischémii ohrozujúcej končatinu u dialyzovaných pacientov](https://nefro.polascin.net/article.php?slug=revaskularizacia-ohrozena-koncatina-dialyza) · [PDF](../../../pdf/revaskularizacia-ohrozena-koncatina-dialyza.pdf)
+- [Fragmentovaný komplex QRS a kardiovaskulárne príhody pri hemodialýze](https://nefro.polascin.net/article.php?slug=fragmentovany-qrs-hemodialyza-kardiovaskularne-prihody) · [PDF](../../../pdf/fragmentovany-qrs-hemodialyza-kardiovaskularne-prihody.pdf)
+- [Štatistická krehkosť výsledkov randomizovaných štúdií pri vaskulitídach asociovaných s ANCA](https://nefro.polascin.net/article.php?slug=anca-vaskulitidy-statisticka-krehkost-studii) · [PDF](../../../pdf/anca-vaskulitidy-statisticka-krehkost-studii.pdf)
+- [Albuminúria a prognostický význam sérových bielkovín pri diabete 2. typu](https://nefro.polascin.net/article.php?slug=albuminuria-serove-bielkoviny-diabetes-oblickove-prihody) · [PDF](../../../pdf/albuminuria-serove-bielkoviny-diabetes-oblickove-prihody.pdf)
+- [Zmeny zápalových biomarkerov počas liečby dapagliflozínom v štúdii DAPA-CKD](https://nefro.polascin.net/article.php?slug=dapagliflozin-zapalove-biomarkery-dapa-ckd) · [PDF](../../../pdf/dapagliflozin-zapalove-biomarkery-dapa-ckd.pdf)
+- [Monotypové depozity pri PGNMID. Čo možno z biopsie usúdiť o pôvode imunoglobulínu?](https://nefro.polascin.net/article.php?slug=pgnmid-monotypove-depozita-navrh-klasifikacie) · [PDF](../../../pdf/pgnmid-monotypove-depozita-navrh-klasifikacie.pdf)
+- [Ako sa filtrácia obličky od živého darcu prispôsobuje príjemcovi](https://nefro.polascin.net/article.php?slug=zivy-darca-adaptacia-filtracie-velkost-prijemcu) · [PDF](../../../pdf/zivy-darca-adaptacia-filtracie-velkost-prijemcu.pdf)
+- [Obavy z pohybu pri domácej peritoneálnej dialýze](https://nefro.polascin.net/article.php?slug=obavy-z-pohybu-domaca-peritonealna-dialyza) · [PDF](../../../pdf/obavy-z-pohybu-domaca-peritonealna-dialyza.pdf)
