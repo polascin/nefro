@@ -20,7 +20,7 @@ Auth a newsletter POST endpointy odmietajú poľové parametre riadenou 400.
 ## Completed This Session
 
 - [x] `requestRequireScalarPost` na login, forgot/reset, resend, confirm deletion,
-  admin_reauth, newsletter_verify_sub, newsletter_unsubscribe
+      admin_reauth, newsletter_verify_sub, newsletter_unsubscribe
 - [x] Heslá v reset/admin_reauth cez `requestScalarString(..., trim=false)`
 - [x] Unsubscribe/verify tokeny cez skalárne helpers
 - [x] Wiring asserty v `tools/test_request_input.php` (107 PASS)

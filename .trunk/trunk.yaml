@@ -1,5 +1,5 @@
 ---
-# Trunk beží vo WSL2 a pokrýva ne-PHP súbory. PHP kvalitu riešia PHAR nástroje
+# Trunk pokrýva ne-PHP súbory. PHP kvalitu riešia PHAR nástroje
 # cez tools/quality.ps1. Projektové Git hooky spravuje core.hooksPath=hooks;
 # nezapínaj Trunk actions s git_hooks triggerom, pretože by túto cestu prepísali.
 version: 0.1

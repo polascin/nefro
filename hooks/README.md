@@ -23,7 +23,7 @@ Výsledok musí byť `hooks`.
 ## Priebeh commitu
 
 1. `pre-commit` spustí sken tajomstiev (ggshield), `git diff --cached --check`,
-   kontrolu formátu redakčných súborov, PHP syntax lint staged súborov, vodoznak
+   kontrolu formátu súborov cez Prettier, PHP syntax lint staged súborov, vodoznak
    a konverziu nových PNG na WebP.
 1. `post-commit` na vetve `main` zavolá `deploy.sh`. Báza nasadenia je commit,
    na ktorom stojí produkcia (`deploy.sh --remote-commit`), takže sa dobehne aj
@@ -157,10 +157,11 @@ zapnutej action s Git triggerom automaticky preberie správu `core.hooksPath`, �
 by obišiel projektový deploy. Celú sadu spúšťa GitHub pri odoslaní zmien na
 `main`, pri pull requeste a vo fronte zlučovania.
 
-Pri commite kontroluje `bash hooks/check-editorial-format.sh` súbory HTML a
-Markdown v priečinku `editorial/` a v koreni repozitára. Rešpektuje výnimky
-pre publikačné návody a audity uvedené v `.trunk/trunk.yaml`. Prettier číta
-obsah pripravený na commit priamo z indexu Git. Výsledok vypíše do terminálu.
-Potrebuje Node.js s nástrojom `npx`, ktorý pri prvom použití stiahne verziu
-Prettier určenú konfiguráciou Trunku. Pri chybe hook zastaví commit a vypíše
-príkaz na opravu. Po úprave treba súbor znova pridať do indexu.
+Pri commite spúšťa `bash hooks/check-staged-prettier.sh` kontrolu Prettieru nad
+zmenami v indexe Gitu. O type súboru, verzii Prettieru a výnimkách rozhoduje
+Trunk podľa `.trunk/trunk.yaml` a pripnutého pluginu. Platia aj výnimky pluginu,
+napríklad pre `package-lock.json`. Ak je v indexe iba časť úprav konfigurácie
+Trunku, hook použije dočasnú lokálnu kópiu s pravidlami z indexu.
+Výsledok vypíše do terminálu. Pri chybe
+formátovania zastaví commit. Uvedený súbor možno opraviť príkazom
+`trunk fmt cesta/k/suboru` a opravené zmeny znova pridať do indexu.

@@ -297,11 +297,7 @@
         "https://www.bmj.com/lookup/doi/10.1136/bmj.d4366",
         "Just a moment..."
       ],
-      [
-        403,
-        "https://www.bmj.com/content/343/bmj.d4366",
-        "Just a moment..."
-      ]
+      [403, "https://www.bmj.com/content/343/bmj.d4366", "Just a moment..."]
     ],
     "correction": []
   },
@@ -350,37 +346,15 @@
         "http://jama.jamanetwork.com/article.aspx?doi=10.1001/jama.299.18.2164",
         ""
       ],
-      [
-        403,
-        "https://jamanetwork.com/journals/jama/fullarticle/181897",
-        ""
-      ]
+      [403, "https://jamanetwork.com/journals/jama/fullarticle/181897", ""]
     ],
     "correction": [
-      [
-        "CommentIn",
-        "18477790"
-      ],
-      [
-        "CommentIn",
-        "18665140"
-      ],
-      [
-        "CommentIn",
-        "18840830"
-      ],
-      [
-        "CommentIn",
-        "18840831"
-      ],
-      [
-        "CommentIn",
-        "18840832"
-      ],
-      [
-        "CommentIn",
-        "18971012"
-      ]
+      ["CommentIn", "18477790"],
+      ["CommentIn", "18665140"],
+      ["CommentIn", "18840830"],
+      ["CommentIn", "18840831"],
+      ["CommentIn", "18840832"],
+      ["CommentIn", "18971012"]
     ]
   },
   "38388102": {
@@ -416,14 +390,8 @@
       ]
     ],
     "correction": [
-      [
-        "ErratumIn",
-        "38739061"
-      ],
-      [
-        "ErratumIn",
-        "39848754"
-      ]
+      ["ErratumIn", "38739061"],
+      ["ErratumIn", "39848754"]
     ]
   },
   "41005569": {

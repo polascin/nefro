@@ -62,40 +62,26 @@ volania SMTP: prvé potvrdenie úhrady odošle jednu správu, opakované potvrde
 žiadnu ďalšiu a samostatné opätovné dodanie jednu ďalšiu. Pridané druhé volanie
 `sendPublicationOrderDeliveryEmail()` pri prvom potvrdení musí test odmietnuť.
 
-## Trunk (len vo WSL)
+## Trunk a lokálna kontrola Prettieru
 
-V repe je `.trunk/trunk.yaml` pre Gitleaks, Prettier, Markdownlint,
-ShellCheck/Shfmt, Yamllint a Taplo. **Trunk NEBEŽÍ natívne na Windows**
-(`Failed to resolve Windows dependencies`), preto sa spúšťa vo **WSL2**:
+Projekt používa verziu Trunku pripnutú v `.trunk/trunk.yaml`. Na Windows spúšťa
+Git Bash natívny launcher `trunk`. Ak ho v ceste PATH ešte nemáš, s nainštalovaným
+Node.js ho pridáš príkazom `npm install --global @trunkio/launcher`. Verziu over
+v repozitári príkazom `trunk --version`.
 
-```powershell
-# raz: nainštaluj WSL2 + Ubuntu (PowerShell ako admin), reštart ak treba
-wsl --install -d Ubuntu
-```
+Projektové hooky zapneš príkazom `pwsh -File .\hooks\install.ps1`. Pri commite
+hook skontroluje formát zmenených súborov pripravených v indexe. Rovnakú kontrolu
+spustíš ručne cez `bash hooks/check-staged-prettier.sh`. Podrobnosti sú v
+[návode k hookom](../hooks/README.md#trunk).
 
-```bash
-# v Ubuntu termináli (WSL):
-curl https://get.trunk.io -fsSL | bash      # raz: inštalácia Trunku
-cd /mnt/d/Dev/nefro
-trunk upgrade --dry-run  # skontroluje aktualizácie bez zmeny configu
-trunk check --all        # plný sken; bez --all len zmenené súbory
-trunk fmt --all          # formátovanie podporovaných súborov
-```
+Inštalátor používa verzované hooky v priečinku `hooks/`. Podrobnosti o lokálnych
+nastaveniach Gitu sú v `hooks/install.ps1`. Konce riadkov určuje `.gitattributes`.
+Ak Trunk ohlási „single player mode“ pre už verzovanú konfiguráciu, príkaz
+`trunk config share` odstráni jej lokálne ignorovanie.
 
-- **PHP kvalita:** natívne na Windowse funguje `quality.ps1` / PHAR (vyššie).
-- **Git hooky:** `pwsh -File .\hooks\install.ps1` nastaví verzovaný adresár
-  `hooks/`. Trunk actions s Git hook triggerom musia zostať vypnuté, aby
-  neprepísali projektový pre-commit, push a SFTP deploy.
-- **Spoločný index Windows/WSL:** pred prvým behom spusti na Windowse
-  `pwsh -File .\hooks\install.ps1`. Inštalátor zjednotí `core.autocrlf=true`,
-  nastaví `core.checkStat=minimal`, `core.trustctime=false` a `core.fsmonitor=false`.
-  Tým sa obmedzí opakované čítanie nezmenených súborov pri striedaní oboch Gitov.
-  Nastavenia platia iba pre tento checkout. `.gitattributes` určuje LF pre shell skripty
-  aj Markdown, YAML, JSON a TOML, aby Prettier lokálne videl rovnaké súbory ako v CI.
-  Ak Trunk hlási „single player mode“ alebo ignoruje `.trunk/trunk.yaml`, spusti
-  `trunk config share`. Odstráni staré lokálne ignorovanie už verzovanej konfigurácie.
-- **Pozn. (výkon/EOL):** repo na `/mnt/d/...` je vo WSL pomalšie (9p FS); pri `trunk fmt`
-  sleduj prípadný CRLF↔LF šum (git má `autocrlf`).
+Celú sadu nakonfigurovaných nástrojov spustíš príkazom `trunk check --all`
+na platforme, ktorá podporuje všetky jej závislosti. Na kontrolu PHP slúži
+`quality.ps1` a nástroje PHAR uvedené vyššie.
 
 ## Izolované regresie a integračné CI
 

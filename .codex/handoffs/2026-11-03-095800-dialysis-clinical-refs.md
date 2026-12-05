@@ -4,7 +4,7 @@
 
 - Generated At: 2026-11-03T09:58:00+01:00
 - Project Root: D:\Dev
-efro (worktree .claude/worktrees/loop-dev-audit-1ec33b)
+  efro (worktree .claude/worktrees/loop-dev-audit-1ec33b)
 - Git Branch: main (merge z claude/loop-dev-audit-1ec33b)
 - Head Commit: 9a1861e7
 
