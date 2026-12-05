@@ -25,6 +25,14 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'olej-v-stredomorskej-strave-a-uzivanie-nalacno' => ['Sahar Dadkhah Tehrani', 'Amirhossein Ramezani Ahmadi', 'Narges Sadeghi', 'Mahdi Keshani'],
+        'rezistentna-hypertenzia-retencia-sodika-pathway-2' => ['Bryan Williams', 'Thomas M MacDonald', 'Steve V Morant', 'David J Webb', 'Peter Sever', 'Gordon T McInnes', 'Ian Ford', 'J Kennedy Cruickshank', 'Mark J Caulfield', 'Sandosh Padmanabhan', 'Isla S Mackenzie', 'Jackie Salsbury', 'Morris J Brown', 'British Hypertension Society programme of Prevention And Treatment of Hypertension With Algorithm based Therapy (PATHWAY) Study Group'],
+        'vzostup-kreatininu-imunitne-kontrolne-body' => ['Sree Manasa Puttamreddy', 'Yumna Khalid', 'Ketki Tendulkar', 'Apar Kishor Ganti'],
+        'mykofenolat-zavazna-iga-nefropatia-spanielska-kohorta' => ['Efrain Tatis', 'Sara Nuñez-Delgado', 'Federico Yandian', 'Juan León Román', 'Marina López', 'Sheila Bermejo', 'Irene Agraz', 'Natalia Ramos', 'María Alejandra Gabaldón', 'Laia Sans', 'Tiffany Alvarez', 'Ehimy Suárez Barajas', 'Oriol Bestard', 'María José Soler'],
+        'meranie-visceralneho-tuku-opakovane-vysetrenia' => ['A A Olenick', 'E L Melanson', 'P Shanbhag', 'M H Mahi', 'W M Kohrt'],
+        'afaticke-zachvaty-hyponatriemia-encefalitida-lgi1' => ['Aima Hameed', 'Jyotsna Kakarla', 'Siddhi A Gaunekar', 'Akshayaa K Aggarawal', 'Ajmal Raoof'],
+        'neumyselny-ubytok-hmotnosti-onkologicka-diagnoza' => ['Brian D Nicholson', 'Pradeep Virdee', 'Paul Aveyard', 'Sarah J Price', 'F D Richard Hobbs', 'Constantinos Koshiaris', 'Willie Hamilton'],
+        'robin-citrat-predilucna-hemodiafiltracia-krvacanie' => ['Olivier Moranne', 'Marion Gerbal', 'Sihame Chkair', 'Sylvain Cariou', 'Julien Prouvot', 'Pascal Reboul', 'Emilie Pambrun', 'Thierry Chevallier', 'Zihad Messikh'],
         'drenaz-lozka-transplantovanej-oblicky-reoperacie' => ['Josephine Papet', 'Emilien Seizilles de Mazancourt', 'Fayek Taha', 'Anna Goujon', 'Adrien Beretta', 'Lionel Badet', 'Laure Bettler', 'Cécile Champy', 'Pascal Eschwege', 'Agate Escoffier', 'Arthur Galano', 'Tiphaine Ghesthem', 'Charlotte Joncour', 'Clément Larose', 'Alexandre Lemaire', 'Gautier Marcq', 'Xavier Matillon', 'Adrien Panis', 'Arthur Peyrottes', 'Maxime Pues', 'Philippe De Sousa', 'Gautier Stempfer', 'Marc-Olivier Timsit', 'Marine Uhl', 'Thibaut Waeckel', 'Kevin Kaulanjan', 'Guillaume Defortescu', 'Hugo Dupuis'],
         'protidostickova-liecba-tromboza-fistuly' => ['Rizky Andhika', 'Indra Wijaya', 'Rizqa Adinda Syakira'],
         'vzdialene-monitorovanie-detska-peritonealna-dialyza' => ['Ayşe Seda Pınarbaşı', 'Yeşim Özdemir Atikel', 'Beltinge Demircioğlu Kılıç', 'Mehtap Akbalık Kara', 'Aysun Karabay Bayazıt', 'Seha Saygılı', 'Sibel Yel', 'Sevcan A Bakkaloğlu'],

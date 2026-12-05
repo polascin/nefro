@@ -57,6 +57,14 @@ const DENY_PATTERNS = [
     '/^vzdialene-monitorovanie-detska-peritonealna-dialyza$/i',
     '/^protidostickova-liecba-tromboza-fistuly$/i',
     '/^drenaz-lozka-transplantovanej-oblicky-reoperacie$/i',
+    '/^olej-v-stredomorskej-strave-a-uzivanie-nalacno$/i',
+    '/^rezistentna-hypertenzia-retencia-sodika-pathway-2$/i',
+    '/^vzostup-kreatininu-imunitne-kontrolne-body$/i',
+    '/^mykofenolat-zavazna-iga-nefropatia-spanielska-kohorta$/i',
+    '/^meranie-visceralneho-tuku-opakovane-vysetrenia$/i',
+    '/^afaticke-zachvaty-hyponatriemia-encefalitida-lgi1$/i',
+    '/^neumyselny-ubytok-hmotnosti-onkologicka-diagnoza$/i',
+    '/^robin-citrat-predilucna-hemodiafiltracia-krvacanie$/i',
     '/^zakaleny-roztok-pri-domacej-peritonealnej-dialyze-original$/i',
     '/^naltrexon-bupropion-obezita-ckd$/i', // ilustrácia článku má zostať bez textu
     '/^nps(-.*)?$/i',                // nps.png, nps-logo, nps-abstract
