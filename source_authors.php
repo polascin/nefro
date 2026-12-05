@@ -25,6 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'dialyzacne-studie-v-klinickych-odporucaniach' => ['Katherine L Hull', 'Sherna Adenwalla', 'Victoria Cluley', 'Laura Gray', 'Matthew P M Graham-Brown', 'Daniel S March', 'Rahma Said', 'James O Burton'],
         'pleuroperitonealny-unik-peritonealna-dialyza' => ['Vincent Li', 'Matthew J Oliver', 'Massimo Nardone', 'Jiayi Bian', 'Alix Clarke', 'Robert R Quinn'],
         'hypomagneziemia-regionalna-citratova-antikoagulacia' => ['Francesca Di Mario', 'Giuseppe Regolisti', 'Maria Chiara Pacchiarini', 'Paolo Greco', 'Caterina Maccari', 'Tommaso Di Motta', 'Brenda Menegazzo', 'Enrico Fiaccadori', 'Umberto Maggiore'],
         'trombocyty-pri-ecmo-a-kontinualnej-nahrade-funkcie-obliciek' => ['Jung Uk Woo', 'YoHan Bae', 'Sungsil Yoon', 'Woo Sung Jang', 'Yun Seok Kim', 'Jae Bum Kim', 'Hee Jeong Lee', 'Jonghoon Yoo', 'Kyungsub Song'],
