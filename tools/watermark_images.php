@@ -50,6 +50,11 @@ const MANIFEST_REL   = 'tools/.watermark-manifest.json';
 
 // Značkové/UI assety, ktoré sa NEvodoznakujú (regex na basename, bez prípony).
 const DENY_PATTERNS = [
+    '/^albuminuria-uacr-workshop-nkf-impact$/i',
+    '/^prijem-soli-bq123-proteinuria$/i',
+    '/^priechodnost-fistuly-a-stepu-sietova-metaanalyza$/i',
+    '/^zavazny-relaps-anca-vaskulitidy-a-zlyhanie-obliciek$/i',
+    '/^pgnmid-monotypove-depozita-navrh-klasifikacie$/i',
     '/^grapefruit-expozicia-takrolimu-envarsus$/i',
     '/^finerenon-spironolakton-novovzniknute-srdcove-zlyhavanie$/i',
     '/^finerenon-spironolakton-oblickove-prihody$/i',
