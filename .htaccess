@@ -274,6 +274,12 @@ ServerSignature Off
 <Files "provider_notice_worker.php">
     Require all denied
 </Files>
+<Files "article_illustration.php">
+    Require all denied
+</Files>
+<Files "add_zakaleny-roztok-pri-domacej-peritonealnej-dialyze_article.php">
+    Require all denied
+</Files>
 
 # Migrácie a seed skripty partner_providers — CLI cez SSH (prípadne admin
 # guard v kóde ako druhá vrstva). Priamy webový prístup je zakázaný.
