@@ -28,6 +28,8 @@ Disallow: /admin_reauth.php
 Disallow: /admin_users_notice.php
 Disallow: /admin_publication_orders.php
 Disallow: /query_article.php
+Disallow: /article_illustration.php
+Disallow: /add_zakaleny-roztok-pri-domacej-peritonealnej-dialyze_article.php
 Disallow: /setup_db.php
 Disallow: /archive_cleanup.php
 Disallow: /ops_health.php
