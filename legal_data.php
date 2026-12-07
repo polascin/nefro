@@ -225,6 +225,12 @@ function legalSubprocessors(): array
             'transfer' => 'USA — štandardné zmluvné doložky (SCC) / EU-US Data Privacy Framework',
         ],
         [
+            'name'     => 'Microsoft Ireland Operations Limited (Írsko)',
+            'role'     => 'Samostatný prevádzkovateľ',
+            'purpose'  => 'Microsoft Clarity na verejných neprihlásených stránkach: návštevy, kliknutia, posúvanie a záznam používania s maskovaným textom. Len po analytickom súhlase. Reklamné úložisko ostáva zakázané. Prihlásené obrazovky, formuláre a kalkulačky sa neodosielajú.',
+            'transfer' => 'Údaje sa prenášajú do dátových centier v USA. Microsoft je pri Clarity samostatný prevádzkovateľ, nie sprostredkovateľ. Európski zákazníci sú v zmluvnom vzťahu s Microsoft Ireland Operations Limited; ďalší prenos do Microsoft Corporation zabezpečuje Microsoft štandardnými zmluvnými doložkami.',
+        ],
+        [
             'name'     => 'Stripe Payments Europe, Limited (Írsko)',
             'role'     => 'Samostatný prevádzkovateľ',
             'purpose'  => 'Platba kartou, Apple Pay a Google Pay za publikáciu. Ak zvolíte tento spôsob, do platobnej stránky sa prenesie vaša e-mailová adresa (predvyplnenie) a číslo objednávky (párovanie platby).',
@@ -375,6 +381,12 @@ function legalStoredItems(): array
             'category' => 'Analytické',
             'purpose'  => 'Google Analytics 4 — rozlíšenie návštevníkov a relácií. Nastavené len so súhlasom.',
             'duration' => 'Do 2 rokov',
+        ],
+        [
+            'name'     => '_clck, _clsk',
+            'category' => 'Analytické',
+            'purpose'  => 'Microsoft Clarity: rozlíšenie návštevníka na tomto webe a spojenie zobrazení do jedného záznamu. Nastavené len po analytickom súhlase; pri odvolaní ich portál vymaže. Reklamné cookies sa nepovoľujú.',
+            'duration' => 'Dokedy ich ponechá Microsoft Clarity; pri odvolaní súhlasu sa mažú hneď',
         ],
     ];
 }

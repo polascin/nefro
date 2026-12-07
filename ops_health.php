@@ -636,9 +636,10 @@ function opsHealthMain(array $argv): int
     $httpCodes = [];
     $excerptDrift = null;
 
-    // 1) Databáza a fronty. db_config.php pri chybe konfigurácie končí exit(0)
-    // so správou, preto sa pripojenie zostavuje tu s rovnakými parametrami
-    // (utf8mb4, natívne prepared statements), aby zlyhanie bolo FAIL s kódom 1.
+    // 1) Databáza a fronty. Pripojenie sa zostavuje tu: časový limit 10 s a bez
+    // synchronizácie webovej relácie z db_config.php. Chyba konfigurácie v
+    // db_config.php od Behu 194 v CLI končí kódom 1; health-check aj tak musí vrátiť
+    // vlastný FAIL a nesmie skončiť skôr.
     try {
         require_once __DIR__ . '/config_loader.php';
         $env = loadAppConfig();
