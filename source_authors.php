@@ -888,5 +888,7 @@ function getSourceArticleAuthors(): array {
         'inhibitory-sglt2-bezpecnost-diabetes-ckd-treescan' => ['Janinne Ortega-Montiel', 'Wajd Alkabbani', 'Georg Hahn', 'Jun Liu', 'Caroline F. Byrne', 'Deborah J. Wexler', 'Elisabetta Patorno', 'Julie M. Paik'],
         // Retrospektívna kohorta J Bras Nefrol 2027, PTH počas PD (doi 10.1590/2175-8239-JBN-2026-0107en, PMID 43118387); autori overení v PMC13831653 2026-12-07.
         'parathormon-prve-tri-roky-peritonealnej-dialyzy' => ['Bernardo José Cardoso de Matos Fernandes', 'Mariana Fernandes Diz Lopes', 'Maria Teresa Almeida E Sousa Martins da Rocha', 'Maria Lúcia Carvalho Costa', 'Ana Isabel Gomes Beco Malheiro', 'Ana Patrícia Corte Real do Nascimento E Oliveira', 'Ricardo de Morais Pereira Neto', 'João Miguel Machado Dória Frazão'],
+        // Ekonomická analýza Health Econ Rev 2026, štúdia ACCess (doi 10.1186/s13561-026-00829-6, PMID 43108282); autori overení v PubMed a Crossref 2026-12-07, spolupracovníci štúdie vynechaní.
+        'blok-plexus-brachialis-avf-ekonomika-access' => ['Alexandru Lucian Gaianu', 'Philip Bennett', 'Roberta Brambilla', 'Emma Aitken'],
     ];
 }
