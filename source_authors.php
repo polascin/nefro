@@ -25,7 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
-        'postdilucna-hdf-nizsi-prietok-dialyzatu-japonsko' => ['KENJI SAKURAI', 'Yoshitaka Kurihara', 'Fumi Yamauchi', 'Hiromi Hosoya', 'Takeshi Saito', 'Toru Hyodo', 'Daisuke Ishii'],
+        'postdilucna-hdf-nizsi-prietok-dialyzatu-japonsko' => ['Kenji Sakurai', 'Yoshitaka Kurihara', 'Fumi Yamauchi', 'Hiromi Hosoya', 'Takeshi Saito', 'Toru Hyodo', 'Daisuke Ishii'],
         'crrt-vexus-venozna-kongescia-maveric' => ['Louis Calvel', 'Paul Bousquet', 'Vincent Pey', 'Camille Aitout', 'Thierry Seguin', 'Stein Silva', 'Fanny Vardon', 'Vincent Minville', 'François Labaste'],
         'standardizovana-umrtnost-porovnanie-dialyzacnych-stredisk' => ['Kalli G Koukounas', 'Louis Boyang', 'Christopher H Schmid', 'Rachel E Patzer', 'Adam S Wilk', 'Kelsey M Drewry', 'Rajnish Mehrotra', 'Maricruz Rivera-Hernandez', 'David J Meyers', 'Daeho Kim', 'Ankur D Shah', 'Amal N Trivedi'],
         'posudenie-sebestacnosti-volba-peritonealnej-dialyzy' => ['Jifang Lu', 'Yin Zhou', 'Shiqing Pang', 'Ruohan Lai', 'Xinyu Su', 'Wei Fang', 'Leyi Gu', 'Zhaohui Ni', 'Jiaying Huang', 'Jiangzi Yuan', 'Liang Ying', 'Na Jiang'],

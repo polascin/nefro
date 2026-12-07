@@ -16,6 +16,11 @@ require_once __DIR__ . '/source_authors.php';
 // Referenčné časové pásmo pre celú aplikáciu (vrátane CLI publikovania článkov).
 date_default_timezone_set('Europe/Bratislava');
 
+// Izolovaný test nastaví NEFRO_DB_SKIP_CONNECT pred include a pracuje s vlastným PDO.
+// Bez toho by chýbajúca konfigurácia proces ukončila skôr, než test stihne zlyhať.
+if (defined('NEFRO_DB_SKIP_CONNECT')) {
+    $pdo = null;
+} else {
 try {
     $env = loadAppConfig();
 } catch (\RuntimeException $e) {
@@ -26,10 +31,12 @@ try {
     $isLocalHttp = in_array($host, ['localhost', '127.0.0.1', '::1'], true);
 
     if ($isCli || $isLocalHttp) {
-        exit("Chyba: " . $e->getMessage());
+        echo 'Chyba: ' . $e->getMessage();
+        exit(PHP_SAPI === 'cli' ? 1 : 0);
     }
 
-    exit("Chyba: Konfiguračný súbor sa nenašiel alebo je neplatný.");
+    echo 'Chyba: Konfiguračný súbor sa nenašiel alebo je neplatný.';
+    exit(PHP_SAPI === 'cli' ? 1 : 0);
 }
 
 $dbHost = (string) ($env['DB_HOST'] ?? '');
@@ -40,7 +47,8 @@ $dbCharset = 'utf8mb4';
 
 if ($dbHost === '' || $dbName === '' || $dbUser === '') {
     error_log('Konfigurácia DB je nekompletná.');
-    exit("Chyba: Databázová konfigurácia je nekompletná.");
+    echo 'Chyba: Databázová konfigurácia je nekompletná.';
+    exit(PHP_SAPI === 'cli' ? 1 : 0);
 }
 
 $dsn = "mysql:host=$dbHost;dbname=$dbName;charset=$dbCharset";
@@ -56,7 +64,8 @@ try {
     // V produkcii by sa chyba nemala vypisovať priamo kvôli bezpečnosti
     // Zapisujeme do logu a zobrazíme všeobecnú chybu
     error_log("Chyba pripojenia k databáze: " . $e->getMessage());
-    exit("Chyba: Pripojenie k databáze zlyhalo.");
+    echo 'Chyba: Pripojenie k databáze zlyhalo.';
+    exit(PHP_SAPI === 'cli' ? 1 : 0);
 }
 
 // ── Časové pásmo databázovej relácie ───────────────────────────────────────
@@ -98,6 +107,7 @@ if (php_sapi_name() !== 'cli' && function_exists('synchronizeAuthenticatedSessio
         }
         setFlashMessage('warning', 'Reláciu sa nepodarilo bezpečne overiť. Prihláste sa znova.');
     }
+}
 }
 
 /**
