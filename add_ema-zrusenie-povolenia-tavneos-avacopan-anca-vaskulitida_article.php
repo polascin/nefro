@@ -2,7 +2,7 @@
 /**
  * add_ema-zrusenie-povolenia-tavneos-avacopan-anca-vaskulitida_article.php
  * ════════════════════════════════════════════════════════════════════════════
- * Vloženie článku: EMA odporučila zrušenie povolenia pre Tavneos (avacopan).
+ * Aktualizácia existujúceho článku o zrušení povolenia pre Tavneos (avacopan).
  * Autor projektu: MUDr. Ľubomír Polaščín. Slovenské spracovanie JEDNÉHO zdroja
  * (Medscape, autor Rob Hicks) → jeho meno je doplnené do source_authors.php.
  * Postup: git commit (SFTP deploy) → spustenie cez SSH (php …/add_…php).
@@ -17,7 +17,6 @@ if (php_sapi_name() !== 'cli') {
 }
 require_once __DIR__ . '/db_config.php';
 /** @var \PDO $pdo */
-require_once __DIR__ . '/newsletter_notifications.php';
 require_once __DIR__ . '/pdf_generator.php';
 
 // ── Dáta článku ───────────────────────────────────────────────────────────────
@@ -28,10 +27,10 @@ $articles[] = [
     'title'        => 'Nové dáta spochybnili účinnosť: EMA odporučila zrušenie povolenia pre Tavneos (avacopan) v EÚ — čo to znamená pre ANCA-vaskulitídu aj nefrológiu',
     'slug'         => 'ema-zrusenie-povolenia-tavneos-avacopan-anca-vaskulitida',
     'author'       => 'MUDr. Ľubomír Polaščín',
-    'published_at' => date('Y-m-d H:i:s'),
-    'is_top'       => 0,
-    'excerpt'      => 'EMA odporučila zrušiť povolenie pre Tavneos (avacopan): po opätovnom preskúmaní dát zo štúdie ADVOCATE už jeho prínosy nie sú preukázateľne vyššie než riziká. Pre nefrológiu to pri GPA/MPA s renálnym postihnutím znamená nezačínať nových pacientov, aktuálne liečených previesť na alternatívu a sledovať funkciu pečene.',
+    'excerpt'      => 'Európska komisia 4. augusta 2026 zrušila povolenie na uvedenie lieku Tavneos (avakopan) na trh v EÚ. Článok zachytáva júnové odporúčanie EMA, pochybnosti o údajoch zo štúdie ADVOCATE a súvislosti pre nefrológiu.',
     'content'      => <<<'HTML'
+<p><strong>Aktualizácia 7. decembra 2026:</strong> Európska komisia 4. augusta 2026 <a href="https://www.ema.europa.eu/en/medicines/human/EPAR/tavneos">zrušila povolenie na uvedenie lieku Tavneos (avakopan) na trh v EÚ</a>. Text nižšie zachytáva júnové odporúčanie EMA; klinické súvislosti rozoberá <a href="https://nefro.polascin.net/article.php?slug=anca-vaskulitida-renalne-postihnutie-standardy-liecby-2026">novší prehľad o ANCA-asociovanej vaskulitíde</a>.</p>
+
 <figure><a href="img/ema-zrusenie-povolenia-tavneos-avacopan-anca-vaskulitida.webp" rel="noopener noreferrer" target="_blank"><img src="img/ema-zrusenie-povolenia-tavneos-avacopan-anca-vaskulitida.webp" alt="Kedysi jasná kapsula lieku bledne a praská pod chladným svetlom novších dát, v pozadí zapálená cievna stena" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Ilustračná scéna. Nové dáta môžu prekryť pôvodný prísľub – a rozhodnutie regulátora sa potom mení.</figcaption></figure>
 
 <p>Európska agentúra pre lieky (EMA) odporučila Európskej komisii zrušiť povolenie na uvedenie na trh pre <strong>Tavneos (avacopan)</strong> v Európskej únii. Dôvodom nie je samotný mechanizmus účinku. Pôvodné rozhodnutie o účinnosti sa podľa EMA opieralo o údaje z kľúčovej štúdie <strong>ADVOCATE</strong>, v ktorej sa zistili závažné problémy s integritou dát a so súladom s princípmi <strong>správnej klinickej praxe</strong>. EMA preto uzavrela, že <strong>prínosy už nie sú preukázateľne vyššie než riziká</strong>.</p>
@@ -40,15 +39,15 @@ $articles[] = [
 
 <h2>Prečo je zrušenie povolenia závažné</h2>
 
-<p>Tavneos sa používa u dospelých so závažnou, aktívnou GPA alebo MPA a je súčasťou <strong>kombinovanej liečby</strong>, ktorá zahŕňa aj iné imunosupresíva (v praxi typicky <strong>rituximab alebo cyklofosfamid</strong>) a <strong>redukciu kortikosteroidnej záťaže</strong>.</p>
+<p>Pred zrušením povolenia sa Tavneos používal u dospelých so závažnou, aktívnou GPA alebo MPA a bol súčasťou <strong>kombinovanej liečby</strong>, ktorá zahŕňa aj iné imunosupresíva (v praxi typicky <strong>rituximab alebo cyklofosfamid</strong>) a <strong>redukciu kortikosteroidnej záťaže</strong>.</p>
 
 <p>V štúdii ADVOCATE bolo hodnotených <strong>331 pacientov</strong> s GPA/MPA, ktorým sa počas <strong>52&nbsp;týždňov</strong> podával <strong>avacopan</strong> alebo placebo, pričom obe ramená dostávali popri štandardnej liečbe aj <strong>kortikosteroidy počas 20&nbsp;týždňov</strong>. Na základe týchto dát sa avacopan hodnotil ako prinajmenšom porovnateľne účinný ako 20-týždňové podávanie vysokých dávok kortikosteroidov pri dosahovaní remisie, s lepšími výsledkami pri udržaní dlhodobej remisie.</p>
 
 <p>EMA však po opätovnom preskúmaní dát konštatovala, že štúdia bola realizovaná <strong>v rozpore s princípmi správnej klinickej praxe</strong> a že údaje dodané v čase posudzovania žiadosti boli <strong>„nesprávne a zavádzajúce“</strong>. Preto sa tieto výsledky už nedajú považovať za spoľahlivý dôkaz účinnosti.</p>
 
-<h2>Čo odporúčanie EMA znamená v praxi</h2>
+<h2>Čo EMA odporúčala v júni 2026</h2>
 
-<p>Z odporúčania EMA vyplýva, že:</p>
+<p>V čase vydania odporúčania EMA platilo, že:</p>
 
 <ul>
   <li><strong>noví pacienti sa už nemajú začínať liečiť</strong> Tavneosom,</li>
@@ -56,8 +55,6 @@ $articles[] = [
 </ul>
 
 <p>Tavneos je navyše spojený so zvýšeným rizikom <strong>liekmi vyvolaného poškodenia pečene</strong> a zriedkavého <strong>syndrómu miznúcich žlčovodov</strong> (vanishing bile duct syndrome, VBDS). EMA preto odporúča <strong>pozorne sledovať funkciu pečene</strong> až do trvalého ukončenia liečby. Pri podozrení na VBDS sa má liek <strong>okamžite vysadiť</strong>.</p>
-
-<p>Odporúčanie EMA ešte nie je konečné: právne záväzné rozhodnutie pre všetky členské štáty vydá <strong>Európska komisia</strong>, ak odporúčanie EMA potvrdí.</p>
 
 <h2>Nefrologický kontext: prečo je to relevantné práve pre obličky</h2>
 
@@ -120,62 +117,43 @@ $skipped     = 0;
 $errors      = [];
 $queuedTotal = 0;
 
-// UPSERT: re-spustenie po úprave obsahu prepíše existujúci článok (regenerácia).
-// Newsletter avízo sa pošle LEN pri prvom vložení (rc === 1).
+// Update this existing article only. No insert, metadata reset or newsletter.
+$select = $pdo->prepare(
+    'SELECT * FROM articles WHERE slug = :slug AND is_published = 1'
+);
 $stmt = $pdo->prepare(
-    "INSERT INTO articles (title, slug, author, content, excerpt, published_at, is_top, is_published)
-     VALUES (:title, :slug, :author, :content, :excerpt, :published_at, :is_top, 1)
-     ON DUPLICATE KEY UPDATE
-        title = VALUES(title), author = VALUES(author),
-        content = VALUES(content), excerpt = VALUES(excerpt), is_top = VALUES(is_top)"
+    'UPDATE articles SET content = :content, excerpt = :excerpt WHERE id = :id AND slug = :slug AND is_published = 1'
 );
 
 foreach ($articles as $a) {
     try {
+        $select->execute(['slug' => $a['slug']]);
+        $article = $select->fetch(PDO::FETCH_ASSOC);
+        if ($article === false) {
+            throw new \RuntimeException('Existujúci zverejnený článok sa nenašiel.');
+        }
+
         $stmt->execute([
-            'title'        => $a['title'],
-            'slug'         => $a['slug'],
-            'author'       => $a['author'],
-            'content'      => $a['content'],
-            'excerpt'      => $a['excerpt'],
-            'published_at' => $a['published_at'],
-            'is_top'       => $a['is_top'],
+            'id'      => $article['id'],
+            'slug'    => $a['slug'],
+            'content' => $a['content'],
+            'excerpt' => $a['excerpt'],
         ]);
-        $rc = $stmt->rowCount();
-        if ($rc === 0) {
-            $skipped++;
-            continue;
-        }
-
-        $articleId = (int) $pdo->lastInsertId();
-        if ($articleId === 0) {
-            $idStmt = $pdo->prepare("SELECT id FROM articles WHERE slug = :slug");
-            $idStmt->execute(['slug' => $a['slug']]);
-            $articleId = (int) $idStmt->fetchColumn();
-        }
-
-        if ($rc === 1) {
-            $inserted++;
-            try {
-                $queuedTotal += enqueueArticleNewsletterEmails($pdo, $articleId);
-            } catch (\Throwable $qe) {
-                error_log('add_article newsletter enqueue error: ' . $qe->getMessage());
-            }
-        } else {
+        if ($stmt->rowCount() > 0) {
             $updated++;
+        } else {
+            $skipped++;
         }
 
-        try {
-            $pdfRes = generateArticlePdf($pdo, $a + ['id' => $articleId], true);
-            if (!$pdfRes['ok'] && !empty($pdfRes['error'])) {
-                error_log('add_article pdf gen: ' . $pdfRes['error']);
-            }
-        } catch (\Throwable $pe) {
-            error_log('add_article pdf gen error: ' . $pe->getMessage());
+        $article['content'] = $a['content'];
+        $article['excerpt'] = $a['excerpt'];
+        $pdfRes = generateArticlePdf($pdo, $article, true);
+        if (!$pdfRes['ok'] || !empty($pdfRes['error']) || !empty($pdfRes['skipped'])) {
+            throw new \RuntimeException($pdfRes['error'] ?? 'PDF nebolo aktualizované.');
         }
-    } catch (\PDOException $e) {
-        $errors[] = 'Chyba pri článku „' . htmlspecialchars($a['title']) . '“: ' . $e->getMessage();
-        error_log('add_article migration error: ' . $e->getMessage());
+    } catch (\Throwable $e) {
+        $errors[] = $e->getMessage();
+        error_log('Tavneos article update: ' . $e->getMessage());
     }
 }
 
@@ -196,6 +174,7 @@ if (php_sapi_name() === 'cli') {
         }
     }
     echo "──────────────────────────────────────────────────────\n\n";
+    exit($errors === [] ? 0 : 1);
 } else {
     ?>
     <!DOCTYPE html>
@@ -219,9 +198,6 @@ if (php_sapi_name() === 'cli') {
 
           <div class="alert <?= ($inserted + $updated) > 0 ? 'alert-success' : 'alert-info' ?>">
             <p><strong>Výsledok:</strong> <?= $inserted ?> vložených, <?= $updated ?> aktualizovaných z <?= $total ?> článkov. <?= $skipped ?> bez zmeny.</p>
-            <?php if ($queuedTotal > 0): ?>
-              <p>Do fronty avíz zaradených: <strong><?= $queuedTotal ?></strong> e-mailov.</p>
-            <?php endif; ?>
           </div>
 
           <ul>
