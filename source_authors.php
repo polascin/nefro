@@ -25,6 +25,17 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'paricalcitol-mesacna-titracia-sekundarna-hyperparatyreoza' => ['Huishang Wang', 'Shan Wu', 'Hang Xu', 'Shanshan Fan', 'Yuhong Wu', 'Sijia Yang', 'Juan Zhang', 'Xishan Xiong'],
+        'esa-rezistencia-tunelizovany-kateter-hemodialyza' => ['Mehmet Mert'],
+        'duktalne-zatky-fosforecnan-vapenaty-oxalatove-kamene' => ['Victor Hugo Canela', 'Antonia Costa-Bauzá', 'Felix Grases', 'Sharon B Bledsoe', 'James E Lingeman', 'James C Williams'],
+        'desenzibilizacia-hla-inkompatibilna-transplantacia-obliciek' => ['Sidar Copur', 'Mahmut Altindal', 'Hayri K Goren', 'Umit Aslanhan', 'Cihan Karatas', 'Basak Akyollu', 'Mumin Uzunalan', 'Dilek Ertoy Baydar', 'Caner Süsal', 'Burak Kocak', 'Adrian Covic', 'Mehmet Kanbay'],
+        'anorexia-hemodialyza-predikcny-model' => ['Xuanbo Zhang', 'Yifan Ma', 'Linlin Li', 'Jinji Wu'],
+        'nafamostat-citrat-antikoagulacia-ckrt-riziko-krvacania' => ['Han Yan', 'Jing Xu', 'Mengna Ruan', 'Cheng Xue', 'Chunlai Lu', 'Zhiguo Mao'],
+        'tubulova-sekrecia-funkcia-obliciek-mimo-gfr' => ['Isaac Z Karel', 'Milon Mondal', 'Amandeep Bajwa', 'Alex Sparreboom', 'Tammy L Sirich', 'Navjot S Pabla'],
+        'finerenon-iga-nefropatia-systematicky-prehlad' => ['Changyuan Yang', 'Pei Chen', 'Jiachuan Xiong'],
+        'pomer-apob-apoa1-mortalita-peritonealna-dialyza' => ['Chuchu Zeng', 'Fuhua Chen', 'Na Tian', 'Qingdong Xu', 'Yueqiang Wen', 'Ning Su', 'Xiaoran Feng', 'Juan Wu', 'Xingming Tang', 'Hui Guo', 'Yanzhe Wang', 'Xianfeng Wu', 'Xiaoxia Wang'],
+        'fgf23-nekanonicka-regulacia-chronicka-choroba-obliciek' => ['Hooria Khan', 'Heran Cui', 'Ganesh Pathare'],
+        'aplazia-cervenej-rady-pegmolesatid-peritonealna-dialyza' => ['Jia Wen', 'Sijia Li', 'Suijing Wu', 'Shuangxin Liu', 'Xingchen Zhao'],
         'standardizovana-umrtnost-porovnanie-dialyzacnych-stredisk' => ['Kalli G Koukounas', 'Louis Boyang', 'Christopher H Schmid', 'Rachel E Patzer', 'Adam S Wilk', 'Kelsey M Drewry', 'Rajnish Mehrotra', 'Maricruz Rivera-Hernandez', 'David J Meyers', 'Daeho Kim', 'Ankur D Shah', 'Amal N Trivedi'],
         'posudenie-sebestacnosti-volba-peritonealnej-dialyzy' => ['Jifang Lu', 'Yin Zhou', 'Shiqing Pang', 'Ruohan Lai', 'Xinyu Su', 'Wei Fang', 'Leyi Gu', 'Zhaohui Ni', 'Jiaying Huang', 'Jiangzi Yuan', 'Liang Ying', 'Na Jiang'],
         'b-flow-stenoza-fistuly-pred-angioplastikou' => ['Yayun Ji', 'Chao Wang', 'Binyu Zhang', 'Siyuan Mi', 'Li Xu', 'Tianqi Wang', 'Lujie Meng', 'Cui Pu', 'Jianqiang Fang'],

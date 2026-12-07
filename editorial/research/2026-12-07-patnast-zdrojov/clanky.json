@@ -1,0 +1,111 @@
+[
+  {
+    "n": "01",
+    "slug": "paricalcitol-mesacna-titracia-sekundarna-hyperparatyreoza",
+    "title": "Mesačná titrácia parikalcitolu pri sekundárnej hyperparatyreóze na hemodialýze",
+    "excerpt": "Čínska kohorta sledovala 30 mesiacov hemodialyzovaných pacientov s mesačnou titráciou parikalcitolu. Všetky tri biochemické ciele naraz splnilo 72,2 % z nich, štúdia však nemala kontrolnú skupinu.",
+    "alt": "Trabekulárna kosť s dreňovými priestormi v mikroskopickom zväčšení.",
+    "refs": [
+      "43144690",
+      "30675420",
+      "28941764",
+      "12631365",
+      "12890843",
+      "37356648"
+    ]
+  },
+  {
+    "n": "02",
+    "slug": "esa-rezistencia-tunelizovany-kateter-hemodialyza",
+    "title": "Rezistencia na ESA a tunelizovaný katéter pri hemodialýze",
+    "excerpt": "Turecká štúdia so 151 hemodialyzovanými pacientmi zistila vyšší index rezistencie na ESA pri tunelizovanom katétri než pri fistule. Po širšej úprave asociácia nebola štatisticky významná.",
+    "alt": "Dvojlúmenový tunelizovaný dialyzačný katéter na sterilnej modrej rúšku.",
+    "refs": ["43144709", "35462377", "32778223"]
+  },
+  {
+    "n": "03",
+    "slug": "duktalne-zatky-fosforecnan-vapenaty-oxalatove-kamene",
+    "title": "Oxalátové kamene rastúce na duktálnych zátkach z fosforečnanu vápenatého",
+    "excerpt": "Morfologická štúdia jedenástich kameňov ukázala, že kalcium-oxalátový kameň môže narastať aj na minerálnej zátke z fosforečnanu vápenatého v ústí zberného kanálika, nielen na Randallovom plaku.",
+    "alt": "Drobné biele kryštalické usadeniny v úzkych kanálikoch tkaniva v makrozábere.",
+    "refs": ["43140203", "12618515", "25108546"]
+  },
+  {
+    "n": "04",
+    "slug": "desenzibilizacia-hla-inkompatibilna-transplantacia-obliciek",
+    "title": "Desenzibilizácia pri HLA-inkompatibilnej transplantácii obličky od živého darcu",
+    "excerpt": "Turecká kohorta po desenzibilizácii nezaznamenala do 36 mesiacov stratu štepu ani úmrtie. Príjemcovia však mali častejšiu protilátkami sprostredkovanú rejekciu, viac infekcií a nižšiu eGFR.",
+    "alt": "Protilátky viazané na povrchové molekuly bunkovej membrány v trojrozmernom zobrazení.",
+    "refs": ["43140212", "21793744", "26962729", "28065559"]
+  },
+  {
+    "n": "05",
+    "slug": "anorexia-hemodialyza-predikcny-model",
+    "title": "Model na rozpoznanie nechutenstva u pacientov na hemodialýze",
+    "excerpt": "Externe overený model odhaduje nechutenstvo u hemodialyzovaných pacientov s AUC 0,872. Výhoda oproti priamej otázke na chuť do jedla však nebola preukázaná.",
+    "alt": "Tácka s nedotknutým jedlom na stolíku vedľa prázdneho dialyzačného kresla.",
+    "refs": ["43140215", "15277149", "32829751"]
+  },
+  {
+    "n": "07",
+    "slug": "nafamostat-citrat-antikoagulacia-ckrt-riziko-krvacania",
+    "title": "Nafamostát alebo citrát pri CRRT u pacientov s rizikom krvácania",
+    "excerpt": "Retrospektívne porovnanie nafamostátu a regionálneho citrátu u 81 pacientov na kontinuálnej náhrade funkcie obličiek nenašlo rozdiel v krvácaní. Citrát mal častejšiu metabolickú alkalózu.",
+    "alt": "Mimotelový okruh kontinuálnej náhrady funkcie obličiek s filtrom a infúznymi pumpami.",
+    "refs": ["43140375", "33095849", "42965335"]
+  },
+  {
+    "n": "08",
+    "slug": "tubulova-sekrecia-funkcia-obliciek-mimo-gfr",
+    "title": "Tubulová sekrécia: funkcia obličiek, ktorú glomerulová filtrácia nezachytí",
+    "excerpt": "Prehľad pripomína, že sekrécia v proximálnom tubule je samostatná funkcia obličiek. Jej nižší klírens predpovedá progresiu a mortalitu nezávisle od eGFR, štandardizované markery však chýbajú.",
+    "alt": "Proximálny tubulus s epitelovými bunkami a peritubulárnymi kapilárami v priereze.",
+    "refs": ["43143276", "29490976", "26614381", "32205410"]
+  },
+  {
+    "n": "10",
+    "slug": "finerenon-iga-nefropatia-systematicky-prehlad",
+    "title": "Finerenón pri IgA nefropatii: čo ukazuje deväť retrospektívnych štúdií",
+    "excerpt": "Systematický prehľad 937 pacientov naznačuje krátkodobý pokles proteinúrie po pridaní finerenónu. Všetky štúdie boli retrospektívne a randomizované údaje pre IgA nefropatiu chýbajú.",
+    "alt": "Histologický rez obličkovým tkanivom vo farbení hematoxylínom a eozínom.",
+    "refs": ["42811736", "40975525", "40470996"]
+  },
+  {
+    "n": "11",
+    "slug": "pomer-apob-apoa1-mortalita-peritonealna-dialyza",
+    "title": "Pomer apoB/apoA1 a mortalita na peritoneálnej dialýze",
+    "excerpt": "V kohorte 2532 pacientov na peritoneálnej dialýze bol vyšší pomer apoB/apoA1 spojený s vyššou celkovou aj kardiovaskulárnou mortalitou. Vzťah mal tvar písmena U.",
+    "alt": "Lipoproteínové častice rôznej veľkosti v krvnom riečisku v trojrozmernom zobrazení.",
+    "refs": [
+      "43133804",
+      "11755609",
+      "16034009",
+      "19332456",
+      "21663949",
+      "24552851"
+    ]
+  },
+  {
+    "n": "12",
+    "slug": "fgf23-nekanonicka-regulacia-chronicka-choroba-obliciek",
+    "title": "FGF23 mimo fosfátu: nekanonická regulácia pri chronickej chorobe obličiek",
+    "excerpt": "Prehľad opisuje, ako zápal, nedostatok železa, acidóza a systém renín-angiotenzín-aldosterón ovplyvňujú FGF23 nezávisle od fosfátu a ako môže FGF23 pôsobiť bez Klotho.",
+    "alt": "Osteocyty uložené v kostnej matrici s jemnou sieťou výbežkov.",
+    "refs": [
+      "43133819",
+      "18687639",
+      "21673295",
+      "26535997",
+      "21985788",
+      "30675420"
+    ]
+  },
+  {
+    "n": "15",
+    "slug": "aplazia-cervenej-rady-pegmolesatid-peritonealna-dialyza",
+    "title": "Aplázia červenej rady po erytropoetíne: pegmolesatid a takrolimus",
+    "excerpt": "Kazuistika opisuje pacientku na peritoneálnej dialýze s refraktérnou apláziou červenej rady, u ktorej po pegmolesatide a takrolime stúpol hemoglobín za tri mesiace z 5,1 na 9,0 g/dl.",
+    "alt": "Náter kostnej drene s prevahou bielych krviniek a megakaryocytmi v mikroskopickom zobrazení.",
+    "refs": ["43137044", "11844847", "19890127", "37954906", "24905967"]
+  }
+]
