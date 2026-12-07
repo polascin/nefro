@@ -34,9 +34,18 @@ Predvolene:
 - publikum: lekári a zdravotnícki pracovníci,
 - formát: súvislý odborný článok s primeranými podnadpismi,
 - citácie: číslované odkazy v texte a úplná bibliografia,
-- rozsah: podľa obsahu, bez umelého predlžovania.
+- rozsah: rozšírený odborný článok; riaď sa nasledujúcou sekciou.
 
 Doplňujúcu otázku polož iba vtedy, ak odpoveď zásadne zmení výstup a nedá sa bezpečne odvodiť.
+
+## Predvolená hĺbka odborného článku
+
+- Cieľ je približne 1 500 až 2 500 slov vlastného odborného textu bez bibliografie, podľa šírky témy a kvality dostupných dôkazov. Kratší rozsah používaj pri výslovne krátkom zadaní alebo ak viac overiteľného obsahu nie je; dôvod uveď v audite. Nepridávaj výplň.
+- Presne vymedz klinickú otázku a populáciu. Vysvetli rozhodnutie, ktoré je v praxi v hre, a relevantné patofyziologické alebo metodické súvislosti.
+- Rozober dizajn, výber pacientov, komparátor, sledovanie, výsledky a bezpečnosť. Pri kľúčových odhadoch uveď menovatele, absolútny aj relatívny účinok, interval spoľahlivosti a časový horizont, ak ich zdroj umožňuje. Neodvodzuj neoveriteľné údaje.
+- Zasaď zistenia do aktuálnych odporúčaní a relevantných súhlasných aj protichodných prác. Vysvetli, či rozpor súvisí s populáciou, dizajnom, výsledkom, dĺžkou sledovania alebo neistotou. Rozlíš sekundárne či exploračné výsledky a náhradné ukazovatele od výsledkov dôležitých pre pacientov.
+- Samostatne zhodnoť riziko skreslenia a prenositeľnosť: pre koho výsledok platí, čo by mohol zmeniť v ambulancii alebo na dialýze a čo zatiaľ meniť nemá. Ak sa dajú podložiť, pridaj praktické dôsledky, potrebné monitorovanie, kontraindikácie a otvorené otázky. Oddeľ odporúčanie od autorskej interpretácie.
+- Pred odovzdaním over oporu hlavných tvrdení, čísla, klinické dôsledky, bibliografiu a slovenčinu. Ak podstatné podklady chýbajú, text zúž alebo označ ako návrh, nie ako publikovateľnú náhradu. Pacientske články sa týmto rozsahom neriadia.
 
 ## Neprekročiteľné pravidlá
 
