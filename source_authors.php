@@ -884,5 +884,7 @@ function getSourceArticleAuthors(): array {
         'rastlinne-bielkoviny-pokrocila-ckd-tmao-rct' => ['Ryuta Uwatoko', 'Yusuke Sakaguchi', 'Tatsufumi Oka', 'Yohei Doi', 'Yuki Kawano', 'Hikaru Kadono', 'Shungo Fukuda', 'Ryohei Yamamoto', 'Isao Matsui', 'Masayuki Mizui', 'Jun-Ya Kaimori', 'Yoshitaka Isaka'],
         // Kohortová štúdia AJKD 2026, bezpečnosť inhibítorov SGLT2 (doi 10.1053/j.ajkd.2026.06.013, PMID 42767321); autori overení v PubMed a v plnom texte 2026-11-19.
         'inhibitory-sglt2-bezpecnost-diabetes-ckd-treescan' => ['Janinne Ortega-Montiel', 'Wajd Alkabbani', 'Georg Hahn', 'Jun Liu', 'Caroline F. Byrne', 'Deborah J. Wexler', 'Elisabetta Patorno', 'Julie M. Paik'],
+        // Retrospektívna kohorta J Bras Nefrol 2027, PTH počas PD (doi 10.1590/2175-8239-JBN-2026-0107en, PMID 43118387); autori overení v PMC13831653 2026-12-07.
+        'parathormon-prve-tri-roky-peritonealnej-dialyzy' => ['Bernardo José Cardoso de Matos Fernandes', 'Mariana Fernandes Diz Lopes', 'Maria Teresa Almeida E Sousa Martins da Rocha', 'Maria Lúcia Carvalho Costa', 'Ana Isabel Gomes Beco Malheiro', 'Ana Patrícia Corte Real do Nascimento E Oliveira', 'Ricardo de Morais Pereira Neto', 'João Miguel Machado Dória Frazão'],
     ];
 }
