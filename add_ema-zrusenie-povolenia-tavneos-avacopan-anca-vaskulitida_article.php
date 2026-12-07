@@ -2,7 +2,7 @@
 /**
  * add_ema-zrusenie-povolenia-tavneos-avacopan-anca-vaskulitida_article.php
  * ════════════════════════════════════════════════════════════════════════════
- * Vloženie článku: EMA odporučila zrušenie povolenia pre Tavneos (avacopan).
+ * Aktualizácia existujúceho článku o zrušení povolenia pre Tavneos (avacopan).
  * Autor projektu: MUDr. Ľubomír Polaščín. Slovenské spracovanie JEDNÉHO zdroja
  * (Medscape, autor Rob Hicks) → jeho meno je doplnené do source_authors.php.
  * Postup: git commit (SFTP deploy) → spustenie cez SSH (php …/add_…php).
@@ -198,9 +198,6 @@ if (php_sapi_name() === 'cli') {
 
           <div class="alert <?= ($inserted + $updated) > 0 ? 'alert-success' : 'alert-info' ?>">
             <p><strong>Výsledok:</strong> <?= $inserted ?> vložených, <?= $updated ?> aktualizovaných z <?= $total ?> článkov. <?= $skipped ?> bez zmeny.</p>
-            <?php if ($queuedTotal > 0): ?>
-              <p>Do fronty avíz zaradených: <strong><?= $queuedTotal ?></strong> e-mailov.</p>
-            <?php endif; ?>
           </div>
 
           <ul>
