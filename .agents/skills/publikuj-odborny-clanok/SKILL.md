@@ -275,6 +275,10 @@ obsahu dá `0 vložených, 1 aktualizovaných` a fronta ostane prázdna. Pri dá
 viacerých článkov by každý odberateľ dostal N e-mailov naraz, preto aj vtedy
 ostáva `false`, kým používateľ dávku avíz výslovne neschváli.
 
+### Zaradenie do pravidelného týždenného prehľadu
+
+Po potvrdenom verejnom zverejnení over identifikátor článku, finálny permalink a skutočný čas prvého zverejnenia v publikačnom zázname. Skontroluj zaradenie do príslušného týždenného obdobia v náhľade alebo ekvivalentnej kontrole iba na čítanie. Overenie nezastaví publikáciu už schváleného článku, ale ak článok v prehľade chýba, zaznamenaj to ako otvorený krok a oprav príčinu. Pravidelný prehľad nemá byť podmienený odoslaním individuálneho avíza. Nezapínaj existujúce okamžité avíza, nespúšťaj ručné rozosielanie ani opakované odoslanie starého prehľadu. Zmeny staršieho článku sa samy osebe nerátajú ako nové zverejnenie.
+
 Pozor: úprava obsahu starších článkov so starou šablónou (`INSERT IGNORE`) nemusí
 zabrať — vtedy updatuj DB priamo + zavolaj `generateArticlePdf`.
 
