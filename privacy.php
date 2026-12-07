@@ -130,11 +130,13 @@ include 'legal_head.php';
                 <ul>
                     <li><strong>Sprostredkovateľ</strong> spracúva údaje výlučne podľa našich
                         pokynov a na základe zmluvy o spracúvaní podľa čl. 28 GDPR.</li>
-                    <li><strong>Samostatný prevádzkovateľ</strong> určuje vlastné účely;
-                        pri platobných službách je to vykonanie platby, prevencia podvodov
+                    <li><strong>Samostatný prevádzkovateľ</strong> určuje vlastné účely.
+                        Pri platobných službách je to vykonanie platby, prevencia podvodov
                         a povinnosti podľa predpisov o platobných službách a proti legalizácii
-                        príjmov z trestnej činnosti. Nad týmto spracúvaním nemáme zmluvnú
-                        kontrolu a riadi sa zásadami príslušnej služby.</li>
+                        príjmov z trestnej činnosti. Pri Microsoft Clarity je to meranie
+                        používania verejných stránok a zlepšovanie služieb Microsoftu.
+                        Nad týmto spracúvaním nemáme zmluvnú kontrolu a riadi sa zásadami
+                        príslušnej služby.</li>
                     <li>Pri časti platobných kanálov <strong>neprenášame nič</strong>;
                         zobrazíme len odkaz alebo číslo účtu a spojenie vytvorí váš prehliadač
                         či aplikácia. Uvádzame ich pre úplnosť.</li>

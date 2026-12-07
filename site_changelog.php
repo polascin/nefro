@@ -55,6 +55,13 @@ if (!function_exists('siteChangelogEntries')) {
     {
         return [
             [
+                'date' => '2026-12-06 02:14',
+                'category' => 'portal',
+                'title' => 'Microsoft Clarity je v súhrne príjemcov a cookies',
+                'description' => 'Zásady ochrany osobných údajov a zásady cookies uvádzajú Microsoft Clarity aj v súhrnnej tabuľke príjemcov a cookies _clck a _clsk. Služba sa aj naďalej načíta len po analytickom súhlase, reklamný súhlas ostáva vypnutý a verzia dokumentov ani verzia súhlasu sa nemenia.',
+                'url' => 'privacy.php',
+            ],
+            [
                 'date' => '2026-11-23 03:45',
                 'category' => 'calculators',
                 'title' => 'Ambulantná kalkulačka: laboratórne výsledky z Nefrisu aj z PDF Synlabu na začiatku formulára',

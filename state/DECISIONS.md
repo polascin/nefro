@@ -1,10 +1,22 @@
 # DECISIONS
 
+## 2026-12-07 — db_config pri chybe konfigurácie končí kódom 1
+
+Chyba načítania, neúplná konfigurácia a zlyhanie pripojenia v `db_config.php`
+vypíšu pôvodnú správu. V CLI skončia kódom 1, na webe kódom 0. Predtým
+`exit("správa")` vracalo kód 0 aj v CLI, takže regresia autorov pri izolovanom
+`NEFRO_ENV_PATH` prešla, hoci test vôbec nebežal (Beh 132, opravené Beh 194).
+Testy, ktoré potrebujú funkcie bez pripojenia, nastavia `NEFRO_DB_SKIP_CONNECT`
+pred include.
+`ops_health.php` si PDO naďalej skladá sám: potrebuje časový limit a nesmie
+spustiť synchronizáciu webovej relácie.
+
 ## 2026-11-01 — ops_health pásmo bez db_config include
 
 `ops_health.php` má vlastné PDO a volá `opsHealthApplySessionTimezone()`.
-`db_config.php` sa nenačítava, lebo pri chybe konfigurácie končí `exit(0)`, čo by
-health-checku znemožnilo vrátiť FAIL (kód 1).
+Od 2026-12-07 chyba konfigurácie v `db_config.php` v CLI končí kódom 1. Súbor sa
+sem aj tak nenačítava: health-check potrebuje vlastný časový limit a nesmie
+spustiť synchronizáciu webovej relácie.
 
 ## 2026-11-01 — priority providerov v providers_common
 

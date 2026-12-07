@@ -49,9 +49,9 @@ clockConsistencyTest(
     'Aplikácia musí mať jednotné referenčné časové pásmo.',
 );
 
-// ops_health.php má vlastné PDO (db_config.php pri chybe končí exit(0)),
-// preto musí pásmo nastaviť rovnako — inak je retry_overdue pri UTC CLI
-// posunutý o 1 až 2 h (nález Behu 134).
+// ops_health.php má vlastné PDO (časový limit, bez synchronizácie relácie
+// z db_config.php), preto musí pásmo nastaviť rovnako. Inak je retry_overdue
+// pri UTC CLI posunutý o 1 až 2 h (nález Behu 134).
 $opsHealth = (string) file_get_contents($root . '/ops_health.php');
 clockConsistencyTest(
     str_contains($opsHealth, 'function opsHealthApplySessionTimezone'),

@@ -36,6 +36,8 @@ function getSourceArticleAuthors(): array {
         'pomer-apob-apoa1-mortalita-peritonealna-dialyza' => ['Chuchu Zeng', 'Fuhua Chen', 'Na Tian', 'Qingdong Xu', 'Yueqiang Wen', 'Ning Su', 'Xiaoran Feng', 'Juan Wu', 'Xingming Tang', 'Hui Guo', 'Yanzhe Wang', 'Xianfeng Wu', 'Xiaoxia Wang'],
         'fgf23-nekanonicka-regulacia-chronicka-choroba-obliciek' => ['Hooria Khan', 'Heran Cui', 'Ganesh Pathare'],
         'aplazia-cervenej-rady-pegmolesatid-peritonealna-dialyza' => ['Jia Wen', 'Sijia Li', 'Suijing Wu', 'Shuangxin Liu', 'Xingchen Zhao'],
+        'postdilucna-hdf-nizsi-prietok-dialyzatu-japonsko' => ['Kenji Sakurai', 'Yoshitaka Kurihara', 'Fumi Yamauchi', 'Hiromi Hosoya', 'Takeshi Saito', 'Toru Hyodo', 'Daisuke Ishii'],
+        'crrt-vexus-venozna-kongescia-maveric' => ['Louis Calvel', 'Paul Bousquet', 'Vincent Pey', 'Camille Aitout', 'Thierry Seguin', 'Stein Silva', 'Fanny Vardon', 'Vincent Minville', 'François Labaste'],
         'standardizovana-umrtnost-porovnanie-dialyzacnych-stredisk' => ['Kalli G Koukounas', 'Louis Boyang', 'Christopher H Schmid', 'Rachel E Patzer', 'Adam S Wilk', 'Kelsey M Drewry', 'Rajnish Mehrotra', 'Maricruz Rivera-Hernandez', 'David J Meyers', 'Daeho Kim', 'Ankur D Shah', 'Amal N Trivedi'],
         'posudenie-sebestacnosti-volba-peritonealnej-dialyzy' => ['Jifang Lu', 'Yin Zhou', 'Shiqing Pang', 'Ruohan Lai', 'Xinyu Su', 'Wei Fang', 'Leyi Gu', 'Zhaohui Ni', 'Jiaying Huang', 'Jiangzi Yuan', 'Liang Ying', 'Na Jiang'],
         'b-flow-stenoza-fistuly-pred-angioplastikou' => ['Yayun Ji', 'Chao Wang', 'Binyu Zhang', 'Siyuan Mi', 'Li Xu', 'Tianqi Wang', 'Lujie Meng', 'Cui Pu', 'Jianqiang Fang'],
@@ -895,5 +897,9 @@ function getSourceArticleAuthors(): array {
         'rastlinne-bielkoviny-pokrocila-ckd-tmao-rct' => ['Ryuta Uwatoko', 'Yusuke Sakaguchi', 'Tatsufumi Oka', 'Yohei Doi', 'Yuki Kawano', 'Hikaru Kadono', 'Shungo Fukuda', 'Ryohei Yamamoto', 'Isao Matsui', 'Masayuki Mizui', 'Jun-Ya Kaimori', 'Yoshitaka Isaka'],
         // Kohortová štúdia AJKD 2026, bezpečnosť inhibítorov SGLT2 (doi 10.1053/j.ajkd.2026.06.013, PMID 42767321); autori overení v PubMed a v plnom texte 2026-11-19.
         'inhibitory-sglt2-bezpecnost-diabetes-ckd-treescan' => ['Janinne Ortega-Montiel', 'Wajd Alkabbani', 'Georg Hahn', 'Jun Liu', 'Caroline F. Byrne', 'Deborah J. Wexler', 'Elisabetta Patorno', 'Julie M. Paik'],
+        // Retrospektívna kohorta J Bras Nefrol 2027, PTH počas PD (doi 10.1590/2175-8239-JBN-2026-0107en, PMID 43118387); autori overení v PMC13831653 2026-12-07.
+        'parathormon-prve-tri-roky-peritonealnej-dialyzy' => ['Bernardo José Cardoso de Matos Fernandes', 'Mariana Fernandes Diz Lopes', 'Maria Teresa Almeida E Sousa Martins da Rocha', 'Maria Lúcia Carvalho Costa', 'Ana Isabel Gomes Beco Malheiro', 'Ana Patrícia Corte Real do Nascimento E Oliveira', 'Ricardo de Morais Pereira Neto', 'João Miguel Machado Dória Frazão'],
+        // Ekonomická analýza Health Econ Rev 2026, štúdia ACCess (doi 10.1186/s13561-026-00829-6, PMID 43108282); autori overení v PubMed a Crossref 2026-12-07, spolupracovníci štúdie vynechaní.
+        'blok-plexus-brachialis-avf-ekonomika-access' => ['Alexandru Lucian Gaianu', 'Philip Bennett', 'Roberta Brambilla', 'Emma Aitken'],
     ];
 }
