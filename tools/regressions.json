@@ -18,6 +18,7 @@
   "tools/test_legal_notifications.php",
   "tools/test_mkch10_codebook.php",
   "tools/test_newsletter_bootstrap.php",
+  "tools/test_newsletter_weekly_digest.php",
   "tools/test_prevent_load.php",
   "tools/test_publication_delivery.php",
   "tools/test_publication_download.php",
