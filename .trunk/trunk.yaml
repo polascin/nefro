@@ -71,6 +71,14 @@ lint:
         - .audit-history.md
         - PUBLIKOVANIE_*.md
 
+    # Predlohy príspevkov na sociálne siete sa kopírujú do sietí doslova.
+    # Holé URL sú zámerné (lomené zátvorky by sa dostali do príspevku),
+    # preto by markdownlint MD034 zhadzoval Trunk Check pri každej novej predlohe.
+    # markdownlint-cli nepodporuje vnorenú konfiguráciu, vynímame celý priečinok.
+    - linters: [markdownlint]
+      paths:
+        - editorial/social/**
+
     # Konzervatívne formátovanie: Prettier nemení ručný aplikačný CSS/JS.
     - linters: [prettier]
       paths:
