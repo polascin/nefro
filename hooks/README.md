@@ -184,6 +184,11 @@ Overenie 2026-12-08 v dočasnom klone: riadok pridaný do súboru so starým ná
 prejde, nová holá URL (MD034), shellcheck SC2045 a duplicitný kľúč v YAML commit
 zastavia, holá URL v `editorial/social/` prejde podľa výnimky.
 
+Na ďalšom počítači hook overíš príkazom `bash tools/verify_trunk_hook.sh`.
+Skript pracuje v dočasnom klone bez hookov, nič nenasadí a vypíše šesť scenárov
+(OK/FAIL). Windows (HEROELPIW): všetky OK 2026-12-08. MacBook Neo: zatiaľ
+neoverené.
+
 Starý názov `hooks/check-staged-prettier.sh` a `hooks/check-editorial-format.sh`
 zostávajú ako odkazy na nový skript.
 
