@@ -88,7 +88,10 @@ Rovnaká sada, akú predtým spúšťal GitHub ako „Regression gate“
 bash tools/integration/run.sh
 ```
 
-Pri nasadení ju zapneš premennou `NEFRO_GATE_INTEGRATION=1` (trvá niekoľko minút).
+Integračnú sadu (Docker) `hooks/deploy.sh` spustí automaticky, keď nasadzovaná delta
+obsahuje kód (nielen články, PDF, obrázky či dokumentáciu) a Docker je dostupný;
+`NEFRO_GATE_INTEGRATION=1` ju vynúti, `=0` vypne. Trvá asi 6 minút
+(overené 2026-12-08: 350 s).
 
 ### GitHub CI
 
@@ -148,7 +151,10 @@ a vypne kroky po nasadení cez `NEFRO_SKIP_POST_DEPLOY=1`.
 
 Prevádzkový stav kontroluje na serveri cron `ops_health.php --mail` (06:10,
 pozri `tools/crontab.example`), vrátane verejných stránok. Workflow
-`.github/workflows/ops-monitor.yml` je tým nadbytočný.
+`.github/workflows/ops-monitor.yml` zostáva zámerne: kontroluje web zvonka,
+takže ohlási aj výpadok servera, pri ktorom nebeží ani cron, a navyše overuje,
+že interné cesty vracajú 403/404. Lokálna úloha by bežala iba pri zapnutom
+počítači, preto ho plnohodnotne nenahradí.
 
 ## Trunk
 
@@ -192,6 +198,8 @@ neoverené.
 Starý názov `hooks/check-staged-prettier.sh` a `hooks/check-editorial-format.sh`
 zostávajú ako odkazy na nový skript.
 
-Hook nepokryje commity vytvorené bez projektových hookov (cloudové relácie,
-`--no-verify`, iný počítač bez `hooks/install.ps1`). Tie zachytí iba workflow
-na GitHube, kým zostane zapnutý.
+Workflow `.github/workflows/trunk-check.yaml` bol 2026-12-08 zrušený. Hook
+nepokryje commity vytvorené bez projektových hookov (cloudové relácie,
+`--no-verify`, iný počítač bez `hooks/install.ps1`); takéto commity pred
+zlúčením do `main` skontroluj ručne cez
+`trunk check --upstream=<základ> --no-fix --ci`.

@@ -7,8 +7,8 @@
 # iných bajtoch, než aké deploy.sh nahrá (berie ich z `git show HEAD:...`).
 #
 # Kroky: syntax všetkých PHP súborov, regresná sada, syntax JS sprievodcov.
-# Integračná sada v Dockeri (rovnaká ako bývalý „Regression gate“) beží len
-# pri NEFRO_GATE_INTEGRATION=1, lebo trvá niekoľko minút.
+# Integračná sada v Dockeri (rovnaká ako „Regression gate“) beží pri
+# NEFRO_GATE_INTEGRATION=1; deploy.sh ju nastaví sám, keď delta obsahuje kód.
 
 set -uo pipefail
 
