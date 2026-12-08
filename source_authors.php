@@ -948,5 +948,35 @@ function getSourceArticleAuthors(): array {
         'techniky-punkcie-arteriovenoznej-fistuly-systematicky-prehlad' => ['Suqiong Lei', 'Hang Li', 'Yuanyuan Xiao', 'Junyi Chen', 'Xiaomei Chen'],
         // Diabetes Obes Metab 2026, doi 10.1111/dom.71639, PMID 43128144; autori overení v PubMed 2026-12-08.
         'agonisty-glp1-inhibitory-dpp4-trajektorie-egfr' => ['Gian Paolo Fadini', 'Benedetta Maria Bonora', 'Enrico Longato', 'Giovanni Tubaro', 'Mario Luca Morieri', 'Lucia Frittitta', 'Marco Strazzabosco', 'Marco Giorgio Baroni', 'Frida Leonetti', 'Anna Solini', 'DARWIN‐Renal investigators'],
+        // Am J Nephrol 2026, doi 10.1159/ajn/ablag035, PMID 43007857; autori overení v PubMed 2026-12-08.
+        'sertralin-intradialyzacna-hypotenzia-skrizene-skusanie' => ['Prit Kusirisin', 'Chidchanok Ruengorn', 'Surapon Nochaiwong', 'Kajohnsak Noppakun'],
+        // Am J Transplant 2026, doi 10.1016/j.ajt.2026.11.007, PMID 43035176; autori overení v PubMed 2026-12-08.
+        'protilatky-proti-nefrinu-rekurencia-fsgs-transplantacia' => ['Marie-Camille Lafargue', 'Frank Hullekes', 'Juliette Leon', 'Rucháma Verhoeff', 'Rodrigo Gassen', 'Suvra Mitra', 'Antonio M Fontanella', 'Adela D Mattiazzi', 'George W Burke', 'Alessia Fornoni', 'Gianluca Caridi', 'Andrea Angeletti', 'Irfan Moinuddin', 'Gaurav Gupta', 'Roman Reindl-Schwaighofer', 'Edmund Huang', 'Mathilde Bugnazet', 'Thomas Jouve', 'Paolo Malvezzi', 'Juliana Mansur', 'Gianna Mastroianni-Kirsztajn', 'Anna Buxeda', 'María José Pérez-Sáez', 'Saif A Alenizi', 'Fabiana Agena', 'Italo Jose Araujo Silveira de Sa', 'Elias David-Neto', 'William H Kitchens', 'Enver Akalin', 'Luigi Biancone', 'Giorgia Comai', 'Claudia Bini', 'Gaetano La Manna', 'Alexandre Loupy', 'Lorenzo Gallon', 'Nathalie Bodri', 'Elisabeth Samland', 'Harald Seeger', 'Xingxing S Cheng', 'Aditya S Pawar', 'Sambhavi Krishnamoorthy', 'Santhi Voora', 'Felicitas E Hengel', 'Nicola M Tomas', 'Tobias B Huber', 'Audrey Uffing', 'Stefan P Berger', 'Christian Leguern', 'Dany Anglicheau', 'Paolo Cravedi', 'Leonardo V Riella'],
+        // Kidney Int 2026, doi 10.1016/j.kint.2026.10.023, PMID 43020183; autori overení v PubMed 2026-12-08.
+        'inhibitory-ras-apol1-ckd-cric-sprint' => ['Clara J Fischman', 'Jarcy Zee', 'Yizhe Xu', 'Yuxin Zhao', 'Adam Bress', 'Blessing Ofori-Atta', 'Rachel Shulman', 'Jaden Crump', 'Daniel J Rader', 'Jordana B Cohen', 'CRIC Study Investigators'],
+        // Clin Kidney J 2026, doi 10.1093/ckj/sfag386, PMID 43034494; autori overení v PubMed 2026-12-08.
+        'pokles-egfr-po-inhibitoroch-sglt2-kratkodoba-mortalita' => ['Qi Gao', 'Zhou Ma', 'Weirong Ren', 'Yaping Yu', 'Lunlun Wu', 'Zhiqin Zhang', 'Zhongcai Wu', 'Shiyu Zhou', 'Licong Su', 'Yanqin Li', 'Fan Luo', 'Yuxin Lin', 'Junwu Dong', 'Honglan Wei'],
+        // Clin Kidney J 2026, doi 10.1093/ckj/sfag364, PMID 43032270; autori overení v PubMed 2026-12-08.
+        'hypokalciemia-denosumab-romosozumab-dialyza' => ['Takahiro Imaizumi', 'Nobuhiro Nishibori', 'Masaki Okazaki', 'Koya Nagase', 'Yuko Asano', 'Yoshihisa Takada', 'Tomoko Handa', 'Daisuke Ito', 'Atsushi Hashizume', 'Shoichi Maruyama'],
+        // Nephrol Dial Transplant 2026, doi 10.1093/ndt/gfag256, PMID 43008308; autori overení v PubMed 2026-12-08.
+        'svrbenie-pokrocila-ckd-bez-dialyzy-studia-equal' => ['Enise Çelebi', 'Merel van Diepen', 'Nicholas C Chesnaye', 'Vianda S Stel', 'Marie Evans', 'Maria K Svensson', 'Fergus J Caskey', 'Maria Pippias', 'Claudia Torino', 'Antonio Vilasi', 'Maciej Szymczak', 'Christiane Drechsler', 'Christoph Wanner', 'Friedo W Dekker', 'Ellen K Hoogeveen', 'on be half of the EQUAL study investigators'],
+        // Kidney Int 2026, doi 10.1016/j.kint.2026.10.034, PMID 43057619; autori overení v PubMed 2026-12-08.
+        'sklon-gfr-fenofibrat-skusanie-field' => ['Alexandra Gallagher', 'Rachel L O\'Connell', 'George Mangos', 'Brendan Smyth', 'Timothy M E Davis', 'Alicia J Jenkins', 'Russell S Scott', 'David Sullivan', 'Marja-Riitta Taskinen', 'Anthony C Keech', 'Meg J Jardine', 'FIELD Investigators'],
+        // Clin Transplant 2026, doi 10.1111/ctr.70786, PMID 43145004; autori overení v PubMed 2026-12-08.
+        'hepatitida-e-po-transplantacii-solidnych-organov-prehlad' => ['Cybele Lara R Abad', 'Raymund R Razonable'],
+        // J Vasc Access 2026, doi 10.1177/11297298261501712, PMID 43012443; autori overení v PubMed 2026-12-08.
+        'balon-s-liekom-juxtaanastomoticka-stenoza-radiocefalickej-fistuly' => ['Erturk Ozan', 'Kocaaslan Cemal', 'Bayraktar F Avni', 'Topcu Sen Sebil Merve', 'Atambay Aykan', 'Ture Osman', 'Kocak Burak', 'Aydın Huseyin Bilal', 'Sarıtemur Hatice Hande', 'Aydın Ebuzer'],
+        // Clin Transplant 2026, doi 10.1111/ctr.70762, PMID 43084341; autori overení v PubMed 2026-12-08.
+        'darca-po-obehovej-smrti-vek-darcu-kdri' => ['Daniel M Kaufman', 'James D Perkins', 'Ramasamy Bakthavatsalam', 'Nicolae Leca', 'Lena Sibulesky'],
+        // Am J Kidney Dis 2026, doi 10.1053/j.ajkd.2026.07.024, PMID 43051363; autori overení v PubMed 2026-12-08.
+        'prestat-fajcit-akutne-poskodenie-obliciek-korejska-kohorta' => ['Soo-Young Yoon', 'Min-Ho Kim', 'Young Shin Lee', 'Dong Young Lee', 'Eunhee Ha', 'Dosang Cho', 'Yu Ho Lee', 'Jin Sug Kim', 'Hyeon Seok Hwang', 'Kyunghwan Jeong', 'Jae-Hong Ryoo'],
+        // Kidney Med 2026, doi 10.1016/j.xkme.2026.101536, PMID 43022805; autori overení v PubMed 2026-12-08.
+        'citratova-antikoagulacia-nizka-davka-ckrt' => ['Naga Sumanth R Gopireddy', 'Imran Khawaja', 'Sahil Grover', 'Gwyndolyn M Radford', 'Mony Fraer', 'Jonathan M Nizar', 'Lisa M Antes', 'Benjamin R Griffin'],
+        // Kidney360 2026, doi 10.34067/KID.0000001458, PMID 43071488; autori overení v PubMed 2026-12-08.
+        'vymena-plazmy-anca-vaskulitida-po-pexivas' => ['Lucy Zheng', 'Jacob Zheng', 'Mrittika Deb', 'Samuel Tan', 'Wenchy Tan', 'Maximillian Lee'],
+        // Diabetes Care 2026, doi 10.2337/dc26-1647, PMID 43070923; autori overení v PubMed 2026-12-08.
+        'tirzepatid-deti-diabetes-2-typu-hyperfiltracia' => ['Petter Bjornstad', 'Tamara S Hannon', 'Juan M Maldonado', 'Kari Ranta', 'Karthik Chandrasekhar Pamidipati', 'Hiren Patel', 'Brandon K Bergman'],
+        // Kidney Int Rep 2027, doi 10.1016/j.ekir.2026.107128, PMID 43032296; autori overení v PubMed 2026-12-08.
+        'mezagitamab-anti-cd38-iga-nefropatia-96-tyzdnov' => ['Jonathan Barratt', 'Dong Ki Kim', 'Inwhee Park', 'Jessica Ryan', 'Yosuke Saka', 'Mamiko Shimamoto', 'Yusuke Suzuki', 'Iwona Dobler', 'M K Farmer', 'Cheryl Li', 'Van Anh Nguyen', 'Parth Patwari'],
     ];
 }

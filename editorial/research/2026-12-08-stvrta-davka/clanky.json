@@ -1,0 +1,122 @@
+[
+  {
+    "n": "01",
+    "slug": "sertralin-intradialyzacna-hypotenzia-skrizene-skusanie",
+    "refs": ["43007857", "26174461", "41827600"],
+    "title": "Sertralín na prevenciu intradialyzačnej hypotenzie: skrížené skúšanie SLATAN",
+    "excerpt": "V randomizovanom skríženom skúšaní s 37 hemodialyzovanými pacientmi znížil sertralín počet epizód intradialyzačnej hypotenzie z 4,2 na 2,5 na pacienta. Ide o malé štvortýždňové obdobia liečby.",
+    "alt": "Prázdne dialyzačné kreslo pri hemodialyzačnom prístroji v tlmenom svetle."
+  },
+  {
+    "n": "02",
+    "slug": "protilatky-proti-nefrinu-rekurencia-fsgs-transplantacia",
+    "refs": ["43035176", "38804512"],
+    "title": "Protilátky proti nefrínu a rekurencia FSGS po transplantácii obličky",
+    "excerpt": "Protilátky proti nefrínu pred transplantáciou malo 8 % pacientov s primárnou FSGS. Rekurenciu v štepe malo 73 % z nich oproti 38 % séronegatívnych, negatívny test teda riziko nevylučuje.",
+    "alt": "Mikrotitračná doštička s farebnými jamkami testu ELISA v laboratóriu."
+  },
+  {
+    "n": "03",
+    "slug": "inhibitory-ras-apol1-ckd-cric-sprint",
+    "refs": ["43020183", "24206458", "38490803"],
+    "title": "Inhibítory renín-angiotenzínového systému pri CKD podmienenej APOL1: analýza CRIC a SPRINT",
+    "excerpt": "U 3418 černošských účastníkov kohorty CRIC a skúšania SPRINT bola liečba inhibítormi RAS spojená s podobne nižším rizikom obličkových výsledkov pri nule, jednej aj dvoch rizikových alelách APOL1.",
+    "alt": "Model dvojitej závitnice DNA na laboratórnom stole pri skúmavkách."
+  },
+  {
+    "n": "04",
+    "slug": "pokles-egfr-po-inhibitoroch-sglt2-kratkodoba-mortalita",
+    "refs": ["43034494", "33316282", "41082889", "38490803"],
+    "title": "Výrazný pokles eGFR po začatí inhibítorov SGLT2 a krátkodobá mortalita hospitalizovaných pacientov",
+    "excerpt": "Pokles eGFR o 20 % a viac po začatí SGLT2i malo 22,5 % hospitalizovaných pacientov s CKD a bol spojený s vyššou mortalitou do 45 dní, nie neskôr. Ide o observačný výsledok s malým počtom úmrtí.",
+    "alt": "Nemocničné lôžko s monitorom a skúmavkami na odber krvi na stolíku."
+  },
+  {
+    "n": "05",
+    "slug": "hypokalciemia-denosumab-romosozumab-dialyza",
+    "refs": ["43032270", "38241060", "36970786", "30675420"],
+    "title": "Hypokalciémia po liekoch na osteoporózu u dialyzovaných pacientov",
+    "excerpt": "U dialyzovaných pacientov sa hypokalciémia po začatí liečby vyskytla u 50,9 % pacientov s denosumabom a 46,7 % s romosozumabom oproti 14,8 % s bisfosfonátmi. Rizikom bol aj vyšší parathormón.",
+    "alt": "Röntgenový snímok kostí predlaktia na presvetľovacej doske."
+  },
+  {
+    "n": "06",
+    "slug": "svrbenie-pokrocila-ckd-bez-dialyzy-studia-equal",
+    "refs": ["43008308", "30975656"],
+    "title": "Svrbenie u starších pacientov s CKD v štádiách 4 až 5 bez dialýzy: sedem rokov štúdie EQUAL",
+    "excerpt": "V štúdii EQUAL malo svrbenie priemerne 55 % pacientov vo veku nad 65 rokov s CKD 4 až 5 bez dialýzy, štvrtina s vysokou záťažou. Príznak v čase kolísal, preto treba naň pýtať opakovane.",
+    "alt": "Ruka staršieho človeka na predlaktí s jemne suchou kožou na svetlom pozadí."
+  },
+  {
+    "n": "07",
+    "slug": "sklon-gfr-fenofibrat-skusanie-field",
+    "refs": ["43057619", "16310551", "37330614"],
+    "title": "Sklon glomerulovej filtrácie pri fenofibráte: sekundárna analýza skúšania FIELD",
+    "excerpt": "Fenofibrát v skúšaní FIELD zhoršil celkový sklon eGFR aj zložený obličkový ukazovateľ, po vymytí lieku sa však ukázal prínos. Ukazovatele založené na kreatiníne môžu pri takých liekoch zavádzať.",
+    "alt": "Graf s klesajúcou krivkou na papieri vedľa kalkulačky a pera."
+  },
+  {
+    "n": "08",
+    "slug": "hepatitida-e-po-transplantacii-solidnych-organov-prehlad",
+    "refs": ["43145004", "24645943", "29609832"],
+    "title": "Hepatitída E po transplantácii solídnych orgánov: systematický prehľad",
+    "excerpt": "Prehľad 272 prípadov hepatitídy E po transplantácii, z toho 124 príjemcov obličky: infekcia bola väčšinou bezpríznaková, diagnóza oneskorená o sedem mesiacov a u 63,6 % prešla do chronickej formy.",
+    "alt": "Skúmavky so vzorkami krvi v stojane pri prístroji na molekulárne vyšetrenie."
+  },
+  {
+    "n": "09",
+    "slug": "balon-s-liekom-juxtaanastomoticka-stenoza-radiocefalickej-fistuly",
+    "refs": ["43012443", "32813949"],
+    "title": "Balón s liekom pri juxtaanastomotickej stenóze radiocefalickej fistuly: dvojročné výsledky",
+    "excerpt": "Po angioplastike balónom s liekom pri juxtaanastomotickej stenóze radiocefalickej fistuly bola primárna priechodnosť po dvoch rokoch 30,4 % a sekundárna 46,4 %. Štúdia nemala kontrolnú skupinu.",
+    "alt": "Angioplastický balónový katéter na sterilnej rúške v intervenčnej sále."
+  },
+  {
+    "n": "10",
+    "slug": "darca-po-obehovej-smrti-vek-darcu-kdri",
+    "refs": ["43084341", "19623019", "23261146"],
+    "title": "Riziko obličky od darcu po obehovej smrti závisí od veku darcu: dôsledky pre KDRI",
+    "excerpt": "V registri OPTN mali obličky od darcov po obehovej smrti mladších ako 55 rokov výsledky blízke darcom po smrti mozgu, pri starších darcoch riziko stúpalo. Interakcia bola len hraničná.",
+    "alt": "Chladiaci transportný box na orgány na nemocničnej chodbe."
+  },
+  {
+    "n": "11",
+    "slug": "prestat-fajcit-akutne-poskodenie-obliciek-korejska-kohorta",
+    "refs": ["43051363", "38070588"],
+    "title": "Prestať fajčiť a riziko akútneho poškodenia obličiek: celoštátna kórejská kohorta",
+    "excerpt": "V kohorte 1,15 milióna Kórejčanov mali nefajčiari o 36 % nižšie riziko hospitalizácie pre akútne poškodenie obličiek ako fajčiari a u bývalých fajčiarov riziko klesalo s dĺžkou abstinencie.",
+    "alt": "Zlomená cigareta na tmavom povrchu."
+  },
+  {
+    "n": "12",
+    "slug": "citratova-antikoagulacia-nizka-davka-ckrt",
+    "refs": ["43022805", "33095849"],
+    "title": "Citrátová antikoagulácia s nízkou dávkou pri kontinuálnej náhrade funkcie obličiek",
+    "excerpt": "Stratégia citrátovej antikoagulácie s nízkou dávkou predĺžila životnosť filtra pri CKRT oproti liečbe bez antikoagulácie len o päť hodín, pri nízkom výskyte hypokalciémie a hromadenia citrátu.",
+    "alt": "Mimotelový okruh s filtrom a vakmi s roztokmi pri lôžku na jednotke intenzívnej starostlivosti."
+  },
+  {
+    "n": "13",
+    "slug": "vymena-plazmy-anca-vaskulitida-po-pexivas",
+    "refs": ["43071488", "32053298", "38388102"],
+    "title": "Výmena plazmy pri ANCA vaskulitíde po skúšaní PEXIVAS: vývoj v amerických nemocniciach",
+    "excerpt": "Podiel hospitalizácií pre ANCA vaskulitídu s výmenou plazmy klesol v Spojených štátoch po skúšaní PEXIVAS zo 4 % na 2 %, pri potrebe dialýzy z 35 % na 14 %. Údaje neposudzujú vhodnosť liečby.",
+    "alt": "Prístroj na terapeutickú výmenu plazmy s vakmi plazmy v nemocničnej miestnosti."
+  },
+  {
+    "n": "14",
+    "slug": "tirzepatid-deti-diabetes-2-typu-hyperfiltracia",
+    "refs": ["43070923", "40975112", "37434027"],
+    "title": "Tirzepatid a obličky u detí a dospievajúcich s diabetom 2. typu",
+    "excerpt": "V skúšaní SURPASS-PEDS znížil tirzepatid eGFR u mladých s diabetom 2. typu, viac ako dvojnásobne pri východiskovej hyperfiltrácii. Autori to vysvetľujú zmiernením hyperfiltrácie.",
+    "alt": "Injekčné pero a glukomer na stole vedľa školského batohu."
+  },
+  {
+    "n": "15",
+    "slug": "mezagitamab-anti-cd38-iga-nefropatia-96-tyzdnov",
+    "refs": ["43032296", "40975525", "40581166"],
+    "title": "Mezagitamab pri IgA nefropatii: výsledky otvorenej štúdie po 96 týždňoch",
+    "excerpt": "V otvorenej štúdii fázy 1b so 17 pacientmi s IgA nefropatiou bol mezagitamab dobre znášaný a proteinúria bola po 96 týždňoch nižšia o 53,4 %. Štúdia nemala kontrolnú skupinu.",
+    "alt": "Injekčná striekačka a liekovka s čírym roztokom na sterilnom podnose."
+  }
+]
