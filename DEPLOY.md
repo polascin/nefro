@@ -4,24 +4,20 @@ Predvolený spôsob nasadenia je lokálny SFTP hook (`hooks/post-commit`,
 `hooks/post-merge`, `hooks/deploy.sh`). Hooky sa zapájajú cez
 `pwsh -File ./hooks/install.ps1` a `core.hooksPath=hooks`.
 
-GitHub Actions (`.github/workflows/deploy.yml`) vždy vykonajú validáciu.
-Produkčný job beží iba pri repository variable `NEFRO_DEPLOY_MODE=actions`;
-pri chýbajúcej alebo inej hodnote sa preskočí aj po manuálnom spustení workflow.
-V režime Actions sa po pushi do `main` alebo cez **Run workflow** repozitár
-zosynchronizuje rsyncom do web rootu na WebSupport.
-Súbory vylúčené v `.deployignore` sa nenasadzujú; `--delete` sa nepoužíva,
-takže serverové súbory mimo repozitára zostávajú nedotknuté. Push s
-`[skip deploy]` v commit message deploy preskočí.
+Jediným spôsobom nasadenia je lokálny SFTP hook. Workflow GitHub Actions
+`.github/workflows/deploy.yml` bol 2026-12-08 zrušený (najprv vypnutý na GitHube,
+potom odstránený z repozitára). Jeho produkčný job sa od 2026-10-27 preskakoval,
+lebo repository variable `NEFRO_DEPLOY_MODE` mala hodnotu `sftp`; na `main` teda
+vykonával iba PHP lint a integračnú sadu `regressions.yml`.
 
-Samotná prítomnosť secrets nestačí na zapnutie produkčného jobu. Stav nasadenia
-over podľa vykonaných krokov konkrétneho behu, nie podľa zeleného výsledku
-validácie alebo historického dátumu konfigurácie.
+Tieto kontroly na `main` nahrádza lokálna brána `hooks/local_gate.sh` (PHP lint,
+regresie, syntax JS) pred každým SFTP nasadením. Integračnú sadu (Docker) brána
+spustí iba pri `NEFRO_GATE_INTEGRATION=1`; na pracovných vetvách ju naďalej
+spúšťa `branch-regressions.yml`. `NEFRO_DEPLOY_MODE=actions` aj
+`NEFRO_DEPLOY_GATE=github` `hooks/deploy.sh` odmietne.
 
-Pred prepnutím na Actions vypni lokálne nasadzovanie cez strojovú konfiguráciu
-`NEFRO_DEPLOY_MODE=actions` v lokálnom deploy env súbore. Potom nastav rovnomennú
-repository variable. Pri návrate na SFTP postupuj opačne: najprv vypni Actions,
-počkaj na dokončenie rozbehnutých jobov a až potom znovu povoľ lokálny deploy. Over drift
-a synchronizuj PDF až po dokončení všetkých nasadení.
+`.deployignore` zostáva ako druhý zoznam interných adresárov, ktorý kontroluje
+`tools/test_internal_dirs_deny.php`.
 
 ## Prevádzkové signály a zálohy
 
@@ -71,49 +67,30 @@ nezahŕňa, takže `setup_db.php` (migrácie) treba po nasadení spustiť ručne
 
 ## Povinné regresie
 
-Pred nasadením musí prejsť izolovaná sada podľa
-[`tools/integration/README.md`](tools/integration/README.md). Actions deploy čaká
-na regresný job; SFTP čaká na úspešný CI workflow presného HEAD. Pri nedostupnom
-GitHub CLI/API sa produkčný upload nevykoná. `--dry-run` a `--remote-commit`
-zostávajú čitateľné bez tejto brány. Pri chránenej vetve používaj pracovnú vetvu
-a pull request, nie neoverený priamy push na `main`.
+Pred SFTP nasadením musí prejsť lokálna brána `hooks/local_gate.sh` pre presný
+HEAD. Úplnú izolovanú sadu podľa
+[`tools/integration/README.md`](tools/integration/README.md) zapneš
+`NEFRO_GATE_INTEGRATION=1`. `--dry-run` a `--remote-commit` bránu nepotrebujú.
 
 ## UPSERT zmenených článkov
 
-Rsync nahrá `add_<slug>_article.php`, ale obsah v databáze sa zmení až jeho
-spustením. Workflow preto po rsyncu spustí cez SSH každý **upravený**
-(`--diff-filter=M`) `add_*_article.php` z daného pushu a potom
-`generate_all_article_pdfs.php --stale`.
+Po SFTP uploade `hooks/deploy.sh` spustí cez SSH každý **upravený**
+`add_*_article.php` z nasadzovanej delty a potom `generate_all_article_pdfs.php --stale`.
+Nové články sa automaticky nespúšťajú: pri prvom vložení šablóna rozosiela
+newsletter avízo, preto ich publikuj ručne podľa
+[PUBLIKOVANIE_CLANKOV.md](PUBLIKOVANIE_CLANKOV.md).
 
-**Nové články (`--diff-filter=A`) sa zámerne nespúšťajú.** Pri prvom vložení
-šablóna rozosiela newsletter avízo a to nesmie spustiť CI bez dozoru — nový
-článok publikuj ručne podľa [PUBLIKOVANIE_CLANKOV.md](PUBLIKOVANIE_CLANKOV.md).
-Pri úprave existujúceho článku sa avízo neposiela (`rc === 2`), takže
-automatický UPSERT je bezpečný.
+## Zvyšky po zrušenom workflow
 
-## GitHub Secrets (Settings → Secrets and variables → Actions)
+V GitHub secrets zostávajú `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PORT`,
+`DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` a `DEPLOY_REMOTE_PATH` z 11. 9. 2026.
+Žiadny workflow ich už nepoužíva. `DEPLOY_SSH_KEY` je samostatný CI kľúč
+`nefro-ci-github-20260911` (ED25519,
+`SHA256:tELE+ZdlFIgmYxTY1dkdhQucbI6ulFOT7O6ji6XKxs8`), ktorého verejná časť je
+v `~/.ssh/authorized_keys` na serveri. Lokálny hook používa iný kľúč
+(`nefro-deploy-20260519`), takže odstránenie CI kľúča zo servera a secrets
+z GitHubu lokálne nasadzovanie neovplyvní. Pred úpravou `authorized_keys`
+vytvor zálohu s časovou pečiatkou.
 
-| Secret               | Popis                                                                   |
-| -------------------- | ----------------------------------------------------------------------- |
-| `DEPLOY_HOST`        | SSH host, napr. `shell.r1.websupport.sk`                                |
-| `DEPLOY_USER`        | SSH používateľ, napr. `uid58858`                                        |
-| `DEPLOY_PORT`        | SSH port (WebSupport shell používa `26650`; predvolené `22`)            |
-| `DEPLOY_SSH_KEY`     | Celý obsah privátneho SSH kľúča                                         |
-| `DEPLOY_KNOWN_HOSTS` | Host key servera (`ssh-keyscan -p <port> <host>`), formát `[host]:port` |
-| `DEPLOY_REMOTE_PATH` | `/data/8/6/868f981d-e598-4e71-b7f5-246f2e180cef/polascin.net/sub/nefro` |
-
-Fingerprint z `ssh-keyscan` over aj nezávisle u poskytovateľa hostingu.
-
-`DEPLOY_SSH_KEY` je **samostatný CI kľúč** `nefro-ci-github-20260911`
-(ED25519, `SHA256:tELE+ZdlFIgmYxTY1dkdhQucbI6ulFOT7O6ji6XKxs8`), nie osobný
-kľúč `nefro-deploy-20260519` používaný lokálnym hookom. Privátna časť existuje
-len v GitHub secrets, lokálna kópia bola po nastavení zmazaná. **Rotácia:**
-vygeneruj nový pár, pridaj verejnú časť do `~/.ssh/authorized_keys` na serveri,
-prepíš secret a zmaž starý riadok — lokálny prístup tým nie je dotknutý.
-Záloha pôvodného súboru je na serveri ako `~/.ssh/authorized_keys.bak-20260911`.
-
-Súbežné nasadzovanie cez SFTP a Actions nie je bezpečná záloha: rsync môže
-prepísať novšie serverové PDF a UPSERT ho môže opäť regenerovať počas synchronizácie.
-Beh 128 tento rozdiel potvrdil porovnaním SHA-256. Používaj jeden režim.
 Hooky neodinštalúvaj mazaním `.git/hooks/post-commit`; projekt používa `hooks/`
 cez `core.hooksPath` a validácia musí zostať zapnutá.

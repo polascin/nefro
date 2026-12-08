@@ -90,10 +90,10 @@ bash tools/integration/run.sh
 
 Pri nasadení ju zapneš premennou `NEFRO_GATE_INTEGRATION=1` (trvá niekoľko minút).
 
-### Návrat ku GitHub CI
+### GitHub CI
 
-`NEFRO_DEPLOY_GATE=github` v `~/.config/nefro/deploy.env` vráti pôvodné čakanie
-na úspešný beh `deploy.yml` (`tools/wait_for_ci.php`). Predvolená hodnota je `local`.
+Workflow `deploy.yml` bol 2026-12-08 zrušený. Brána je výlučne lokálna;
+`NEFRO_DEPLOY_GATE=github` aj `NEFRO_DEPLOY_MODE=actions` deploy odmietne.
 
 Strojovo lokálne nastavenie sa číta z `~/.config/nefro/deploy.env`, takže Mac
 a Windows môžu používať odlišné SSH identity bez synchronizácie cez repozitár.
