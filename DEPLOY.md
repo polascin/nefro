@@ -80,17 +80,14 @@ Nové články sa automaticky nespúšťajú: pri prvom vložení šablóna rozo
 newsletter avízo, preto ich publikuj ručne podľa
 [PUBLIKOVANIE_CLANKOV.md](PUBLIKOVANIE_CLANKOV.md).
 
-## Zvyšky po zrušenom workflow
+## Odstránené prístupové údaje workflow
 
-V GitHub secrets zostávajú `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PORT`,
-`DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` a `DEPLOY_REMOTE_PATH` z 11. 9. 2026.
-Žiadny workflow ich už nepoužíva. `DEPLOY_SSH_KEY` je samostatný CI kľúč
-`nefro-ci-github-20260911` (ED25519,
-`SHA256:tELE+ZdlFIgmYxTY1dkdhQucbI6ulFOT7O6ji6XKxs8`), ktorého verejná časť je
-v `~/.ssh/authorized_keys` na serveri. Lokálny hook používa iný kľúč
-(`nefro-deploy-20260519`), takže odstránenie CI kľúča zo servera a secrets
-z GitHubu lokálne nasadzovanie neovplyvní. Pred úpravou `authorized_keys`
-vytvor zálohu s časovou pečiatkou.
+Dňa 2026-12-08 boli z GitHubu odstránené secrets `DEPLOY_HOST`, `DEPLOY_USER`,
+`DEPLOY_PORT`, `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` a `DEPLOY_REMOTE_PATH`.
+Zo servera bol odstránený verejný CI kľúč `nefro-ci-github-20260911` (ED25519,
+`SHA256:tELE+ZdlFIgmYxTY1dkdhQucbI6ulFOT7O6ji6XKxs8`); záloha pred zmenou je
+`~/.ssh/authorized_keys.bak-20261208-090801`. Lokálny hook používa kľúč
+`nefro-deploy-20260519`, ktorého sa zmena netýka.
 
 Hooky neodinštalúvaj mazaním `.git/hooks/post-commit`; projekt používa `hooks/`
 cez `core.hooksPath` a validácia musí zostať zapnutá.
