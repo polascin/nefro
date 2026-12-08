@@ -28,5 +28,5 @@ Texty sú v `prispevky.json`. Obrázky: `*-x-threads.jpg` (1600×900) pre X a Th
 
 - Trvalé odkazy na Facebooku doplnené a overené otvorením príspevku.
 - Vlákno o lupuse na X 8. 12. 2026 zmazané a zverejnené znova s alt textom (pôvodné ID 2130170018340200947 a 2130170022580629559 už neexistujú).
-- Koncept na X z prvého pokusu zostáva v časti Koncepty, na zmazanie autorom.
+- Nadbytočný koncept na X (príspevok o PTH z prvého pokusu) zmazaný 8. 12. 2026, Koncepty sú prázdne.
 - Priame URL na PDF vracajú 403 zámerne (`pdf/.htaccess`: `Require all denied`); PDF sa sťahujú cez `download_pdf.php` po prihlásení. Súbory na serveri existujú.

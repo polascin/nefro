@@ -262,6 +262,30 @@ if ((DRY_RUN)); then
 	exit 0
 fi
 
+# Integračná sada (Docker) nahrádza GitHub „Regression gate“ na main. Ak ju
+# NEFRO_GATE_INTEGRATION nevynúti (1) ani nevypne (0), spustí sa automaticky,
+# keď delta obsahuje kód, nielen obsah (články, PDF, obrázky, dokumentáciu).
+if [[ -z ${NEFRO_GATE_INTEGRATION:-} && -z ${NEFRO_GATE_CMD:-} ]]; then
+	CODE_CHANGED=0
+	for path in ${UPLOADS[@]+"${UPLOADS[@]}"} ${DELETES[@]+"${DELETES[@]}"}; do
+		case $path in
+		add_*_article.php | pdf/* | img/* | *.md | *.pdf | *.png | *.jpg | *.jpeg | *.webp | *.svg) ;;
+		*)
+			CODE_CHANGED=1
+			break
+			;;
+		esac
+	done
+	if ((CODE_CHANGED)); then
+		if docker info >/dev/null 2>&1; then
+			echo "[deploy] Delta obsahuje kód: spúšťam aj integračnú sadu (niekoľko minút)."
+			export NEFRO_GATE_INTEGRATION=1
+		else
+			echo "[deploy] UPOZORNENIE: delta obsahuje kód, ale Docker nie je dostupný; integračná sada sa nespustí." >&2
+		fi
+	fi
+fi
+
 # Brána pred nasadením je lokálna (hooks/local_gate.sh), aby vývoj nezávisel
 # od GitHubu. NEFRO_GATE_CMD umožní v izolovanom teste podstrčiť vlastnú bránu.
 case ${NEFRO_DEPLOY_GATE:-local} in
