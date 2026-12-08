@@ -1,0 +1,122 @@
+[
+  {
+    "n": "01",
+    "slug": "znizovanie-krvneho-tlaku-kardiovaskularne-riziko-metaanalyza",
+    "refs": ["43084787", "33933205", "33637192", "34010531"],
+    "title": "Zníženie krvného tlaku naprieč spektrom kardiovaskulárneho rizika",
+    "excerpt": "Metaanalýza 51 randomizovaných štúdií ukázala rovnaký relatívny prínos zníženia tlaku pri nízkom aj vysokom riziku. Absolútny zisk pri nízkom riziku je však malý a renálne nežiaduce udalosti častejšie.",
+    "alt": "Ručný tlakomer s manžetou a fonendoskopom na drevenom stole."
+  },
+  {
+    "n": "02",
+    "slug": "belatacept-everolimus-mykofenolat-cmv-transplantacia-obliciek",
+    "refs": ["43148651", "26816011", "29752413", "40200403"],
+    "title": "Belatacept s everolimom alebo s mykofenolátom: riziko CMV po transplantácii obličky",
+    "excerpt": "Kohorta 295 príjemcov obličky na belatacepte ukázala vyšší výskyt CMV DNAémie pri kombinácii s mykofenolátom, no nižší pri kombinácii s everolimom. Ide o observačné údaje z jedného centra.",
+    "alt": "Vírusové častice s obalom a povrchovými glykoproteínmi v trojrozmernom zobrazení."
+  },
+  {
+    "n": "03",
+    "slug": "hemodialyza-dvakrat-tyzdenne-komplikacie-cievneho-pristupu",
+    "refs": ["43107264", "32778223", "41426040"],
+    "title": "Hemodialýza dvakrát týždenne a komplikácie cievneho prístupu",
+    "excerpt": "V kohorte DOMESTICO s 1227 pacientmi mala hemodialýza dvakrát týždenne o 39 % nižšie riziko komplikácií arteriovenózneho prístupu. Pri katétroch sa riziko nelíšilo. Ide o observačné údaje.",
+    "alt": "Predlaktie s napojenými dialyzačnými ihlami a krvnými linkami."
+  },
+  {
+    "n": "04",
+    "slug": "choroba-anti-gbm-turecky-register-tsn-gold",
+    "refs": ["43146455", "40973182", "11388816", "28506760", "34556256"],
+    "title": "Choroba anti-GBM v tureckom registri TSN-GOLD",
+    "excerpt": "Register 47 pacientov s chorobou anti-GBM zaznamenal alveolárne krvácanie u 42,6 %, zlyhanie obličiek u 25,5 % a úmrtie u 19,1 %. Najlepším prediktorom zlyhania obličiek bol vstupný kreatinín.",
+    "alt": "Glomerulus s polmesiačikom v Bowmanovom priestore v histologickom reze."
+  },
+  {
+    "n": "05",
+    "slug": "antagonisty-endotelinovych-receptorov-iga-nefropatia-metaanalyza",
+    "refs": ["43121877", "37931634", "39460694", "40975564"],
+    "title": "Antagonisty endotelínových receptorov pri IgA nefropatii: metaanalýza",
+    "excerpt": "Metaanalýza piatich randomizovaných skúšaní s 1058 pacientmi s IgA nefropatiou ukázala väčší pokles proteinúrie a pomalší pokles glomerulovej filtrácie, pri častejšej anémii a edémoch.",
+    "alt": "Kapilárne kľučky glomerulu s bunkami a receptormi v trojrozmernom zobrazení."
+  },
+  {
+    "n": "06",
+    "slug": "daratumumab-recidiva-fsgs-po-transplantacii-obliciek",
+    "refs": ["43146207", "34556256", "38804512"],
+    "title": "Daratumumab pri recidíve FSGS po transplantácii obličky",
+    "excerpt": "Systematický prehľad 74 príjemcov obličky s recidívou FSGS uvádza pri daratumumabe úplnú remisiu u 57 %. Podklady tvoria kazuistiky a malé série bez kontrolnej skupiny.",
+    "alt": "Podocyty s výbežkami na povrchu glomerulovej kapiláry v trojrozmernom zobrazení."
+  },
+  {
+    "n": "07",
+    "slug": "armanniho-ebsteinove-lezie-inhibitory-sglt2-biopsia",
+    "refs": ["43105560", "32970396", "36331190"],
+    "title": "Armanniho a Ebsteinove lézie pri liečbe inhibítormi SGLT2",
+    "excerpt": "Japonská štúdia biopsií našla Armanniho a Ebsteinove lézie u 81 % pacientov liečených inhibítormi SGLT2, aj bez diabetu. Nález v biopsii preto už nemusí znamenať zle kontrolovaný diabetes.",
+    "alt": "Histologický rez tubulmi so svetlými vakuolizovanými bunkami."
+  },
+  {
+    "n": "08",
+    "slug": "gd-iga1-dapagliflozin-iga-nefropatia",
+    "refs": ["43107050", "29740706", "33878338"],
+    "title": "Galaktózovo deficientný IgA1 po začatí dapagliflozínu pri IgA nefropatii",
+    "excerpt": "U 29 pacientov s IgA nefropatiou klesli po začatí dapagliflozínu hodnoty Gd-IgA1 v sére aj v moči. Štúdia nemala kontrolnú skupinu a autori ju označujú za generujúcu hypotézy.",
+    "alt": "Molekuly imunoglobulínu A s glykánovými reťazcami v trojrozmernom zobrazení."
+  },
+  {
+    "n": "09",
+    "slug": "frakcna-exkrecia-horcika-hypomagneziemia-diagnostika",
+    "refs": ["43143791", "25540137"],
+    "title": "Močové indexy horčíka pri diagnostike hypomagneziémie",
+    "excerpt": "Francúzska štúdia s 88 dospelými ukázala, že obličkovú a mimoobličkovú stratu horčíka najlepšie rozlišuje frakčná exkrécia horčíka z rannej moči nalačno. Odpad za 24 hodín nestačil.",
+    "alt": "Skúmavky so vzorkami moču v stojane v laboratóriu."
+  },
+  {
+    "n": "10",
+    "slug": "ct-fenotypy-svalov-myosteatoza-hemodialyza",
+    "refs": ["43133329", "30312372", "39748057"],
+    "title": "Fenotypy svalov na CT a mortalita pacientov na hemodialýze",
+    "excerpt": "V japonskej kohorte 390 hemodialyzovaných pacientov súvisela nízka denzita svalov na CT s vyššou mortalitou aj pri dostatočnom množstve svalov. Celkový test fenotypov nebol významný.",
+    "alt": "Priečny CT rez bruchom so zvýraznenými chrbtovými a brušnými svalmi."
+  },
+  {
+    "n": "11",
+    "slug": "d-dimer-fdp-sledovanie-cievneho-pristupu-hemodialyza",
+    "refs": ["43131397", "32778223"],
+    "title": "D-dimér a FDP pri sledovaní cievneho prístupu na hemodialýze",
+    "excerpt": "Prehľad hodnotí D-dimér a produkty degradácie fibrínu pri sledovaní cievneho prístupu. Dôkazy sú malé a nejednotné, oba ukazovatele patria iba ako doplnok k ultrazvuku a meraniu prietoku.",
+    "alt": "Fibrínová sieť so zachytenými červenými krvinkami v trojrozmernom zobrazení."
+  },
+  {
+    "n": "12",
+    "slug": "chlopnovy-uzaver-arteriovenoznej-fistuly-angioplastika",
+    "refs": ["43104321", "32778223", "41699517"],
+    "title": "Uzáver arteriovenóznej fistuly spôsobený žilovou chlopňou: výsledky angioplastiky",
+    "excerpt": "U 94 pacientov s trombózou radiocefalickej fistuly a chlopňovým uzáverom bola primárna priechodnosť po ultrazvukom vedenej angioplastike 74,5 % po roku a 51,3 % po troch rokoch.",
+    "alt": "Ultrazvuková sonda v ruke v rukavici priložená na predlaktie."
+  },
+  {
+    "n": "13",
+    "slug": "tehotenstvo-na-dialyze-prakticke-odporucania",
+    "refs": ["43142080", "24525032", "26614270"],
+    "title": "Tehotenstvo na dialýze: desať praktických odporúčaní",
+    "excerpt": "Prehľad zhŕňa starostlivosť o ženu na dialýze od plánovania po šestonedelie. Ťažiskom je intenzifikácia hemodialýzy s cieľom udržať ureu pred dialýzou pod 12,5 mmol/l.",
+    "alt": "Prázdne kreslo pri okne s pleteným prehozom a vankúšom."
+  },
+  {
+    "n": "14",
+    "slug": "dfpp-plazmafereza-ab0-inkompatibilna-transplantacia-obliciek",
+    "refs": ["43131399", "30012630", "31006573"],
+    "title": "Dvojitá filtračná plazmaferéza pred AB0-inkompatibilnou transplantáciou obličky",
+    "excerpt": "Kohorta s AB0-inkompatibilnou transplantáciou od žijúceho darcu spojila dvojitú filtračnú plazmaferézu s menším počtom včasných rejekcií. Kontrolné rameno však malo iba 24 pacientov.",
+    "alt": "Prístroj na plazmaferézu s dvoma filtrami a hadicovým systémom."
+  },
+  {
+    "n": "15",
+    "slug": "kdigo-rizikove-kategorie-iga-nefropatia-j-igacs",
+    "refs": ["43137051", "28341274", "38490803", "40975564"],
+    "title": "Rizikové kategórie KDIGO pri IgA nefropatii: japonská kohorta J-IGACS",
+    "excerpt": "V kohorte 941 pacientov s IgA nefropatiou predpovedali rizikové kategórie CHOO podľa KDIGO prognózu nezávisle od histológie. Zlepšenie kategórie do roka súviselo s lepším prežívaním obličky.",
+    "alt": "Farebná mriežka rizika od zelenej po červenú vedľa skúmaviek s močom."
+  }
+]

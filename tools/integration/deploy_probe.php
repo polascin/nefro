@@ -43,7 +43,7 @@ try {
     foreach (['deploy.sh', 'deploy-ignore.txt'] as $name) {
         copy(__DIR__ . '/../../hooks/' . $name, $root . '/hooks/' . $name);
     }
-    foreach (['ci_gate.php', 'wait_for_ci.php'] as $name) {
+    foreach (['ci_gate.php'] as $name) {
         copy(__DIR__ . '/../' . $name, $root . '/tools/' . $name);
     }
     // Náhrada hooks/local_gate.sh: simuluje neúspešnú bránu, zmenu HEAD počas

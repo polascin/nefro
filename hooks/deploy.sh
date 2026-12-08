@@ -58,10 +58,10 @@ if [[ -r $DEPLOY_CONFIG ]]; then
 	source "$DEPLOY_CONFIG"
 fi
 
-# Kontrola produkčného markeru a dry-run musia fungovať aj v režime Actions.
+# Workflow deploy.yml bol 2026-12-08 zrušený; režim Actions už nemá kto vykonať.
 if [[ ${NEFRO_DEPLOY_MODE:-sftp} == actions ]] && ((! REMOTE_COMMIT_ONLY && ! DRY_RUN)); then
-	echo "[deploy] Režim Actions: lokálne SFTP nasadenie je vypnuté."
-	exit 0
+	echo "[deploy] NEFRO_DEPLOY_MODE=actions už nie je podporovaný (deploy.yml bol zrušený); produkcia nebola zmenená." >&2
+	exit 1
 fi
 
 if [[ -n $BASE_REF ]] && ! git rev-parse --verify "${BASE_REF}^{commit}" >/dev/null 2>&1; then
@@ -262,12 +262,12 @@ if ((DRY_RUN)); then
 	exit 0
 fi
 
-# Brána pred nasadením. Predvolene lokálna (hooks/local_gate.sh), aby vývoj
-# nezávisel od GitHubu; NEFRO_DEPLOY_GATE=github vráti čakanie na GitHub CI.
-# NEFRO_GATE_CMD umožní v izolovanom teste podstrčiť vlastnú bránu.
+# Brána pred nasadením je lokálna (hooks/local_gate.sh), aby vývoj nezávisel
+# od GitHubu. NEFRO_GATE_CMD umožní v izolovanom teste podstrčiť vlastnú bránu.
 case ${NEFRO_DEPLOY_GATE:-local} in
 github)
-	GATE_CMD=(php "$REPO_ROOT/tools/wait_for_ci.php" "$DEPLOY_HEAD")
+	echo "[deploy] NEFRO_DEPLOY_GATE=github už nie je podporovaná (deploy.yml bol zrušený); produkcia nebola zmenená." >&2
+	exit 1
 	;;
 local)
 	if [[ -n ${NEFRO_GATE_CMD:-} ]]; then
