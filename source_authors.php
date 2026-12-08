@@ -918,5 +918,35 @@ function getSourceArticleAuthors(): array {
         'lupusova-nefritida-trieda-iii-iv-pociatocna-liecba-metaanalyza-acr' => ['Hassan Kawtharany', 'Gabriel Figueroa-Parra', 'María C. Cuéllar-Gutiérrez', 'Alain Sanchez-Rodriguez', 'Muayad Azzam', 'Christie M. Bartels', 'Joanne S. Cunha', 'Kimberly DeQuattro', 'Andrea Fava', 'Shivani Garg', 'Jessica Greco', 'Priyanka Iyer', 'Andrew S. Johannemann', 'April Jorge', 'Shanthini Kasturi', 'Jana Khawandi', 'Kyriakos A. Kirou', 'Alexandra Legge', 'Kelly V. Liang', 'Megan M. Lockwood', 'Jessica N. Williams', 'Lisa R. Sammaritano', 'Anca Askanase', 'Bonnie L. Bermas', 'Maria Dall\'Era', 'Alí Duarte-García', 'Linda T. Hiraki', 'Brad Rovin', 'Mary Beth F. Son', 'Amy S. Turner', 'Reem A. Mustafa'],
         // Ekonomická analýza Health Econ Rev 2026, štúdia ACCess (doi 10.1186/s13561-026-00829-6, PMID 43108282); autori overení v PubMed a Crossref 2026-12-07, spolupracovníci štúdie vynechaní.
         'blok-plexus-brachialis-avf-ekonomika-access' => ['Alexandru Lucian Gaianu', 'Philip Bennett', 'Roberta Brambilla', 'Emma Aitken'],
+        // JAMA Netw Open 2026, doi 10.1001/jamanetworkopen.2026.47251, PMID 43147561; autori overení v PubMed 2026-12-08.
+        'eplerenon-transplantacia-obliciek-darca-rozsirene-kriteria' => ['Sophie Girerd', 'Frédéric Jaisser', 'Kévin Duarte', 'Didier Ducloux', 'Sophie Caillard', 'Bruno Moulin', 'Claire Tinel', 'Yannick Le Meur', 'Philippe Rieu', 'Christophe Mariat', 'Patrick Rossignol', 'Luc Frimat', 'Nicolas Girerd'],
+        // Am J Nephrol 2026, doi 10.1159/000549804, PMID 43147956; autori overení v PubMed 2026-12-08.
+        'vysadenie-inhibitorov-ras-metaanalyza-randomizovanych-studii' => ['Taihei Suzuki', 'Hiroki Nishiwaki', 'Yoshifusa Abe', 'Yoshitaka Watanabe', 'Shunsuke Yoshida', 'Nobuhiro Kanazawa', 'Hisashi Noma', 'Erika Ota', 'Hirokazu Honda', 'Takeshi Hasegawa'],
+        // Kidney Med 2026, doi 10.1016/j.xkme.2026.101572, PMID 43106794; autori overení v PubMed 2026-12-08.
+        'obinutuzumab-membranozna-nefropatia-metaanalyza' => ['Binxin Wu', 'Yuze Wang', 'Li Guo', 'Yaqing Zhang', 'Yemei Dai', 'Bingjuan Yan', 'Shulei Yao', 'Lihua Wang', 'Xiaole Su'],
+        // Am J Nephrol 2026, doi 10.1159/000550311, PMID 43147948; autori overení v PubMed 2026-12-08.
+        'finerenon-idiopaticka-membranozna-nefropatia' => ['Jia-Yi Li', 'Yu-Lin Zhu', 'Jian-Peng Zhang', 'Jia-Mei Lu', 'Xiao-Yong Yu', 'Jing E', 'Yang Wei', 'Dan-Na Ma', 'Akhmedova Nilufar Sharipovna', 'Jason Choo', 'Chieh Suai Tan', 'Min Qi', 'Yan Li', 'Xiao-Tao Ma', 'Zhe Kang', 'Zhao Chen', 'Xiang-Hui Chen', 'Rong-Guo Fu'],
+        // Am J Nephrol 2026, doi 10.1159/000550352, PMID 43147949; autori overení v PubMed 2026-12-08.
+        'trajektorie-protilatok-anti-pla2r-membranozna-nefropatia' => ['Siwen Gong', 'Dacheng Chen', 'Feng Xu', 'Zhe Li', 'Aijuan Li', 'Zhihong Liu', 'Mengyao Zeng'],
+        // JAMA Netw Open 2026, doi 10.1001/jamanetworkopen.2026.46985, PMID 43131046; autori overení v PubMed 2026-12-08.
+        'objem-a-osmolalita-moca-recidiva-urolitiazy-push' => ['Jonathan D Harper', 'John C Lieske', 'Alana C Desai', 'Gregory E Tasian', 'Miloni Shah', 'Charles D Scales', 'Peter P Reese', 'Sri Sivalingam', 'Hussein R Al-Khalidi', 'Ziya Kirkali', 'Naim M Maalouf'],
+        // Kidney Med 2026, doi 10.1016/j.xkme.2026.101570, PMID 43115753; autori overení v PubMed 2026-12-08.
+        'cvicenie-pocas-hemodialyzy-mortalita-hospitalizacie' => ['Pedro M Martins', 'Diogo V Leal', 'Aníbal A Ferreira', 'Kenneth R Wilund', 'João L Viana'],
+        // Transpl Int 2026, doi 10.3389/ti.2026.17360, PMID 43115352; autori overení v PubMed 2026-12-08.
+        'strojova-perfuzia-studene-skladovanie-dcd-5-rokov' => ['Alexandros K Papageorgiou', 'Fabian Kalt', 'Fabian Rössler', 'Marcel Schneider', 'Jan Philipp Jonas', 'Kerstin Hübel', 'Harmacek Dusan', 'Benoît Mesnard', 'Mara Cvijetic', 'Julien Branchereau', 'Sarvar Abdurakhmonov', 'Saydimurad Ismailov', 'Zohidjon Matkarimov', 'Aklrom Akhmedov', 'Lukas Frick', 'Federico Storni', 'Severin Gloor', 'Timothy M Pawlik', 'David Hoessly', 'Michael Koller', 'Déla Golshayan', 'Manuel Pascual', 'Fadi Haidar', 'Christian Kuhn', 'Nicolas J Müller', 'David W Johnson', 'Philipp Houben', 'Andreas Pascher', 'Jose Oberholzer', 'Dilmurodjon Eshmuminov'],
+        // Transpl Int 2026, doi 10.3389/ti.2026.17103, PMID 43104957; autori overení v PubMed 2026-12-08.
+        'priciny-umrtia-po-transplantacii-obliciek-francuzska-kohorta' => ['Thomas Beaudrey', 'François Séverac', 'Sébastien Loewert', 'Christophe Masset', 'Fanny Buron', 'Philippe Gatault', 'Marie-Pascale Morin', 'Coralie Poulain', 'Antoine Thierry', 'Dominique Bertrand', 'Valérie Chatelet', 'Yannick Le Meur', 'Anne-Elisabeth Heng', 'Jean-Philippe Rerolle', 'Martin Planchais', 'Clément Gosset', 'Emmanuel Morelon', 'Antoine Sicard', 'Bruno Moulin', 'Magali Giral', 'Sophie Caillard'],
+        // Am J Nephrol 2026, doi 10.1159/000550047, PMID 43147953; autori overení v PubMed 2026-12-08.
+        'febuxostat-ckd-asymptomaticka-hyperurikemia-emulacia' => ['Qi Liu', 'Tao Liu', 'Zihan Fang', 'Ran He', 'Bo Lin', 'Danna Zheng'],
+        // Crit Care Resusc 2027, doi 10.1016/j.ccrj.2026.100233, PMID 43115867; autori overení v PubMed 2026-12-08.
+        'nahrada-funkcie-obliciek-sepsa-jis-dlhodobe-prezivanie' => ['Brigid Hole', 'Paul J Secombe', 'Michael J Bailey', 'Mark P Plummer', 'Andrew A Udy', 'David V Pilcher'],
+        // PLoS Med 2026, doi 10.1371/journal.pmed.1005137, PMID 43131318; autori overení v PubMed 2026-12-08.
+        'intravitrealne-anti-vegf-obliciek-kardiovaskularne-udalosti' => ['Ruth E Costello', 'Jennifer S Lees', 'John C Buchan', 'Ninian N Lang', 'James E Neffendorf', 'Fred Martineau', 'Bang Zheng', 'Ian J Douglas', 'Patrick B Mark', 'Laurie A Tomlinson'],
+        // Br J Anaesth 2026, doi 10.1016/j.bja.2026.10.017, PMID 43126779; autori overení v PubMed 2026-12-08.
+        'predoperacne-inhibitory-sglt2-kardiorenalne-vysledky' => ['Una E Choi', 'Andres Zorrilla-Vaca', 'Ryan C Nicholson', 'Eduardo Mendez', 'BobbieJean Sweitzer', 'Adriana D Oprea', 'David L Hepner'],
+        // J Vasc Access 2026, doi 10.1177/11297298261503043, PMID 43095837; autori overení v PubMed 2026-12-08.
+        'techniky-punkcie-arteriovenoznej-fistuly-systematicky-prehlad' => ['Suqiong Lei', 'Hang Li', 'Yuanyuan Xiao', 'Junyi Chen', 'Xiaomei Chen'],
+        // Diabetes Obes Metab 2026, doi 10.1111/dom.71639, PMID 43128144; autori overení v PubMed 2026-12-08.
+        'agonisty-glp1-inhibitory-dpp4-trajektorie-egfr' => ['Gian Paolo Fadini', 'Benedetta Maria Bonora', 'Enrico Longato', 'Giovanni Tubaro', 'Mario Luca Morieri', 'Lucia Frittitta', 'Marco Strazzabosco', 'Marco Giorgio Baroni', 'Frida Leonetti', 'Anna Solini', 'DARWIN‐Renal investigators'],
     ];
 }
