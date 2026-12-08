@@ -154,14 +154,39 @@ pozri `tools/crontab.example`), vrátane verejných stránok. Workflow
 
 Trunk git-hook actions musia zostať vypnuté. Trunk podľa svojej dokumentácie pri
 zapnutej action s Git triggerom automaticky preberie správu `core.hooksPath`, čím
-by obišiel projektový deploy. Celú sadu spúšťa GitHub pri odoslaní zmien na
-`main`, pri pull requeste a vo fronte zlučovania.
+by obišiel projektový deploy. Trunk preto volá priamo náš `pre-commit`.
 
-Pri commite spúšťa `bash hooks/check-staged-prettier.sh` kontrolu Prettieru nad
-zmenami v indexe Gitu. O type súboru, verzii Prettieru a výnimkách rozhoduje
-Trunk podľa `.trunk/trunk.yaml` a pripnutého pluginu. Platia aj výnimky pluginu,
-napríklad pre `package-lock.json`. Ak je v indexe iba časť úprav konfigurácie
-Trunku, hook použije dočasnú lokálnu kópiu s pravidlami z indexu.
-Výsledok vypíše do terminálu. Pri chybe
-formátovania zastaví commit. Uvedený súbor možno opraviť príkazom
-`trunk fmt cesta/k/suboru` a opravené zmeny znova pridať do indexu.
+Pri commite spúšťa `bash hooks/check-staged-trunk.sh` všetky linty zapnuté
+v `.trunk/trunk.yaml` (gitleaks, markdownlint, prettier, shellcheck, shfmt,
+taplo, yamllint) nad súbormi v indexe Gitu. Je to lokálna náhrada workflow
+`.github/workflows/trunk-check.yaml`:
+
+|         | GitHub workflow                           | Lokálny hook                           |
+| ------- | ----------------------------------------- | -------------------------------------- |
+| Spúšťač | push na `main`, pull request, merge queue | každý commit na ľubovoľnej vetve       |
+| Súbory  | zmenené voči predchádzajúcemu commitu     | zmenené v indexe voči `HEAD`           |
+| Nálezy  | iba nové (hold-the-line)                  | iba nové; Prettier celý dotknutý súbor |
+| Výstup  | log behu a anotácie na GitHube            | terminál, chyba zastaví commit         |
+
+Prettier beží s `--show-existing`, takže dotknutý súbor musí byť naformátovaný
+celý. Ostatné linty hlásia iba nálezy, ktoré pridáva commit, rovnako ako
+workflow. O type súboru, verziách nástrojov a výnimkách rozhoduje Trunk podľa
+`.trunk/trunk.yaml` a pripnutého pluginu. Ak je v indexe iba časť úprav
+konfigurácie Trunku, hook použije dočasnú lokálnu kópiu s pravidlami z indexu.
+Formát opraví `trunk fmt cesta/k/suboru`, ostatné nálezy treba opraviť ručne
+a zmeny znova pridať do indexu. Bez Trunk CLI v `PATH` hook commit zastaví.
+
+Plugin Trunku nemá shellcheck pre Windows, preto `.trunk/trunk.yaml` dopĺňa
+oficiálny Windows balík v rovnakej verzii. Bez neho by sa shellcheck na Windows
+ticho vynechal a lokálna kontrola by bola slabšia ako na GitHube.
+
+Overenie 2026-12-08 v dočasnom klone: riadok pridaný do súboru so starým nálezom
+prejde, nová holá URL (MD034), shellcheck SC2045 a duplicitný kľúč v YAML commit
+zastavia, holá URL v `editorial/social/` prejde podľa výnimky.
+
+Starý názov `hooks/check-staged-prettier.sh` a `hooks/check-editorial-format.sh`
+zostávajú ako odkazy na nový skript.
+
+Hook nepokryje commity vytvorené bez projektových hookov (cloudové relácie,
+`--no-verify`, iný počítač bez `hooks/install.ps1`). Tie zachytí iba workflow
+na GitHube, kým zostane zapnutý.

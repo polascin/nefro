@@ -70,8 +70,8 @@ Node.js ho pridáš príkazom `npm install --global @trunkio/launcher`. Verziu o
 v repozitári príkazom `trunk --version`.
 
 Projektové hooky zapneš príkazom `pwsh -File .\hooks\install.ps1`. Pri commite
-hook skontroluje formát zmenených súborov pripravených v indexe. Rovnakú kontrolu
-spustíš ručne cez `bash hooks/check-staged-prettier.sh`. Podrobnosti sú v
+hook spustí všetky linty Trunku nad zmenenými súbormi pripravenými v indexe.
+Rovnakú kontrolu spustíš ručne cez `bash hooks/check-staged-trunk.sh`. Podrobnosti sú v
 [návode k hookom](../hooks/README.md#trunk).
 
 Inštalátor používa verzované hooky v priečinku `hooks/`. Podrobnosti o lokálnych

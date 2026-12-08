@@ -13,6 +13,34 @@ plugins:
       ref: v1.11.0
       uri: https://github.com/trunk-io/plugins
 
+# Plugin trunk-io/plugins nemá pre shellcheck balík pre Windows, hoci oficiálne
+# vydanie ho má. Bez neho by lokálny pre-commit hook (hooks/check-staged-trunk.sh)
+# shellcheck na Windows potichu vynechal. Linux a macOS položky sú prevzaté
+# z pluginu, aby ich táto definícia neprepísala.
+# yamllint disable rule:line-length
+downloads:
+  - name: shellcheck
+    downloads:
+      - os:
+          linux: linux
+        cpu:
+          arm_64: aarch64
+          x86_64: x86_64
+        url: https://github.com/koalaman/shellcheck/releases/download/v${version}/shellcheck-v${version}.${os}.${cpu}.tar.xz
+        strip_components: 1
+      - os: macos
+        cpu: x86_64
+        url: https://github.com/koalaman/shellcheck/releases/download/v${version}/shellcheck-v${version}.darwin.x86_64.tar.xz
+        strip_components: 1
+      - os: macos
+        cpu: arm_64
+        url: https://github.com/koalaman/shellcheck/releases/download/v${version}/shellcheck-v${version}.darwin.aarch64.tar.xz
+        strip_components: 1
+      - os: windows
+        cpu: x86_64
+        url: https://github.com/koalaman/shellcheck/releases/download/v${version}/shellcheck-v${version}.zip
+# yamllint enable rule:line-length
+
 lint:
   definitions:
     - name: gitleaks
