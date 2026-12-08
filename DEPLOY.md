@@ -11,9 +11,9 @@ lebo repository variable `NEFRO_DEPLOY_MODE` mala hodnotu `sftp`; na `main` teda
 vykonával iba PHP lint a integračnú sadu `regressions.yml`.
 
 Tieto kontroly na `main` nahrádza lokálna brána `hooks/local_gate.sh` (PHP lint,
-regresie, syntax JS) pred každým SFTP nasadením. Integračnú sadu (Docker) brána
-spustí iba pri `NEFRO_GATE_INTEGRATION=1`; na pracovných vetvách ju naďalej
-spúšťa `branch-regressions.yml`. `NEFRO_DEPLOY_MODE=actions` aj
+regresie, syntax JS) pred každým SFTP nasadením. Integračnú sadu (Docker)
+`hooks/deploy.sh` spustí automaticky, keď delta obsahuje kód a Docker je
+dostupný; na pracovných vetvách ju naďalej spúšťa `branch-regressions.yml`. `NEFRO_DEPLOY_MODE=actions` aj
 `NEFRO_DEPLOY_GATE=github` `hooks/deploy.sh` odmietne.
 
 `.deployignore` zostáva ako druhý zoznam interných adresárov, ktorý kontroluje
@@ -69,8 +69,9 @@ nezahŕňa, takže `setup_db.php` (migrácie) treba po nasadení spustiť ručne
 
 Pred SFTP nasadením musí prejsť lokálna brána `hooks/local_gate.sh` pre presný
 HEAD. Úplnú izolovanú sadu podľa
-[`tools/integration/README.md`](tools/integration/README.md) zapneš
-`NEFRO_GATE_INTEGRATION=1`. `--dry-run` a `--remote-commit` bránu nepotrebujú.
+[`tools/integration/README.md`](tools/integration/README.md) brána spustí sama,
+keď nasadzovaná delta obsahuje kód (nielen články, PDF, obrázky či dokumentáciu)
+a Docker je dostupný; `NEFRO_GATE_INTEGRATION=1` ju vynúti, `=0` vypne. `--dry-run` a `--remote-commit` bránu nepotrebujú.
 
 ## UPSERT zmenených článkov
 
