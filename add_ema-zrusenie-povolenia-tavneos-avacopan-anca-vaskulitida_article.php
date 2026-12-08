@@ -109,13 +109,11 @@ $articles[] = [
 HTML,
 ];
 
-// ── Vkladanie do databázy ──────────────────────────────────────────────────────
+// ── Aktualizácia v databáze ────────────────────────────────────────────────────
 
-$inserted    = 0;
-$updated     = 0;
-$skipped     = 0;
-$errors      = [];
-$queuedTotal = 0;
+$updated = 0;
+$skipped = 0;
+$errors  = [];
 
 // Update this existing article only. No insert, metadata reset or newsletter.
 $select = $pdo->prepare(
@@ -164,9 +162,8 @@ if (php_sapi_name() === 'cli') {
     echo "──────────────────────────────────────────────────────\n";
     echo "Migrácia článku: " . $articles[0]['title'] . "\n";
     echo "──────────────────────────────────────────────────────\n";
-    echo "Výsledok: $inserted vložených, $updated aktualizovaných z $total článkov.\n";
+    echo "Výsledok: $updated aktualizovaných z $total článkov.\n";
     echo "Preskočení (bez zmeny):        $skipped\n";
-    echo "Zaradených do fronty avíz:     $queuedTotal\n";
     if (!empty($errors)) {
         echo "\nChyby:\n";
         foreach ($errors as $err) {
@@ -196,8 +193,8 @@ if (php_sapi_name() === 'cli') {
             </div>
           <?php endif; ?>
 
-          <div class="alert <?= ($inserted + $updated) > 0 ? 'alert-success' : 'alert-info' ?>">
-            <p><strong>Výsledok:</strong> <?= $inserted ?> vložených, <?= $updated ?> aktualizovaných z <?= $total ?> článkov. <?= $skipped ?> bez zmeny.</p>
+          <div class="alert <?= $updated > 0 ? 'alert-success' : 'alert-info' ?>">
+            <p><strong>Výsledok:</strong> <?= $updated ?> aktualizovaných z <?= $total ?> článkov. <?= $skipped ?> bez zmeny.</p>
           </div>
 
           <ul>
