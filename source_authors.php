@@ -25,6 +25,17 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'paricalcitol-mesacna-titracia-sekundarna-hyperparatyreoza' => ['Huishang Wang', 'Shan Wu', 'Hang Xu', 'Shanshan Fan', 'Yuhong Wu', 'Sijia Yang', 'Juan Zhang', 'Xishan Xiong'],
+        'esa-rezistencia-tunelizovany-kateter-hemodialyza' => ['Mehmet Mert'],
+        'duktalne-zatky-fosforecnan-vapenaty-oxalatove-kamene' => ['Victor Hugo Canela', 'Antonia Costa-Bauzá', 'Felix Grases', 'Sharon B Bledsoe', 'James E Lingeman', 'James C Williams'],
+        'desenzibilizacia-hla-inkompatibilna-transplantacia-obliciek' => ['Sidar Copur', 'Mahmut Altindal', 'Hayri K Goren', 'Umit Aslanhan', 'Cihan Karatas', 'Basak Akyollu', 'Mumin Uzunalan', 'Dilek Ertoy Baydar', 'Caner Süsal', 'Burak Kocak', 'Adrian Covic', 'Mehmet Kanbay'],
+        'anorexia-hemodialyza-predikcny-model' => ['Xuanbo Zhang', 'Yifan Ma', 'Linlin Li', 'Jinji Wu'],
+        'nafamostat-citrat-antikoagulacia-ckrt-riziko-krvacania' => ['Han Yan', 'Jing Xu', 'Mengna Ruan', 'Cheng Xue', 'Chunlai Lu', 'Zhiguo Mao'],
+        'tubulova-sekrecia-funkcia-obliciek-mimo-gfr' => ['Isaac Z Karel', 'Milon Mondal', 'Amandeep Bajwa', 'Alex Sparreboom', 'Tammy L Sirich', 'Navjot S Pabla'],
+        'finerenon-iga-nefropatia-systematicky-prehlad' => ['Changyuan Yang', 'Pei Chen', 'Jiachuan Xiong'],
+        'pomer-apob-apoa1-mortalita-peritonealna-dialyza' => ['Chuchu Zeng', 'Fuhua Chen', 'Na Tian', 'Qingdong Xu', 'Yueqiang Wen', 'Ning Su', 'Xiaoran Feng', 'Juan Wu', 'Xingming Tang', 'Hui Guo', 'Yanzhe Wang', 'Xianfeng Wu', 'Xiaoxia Wang'],
+        'fgf23-nekanonicka-regulacia-chronicka-choroba-obliciek' => ['Hooria Khan', 'Heran Cui', 'Ganesh Pathare'],
+        'aplazia-cervenej-rady-pegmolesatid-peritonealna-dialyza' => ['Jia Wen', 'Sijia Li', 'Suijing Wu', 'Shuangxin Liu', 'Xingchen Zhao'],
         'postdilucna-hdf-nizsi-prietok-dialyzatu-japonsko' => ['Kenji Sakurai', 'Yoshitaka Kurihara', 'Fumi Yamauchi', 'Hiromi Hosoya', 'Takeshi Saito', 'Toru Hyodo', 'Daisuke Ishii'],
         'crrt-vexus-venozna-kongescia-maveric' => ['Louis Calvel', 'Paul Bousquet', 'Vincent Pey', 'Camille Aitout', 'Thierry Seguin', 'Stein Silva', 'Fanny Vardon', 'Vincent Minville', 'François Labaste'],
         'standardizovana-umrtnost-porovnanie-dialyzacnych-stredisk' => ['Kalli G Koukounas', 'Louis Boyang', 'Christopher H Schmid', 'Rachel E Patzer', 'Adam S Wilk', 'Kelsey M Drewry', 'Rajnish Mehrotra', 'Maricruz Rivera-Hernandez', 'David J Meyers', 'Daeho Kim', 'Ankur D Shah', 'Amal N Trivedi'],
@@ -890,5 +901,7 @@ function getSourceArticleAuthors(): array {
         'parathormon-prve-tri-roky-peritonealnej-dialyzy' => ['Bernardo José Cardoso de Matos Fernandes', 'Mariana Fernandes Diz Lopes', 'Maria Teresa Almeida E Sousa Martins da Rocha', 'Maria Lúcia Carvalho Costa', 'Ana Isabel Gomes Beco Malheiro', 'Ana Patrícia Corte Real do Nascimento E Oliveira', 'Ricardo de Morais Pereira Neto', 'João Miguel Machado Dória Frazão'],
         // Systematický prehľad ACR Open Rheumatol 2026, lupusová nefritída III/IV (doi 10.1002/acr2.90163, PMID 43144691); 31 autorov overených v PubMed a PMC13841191 2026-12-07.
         'lupusova-nefritida-trieda-iii-iv-pociatocna-liecba-metaanalyza-acr' => ['Hassan Kawtharany', 'Gabriel Figueroa-Parra', 'María C. Cuéllar-Gutiérrez', 'Alain Sanchez-Rodriguez', 'Muayad Azzam', 'Christie M. Bartels', 'Joanne S. Cunha', 'Kimberly DeQuattro', 'Andrea Fava', 'Shivani Garg', 'Jessica Greco', 'Priyanka Iyer', 'Andrew S. Johannemann', 'April Jorge', 'Shanthini Kasturi', 'Jana Khawandi', 'Kyriakos A. Kirou', 'Alexandra Legge', 'Kelly V. Liang', 'Megan M. Lockwood', 'Jessica N. Williams', 'Lisa R. Sammaritano', 'Anca Askanase', 'Bonnie L. Bermas', 'Maria Dall\'Era', 'Alí Duarte-García', 'Linda T. Hiraki', 'Brad Rovin', 'Mary Beth F. Son', 'Amy S. Turner', 'Reem A. Mustafa'],
+        // Ekonomická analýza Health Econ Rev 2026, štúdia ACCess (doi 10.1186/s13561-026-00829-6, PMID 43108282); autori overení v PubMed a Crossref 2026-12-07, spolupracovníci štúdie vynechaní.
+        'blok-plexus-brachialis-avf-ekonomika-access' => ['Alexandru Lucian Gaianu', 'Philip Bennett', 'Roberta Brambilla', 'Emma Aitken'],
     ];
 }
