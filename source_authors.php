@@ -436,6 +436,9 @@ function getSourceArticleAuthors(): array {
         // účinnosti retatrutidu sa neuvádzajú — článok spracúva procesný komentár.
         'retatrutid-expanded-access-lekar-pacient-bariery' => ['Caroline Messer'],
         'retatrutid-mimo-schvalenia-neregulovane-pouzivanie' => ['Marilynn Larkin'],
+        // Autori spracovaného komentára Medscape Gastroenterology (8. 12. 2026), meno z bylinu
+        // a citácie „Etkin JS, McFadyen A.“ na verejnej stránke; overené 2026-12-10.
+        'retatrutid-predregistracny-pristup-spravodlivost-etika' => ['Julia S. Etkin', 'Andrew McFadyen'],
         // Autori spracovaného preprintu nference / Preprints.org (doi 10.20944/preprints202608.1193.v1,
         // posted 18. 8. 2026) — 3 mená overené v PDF, na stránke nference a v Crossref 2026-09-03.
         // Novinárka Medscape (Marilynn Larkin) ani Endpoints News sa neuvádzajú: spracovaný zdroj
