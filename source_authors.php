@@ -1011,5 +1011,35 @@ function getSourceArticleAuthors(): array {
         'cyklokremicitan-sodno-zirkonicity-akutna-hyperkaliemia-japonsko' => ['Hiroki Shimada', 'Kayoko Mizuno', 'Koji Kawakami'],
         // Perit Dial Int 2026, doi 10.1177/08968608261493217, PMID 42979901; autori overení v PubMed 2026-12-10.
         'kultivacne-negativna-peritonitida-pd-lyza-vodou-16s-rrna' => ['Luxme Nadarajah', 'Ian Butler', 'Holly Ciesielczuk', 'Jonathon Lambourne', 'Stanley Fan'],
+        // Am J Transplant 2026, doi 10.1016/j.ajt.2026.04.020, PMID 42061616; autori overení v PubMed 2026-12-10.
+        'zivi-darcovia-nad-65-rokov-prezivanie-stepu-vek-prijemcu' => ['Eoghan White', 'Matthew Kadatz', 'James Lan', 'Elizabeth Hendren', 'Gal Avgay', 'Vikas S Sridhar', 'Wanda Rojas', 'Darragh O\'Donoghue', 'Janice Borg', 'Jagbir Gill', 'Deirdre Sawinski', 'John S Gill'],
+        // Kidney Int Rep 2026, doi 10.1016/j.ekir.2026.107105, PMID 42999669; autori overení v PubMed 2026-12-10.
+        'sparsentan-prva-linia-iga-nefropatia-spartan' => ['Chee Kay Cheung', 'William A Barratt', 'Sulalita Chaki', 'Silpa Chinnakotla', 'Neeraj Dhaun', 'Matthew P M Graham-Brown', 'Siân Griffin', 'Bruce Hendry', 'Alexandra Howson', 'Amal A A Jama', 'Wenjun Ju', 'Ishika Khan', 'Radko Komers', 'Matthias Kretzler', 'Alex Mercer', 'Stephanie Moody', 'Viji Nair', 'Nadia Nawaz', 'Kelly Parke', 'Ian S D Roberts', 'Matthew Sayer', 'Smeeta Sinha', 'Justyna Szklarzewicz', 'Lisa Willcocks', 'Jonathan Barratt'],
+        // Nephrol Dial Transplant 2026, doi 10.1093/ndt/gfag275, PMID 43158531; autori overení v PubMed 2026-12-10.
+        'mocovy-egf-progresia-ckd-metaanalyza' => ['Yiwei Shang', 'Qikai Luo', 'Ran He', 'Shaoting Wang', 'Yourou Zhou', 'Qing He', 'Juan Jin', 'Qiang He'],
+        // Kidney Int Rep 2026, doi 10.1016/j.ekir.2026.107116, PMID 43022087; autori overení v PubMed 2026-12-10.
+        'fibraty-niacin-statiny-ckd-kardiovaskularne-prihody' => ['Mohammad Abdullah Al Zubair Naim', 'Fridtjof Thomas', 'Elani Streja', 'Robert Lowell Davis', 'Kamyar Kalantar-Zadeh', 'Keiichi Sumida', 'Csaba P Kovesdy'],
+        // Blood Purif 2026, doi 10.1159/000552963, PMID 43160267; autori overení v PubMed 2026-12-10.
+        'davka-ckrt-mortalita-mimic-iv' => ['Binh Van Tran', 'Phi Yen Huynh', 'Bao Bui Hoang', 'Chih-Chin Kao', 'Tu Tuan Tran', 'Sejoong Kim'],
+        // J Nephrol 2026, doi 10.1093/joneph/aajag024, PMID 43137048; autori overení v PubMed 2026-12-10.
+        'ubytok-hmotnosti-ckd-from-j-multidisciplinarna-starostlivost' => ['Mineaki Kitamura', 'Tomoya Nishino', 'Kenta Torigoe', 'Chie Saito', 'Akihiko Kato', 'Jun Wada', 'Shoichi Maruyama', 'Takashi Wada', 'Ichiei Narita', 'Kunihiro Yamagata'],
+        // Nephron 2026, doi 10.1159/nef/adtag017, PMID 43094215; autori overení v PubMed 2026-12-10.
+        'pohybova-rehabilitacia-ckd-g3-g4-rct' => ['Shiying Cai', 'Xiali Yang', 'Haicheng Ye', 'Zhiping Yang', 'Linghui Zhou', 'Peijin Bai', 'Juan Xu'],
+        // Am J Transplant 2026, doi 10.1016/j.ajt.2026.10.029, PMID 43003189; autori overení v PubMed 2026-12-10.
+        'indukcia-basiliximab-atg-skore-vysadenie-kortikoidov' => ['E Hendren', 'J Lan', 'M Kadatz', 'V Sridhar', 'G Avgay', 'D O\'Donoghue', 'V Farkas', 'J Borg', 'W Rojas', 'J S Gill'],
+        // J Nephrol 2026, doi 10.1093/joneph/aajag278, PMID 43070420; autori overení v PubMed 2026-12-10.
+        'periferne-arteriove-ochorenie-hemodialyza-prevalencia-metaanalyza' => ['Xiaodi Lou', 'Lili Wu', 'Jianuo Wei', 'Liyang Chang'],
+        // Pediatr Nephrol 2026, doi 10.1007/s00467-026-07611-0, PMID 43024079; autori overení v PubMed 2026-12-10.
+        'kofein-aki-novorodenci-perinatalna-asfyxia-rct' => ['Pavanakumar Karigoudar', 'Mayank Priyadarshi', 'Kiran Meena', 'Poonam Singh', 'Suman Chaurasia', 'Sriparna Basu'],
+        // Kidney Int Rep 2026, doi 10.1016/j.ekir.2026.107079, PMID 42991662; autori overení v PubMed 2026-12-10.
+        'ciele-eular-lupusova-nefritida-oblickove-vysledky' => ['Ryosuke Umeda', 'Shun Minatoguchi', 'Hidekazu Ikeuchi', 'Keiju Hiromura', 'Naotake Tsuboi', 'Yukio Yuzawa', 'Yutaka Kawahito', 'Takahiro Seno', 'Kazuro Kamada', 'Michihito Kono', 'Akiho Iwashita', 'Akira Onishi', 'Kentaro Minowa', 'Naoto Tamura', 'Shinya Kaname', 'Takahisa Kawakami', 'Yoshiya Tanaka', 'Satoshi Kubo', 'Hayato Shimizu', 'Shuji Sumitomo', 'Kazuoto Hiramoto', 'Yuko Kaneko', 'Tomohiro Koga', 'Takuya Tomokawa', 'Hiroko Sato', 'Tomonori Ishii', 'Nobuyuki Yajima', 'Hirofumi Amano', 'Takayuki Kon', 'Shoichi Maruyama', 'Sawako Kato', 'Hiromi Shimada', 'Hiroaki Dobashi', 'Masahiro Ayano', 'Hiroaki Niiro', 'Shinsuke Yasuda', 'Tadashi Hosoya', 'Isao Matsumoto', 'Yuya Kondo', 'Yasunori Iwata', 'Shiori Nakagawa', 'Takahisa Gono', 'Masataka Kuwana', 'Tatsuya Atsumi', 'Koichiro Ohmura', 'Hiroki Hayashi'],
+        // Kidney Med 2026, doi 10.1016/j.xkme.2026.101566, PMID 43106767; autori overení v PubMed 2026-12-10.
+        'transplantacia-en-bloc-detski-darcovia-dospeli-prijemcovia' => ['Haichen Yan', 'Judith Kal-van Gestel', 'Yitian Fang', 'Jacqueline van de Wetering', 'Luuk B Hilbrands', 'Michiel C Warlé', 'Jan-Stephan F Sanders', 'Cyril Moers', 'Martinus H L Christiaans', 'Jan Willem H C Daemen', 'Hendrikus J A N Kimenai', 'Ron W F de Bruin', 'Robert C Minnee'],
+        // Am J Nephrol 2026, doi 10.1159/000550239, PMID 43147955; autori overení v PubMed 2026-12-10.
+        'karvedilol-aki-kriticky-chori-mortalita' => ['Yao Meng', 'Jia-Wei Zhang', 'Yu-Jia Zhang', 'Zhi-Liang Jiang', 'Yue-Ming Liu', 'Jian-Guang Gong', 'Xiao-Gang Shen', 'Bo Lin', 'Bin Zhu'],
+        // Nephrol Dial Transplant 2026, doi 10.1093/ndt/gfag262, PMID 43021516; autori overení v PubMed 2026-12-10.
+        'avakopan-minimalne-kortikoidy-anca-vaskulitida' => ['Azm Ul Hussain', 'Catherine King', 'Jed Ashman', 'Joseph Sturman', 'Helen De Takats', 'Nadya Wall', 'Charlotte Talbot', 'Adam Cunningham', 'Paul Moss', 'Kashif Eqbal', 'Lisha McClelland', 'Anjali Crawshaw', 'Benjamin Rhodes', 'Julie Wessels', 'Lorraine Harper', 'Dimitrios Chanouzas'],
+        // Kidney Int Rep 2026, doi 10.1016/j.ekir.2026.107132, PMID 43022100; autori overení v PubMed 2026-12-10.
+        'iga-nefropatia-dlhodobe-riziko-zlyhania-obliciek-kanada' => ['Sinead Stoneman', 'Jialin Han', 'Jonathan Barratt', 'Richard Lafayette', 'Mohammad Atiquzzaman', 'Fei Tan Liu', 'Maziar Riazy', 'Sean J Barbour'],
     ];
 }
