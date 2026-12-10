@@ -1,0 +1,122 @@
+[
+  {
+    "n": "01",
+    "slug": "inhibitory-ras-neproteinuricka-ckd-emulacia-skusania",
+    "title": "Inhibítory renín-angiotenzínového systému pri CKD bez albuminúrie: emulácia cieľového skúšania",
+    "excerpt": "U 10 101 pacientov s CKD bez albuminúrie bolo začatie inhibítorov RAS spojené s nižšou trojročnou mortalitou o 3,4 percentuálneho bodu. Obličkový prínos sa nepotvrdil a ide o observačné údaje.",
+    "alt": "Blister s bielymi tabletami a manžeta tlakomera na stole v ambulancii.",
+    "refs": ["42978858", "38490803", "36326117"]
+  },
+  {
+    "n": "02",
+    "slug": "pegcetakoplan-c3g-ic-mpgn-valiant-52-tyzdnov",
+    "title": "Pegcetakoplan pri C3 glomerulopatii a IC-MPGN: ročné výsledky skúšania VALIANT",
+    "excerpt": "Pegcetakoplan udržal pri C3G a primárnej IC-MPGN pokles proteinúrie o 67 % aj po 52 týždňoch a eGFR sa stabilizovala. Výsledky otvorenej fázy sú exploračné a bez kontrolnej skupiny.",
+    "alt": "Injekčná striekačka s tenkou ihlou na sterilnom modrom podnose.",
+    "refs": ["43024395", "41337715", "34556256"]
+  },
+  {
+    "n": "03",
+    "slug": "peritonealna-dialyza-po-hemodialyze-usrds-vysledky",
+    "title": "Peritoneálna dialýza od začiatku alebo po úvodnej hemodialýze: trendy a výsledky v USA",
+    "excerpt": "Podiel PD v prvom roku dialýzy sa v USA zdvojnásobil na 22 %. Tretina pacientov však prechádza na PD po hemodialýze a títo pacienti majú vyššiu mortalitu aj častejší návrat na hemodialýzu.",
+    "alt": "Vaky s roztokom na peritoneálnu dialýzu na stojane v spálni pri okne.",
+    "refs": ["43159134", "33501650"]
+  },
+  {
+    "n": "04",
+    "slug": "menej-casta-hemodialyza-anzdata-mortalita",
+    "title": "Menej častá hemodialýza na začiatku liečby: údaje registra Austrálie a Nového Zélandu",
+    "excerpt": "Menej ako tri sedenia týždenne na začiatku hemodialýzy dostáva v Austrálii a na Novom Zélande už 11 % pacientov. V registri to bolo spojené s mierne vyššou celkovou aj kardiovaskulárnou mortalitou.",
+    "alt": "Nástenný kalendár s krúžkami pri vyznačených dňoch v dialyzačnej miestnosti.",
+    "refs": ["43083837", "36130107", "41426040"]
+  },
+  {
+    "n": "05",
+    "slug": "hydrogenuhlicitan-sodny-metabolicka-acidoza-jis-metaanalyza",
+    "title": "Hydrogénuhličitan sodný pri metabolickej acidóze na JIS: bayesovská metaanalýza",
+    "excerpt": "Štyri randomizované skúšania s 1544 kriticky chorými nepotvrdili jasný vplyv hydrogénuhličitanu sodného na mortalitu. S pravdepodobnosťou 97 % však znížil potrebu začatia náhrady funkcie obličiek.",
+    "alt": "Infúzny vak s čírym roztokom zavesený pri lôžku na jednotke intenzívnej starostlivosti.",
+    "refs": ["42970124", "29910040", "41159812"]
+  },
+  {
+    "n": "06",
+    "slug": "skore-k-bit-krvacanie-biopsia-oblicky",
+    "title": "Skóre K-BIT: odhad rizika krvácania pred biopsiou natívnej obličky",
+    "excerpt": "Japonské skóre K-BIT zo 78 817 biopsií používa vek, diagnózu, BMI a komorbiditu. Pacienti so skóre do 2 bodov mali riziko závažného krvácania 0,37 % a mohli by ísť domov v deň výkonu.",
+    "alt": "Biopsická ihla a ultrazvuková sonda na sterilnom zelenom rúšku.",
+    "refs": ["42985525", "33060160"]
+  },
+  {
+    "n": "07",
+    "slug": "transplantacia-oblicky-v-noci-cez-vikend-metaanalyza",
+    "title": "Transplantácia obličky v noci a cez víkend: metaanalýza 169 429 príjemcov",
+    "excerpt": "Metaanalýza 15 observačných kohort nezistila horšie prežívanie pacienta ani štepu, viac rejekcií ani oneskorenú funkciu štepu po transplantácii obličky v noci alebo cez víkend.",
+    "alt": "Osvetlená prázdna operačná sála v noci, pohľad cez okno z tmavej chodby.",
+    "refs": ["43159135", "22563648"]
+  },
+  {
+    "n": "08",
+    "slug": "transplantacia-oblicky-hbsag-pozitivny-darca-metaanalyza",
+    "title": "Obličky od darcov s pozitívnym HBsAg: systematický prehľad a metaanalýza",
+    "excerpt": "Príjemcovia obličky od HBsAg-pozitívneho darcu mali v šiestich štúdiách rovnaké prežívanie štepu a pacienta. Prenos HBV nastal u 4,9 % príjemcov, zriedkavejšie pri imunite a profylaxii.",
+    "alt": "Biely prepravný box na orgány na vozíku v nemocničnej chodbe.",
+    "refs": ["42977693", "25395260", "32100025"]
+  },
+  {
+    "n": "09",
+    "slug": "blokada-baff-april-iga-nefropatia-sietova-metaanalyza",
+    "title": "Blokáda BAFF a APRIL pri IgA nefropatii: sieťová metaanalýza",
+    "excerpt": "Selektívna inhibícia APRIL aj duálna blokáda BAFF a APRIL znížili v ôsmich randomizovaných skúšaniach proteinúriu pri IgA nefropatii o 46 až 51 %. Rozdiel medzi mechanizmami sa nepotvrdil.",
+    "alt": "Objektívy svetelného mikroskopu nad farbeným histologickým preparátom.",
+    "refs": ["43153406", "41196369", "41211929", "40975525"]
+  },
+  {
+    "n": "10",
+    "slug": "cervena-kvasnicova-ryza-beni-kodzi-poskodenie-obliciek-priebeh",
+    "title": "Poškodenie obličiek po doplnkoch s červenou kvasnicovou ryžou: priebeh 190 pacientov",
+    "excerpt": "Fanconiho syndróm po doplnkoch s červenou kvasnicovou ryžou sa zväčša upravil do 120 dní. Glomerulová filtrácia však u dvoch tretín pacientov zostala pod 60 ml/min/1,73 m².",
+    "alt": "Miska s červenou kvasnicovou ryžou a kapsuly doplnku výživy na drevenom stole.",
+    "refs": ["42985088", "39708997", "41732753"]
+  },
+  {
+    "n": "11",
+    "slug": "arteriovenozny-pristup-srdcove-komplikacie-medicare",
+    "title": "Srdcové komplikácie po vytvorení arteriovenózneho prístupu: 210 002 prístupov v Medicare",
+    "excerpt": "Do roka po vytvorení fistuly alebo štepu bolo 40 % pacientov hospitalizovaných pre srdcové zlyhanie, pľúcnu hypertenziu alebo fibriláciu predsiení, po štepe častejšie ako po fistule.",
+    "alt": "Stetoskop na obväze položenom na nemocničnom vankúši.",
+    "refs": ["43002475", "32778223", "32891305"]
+  },
+  {
+    "n": "12",
+    "slug": "lipozomalne-zelezo-anemia-deti-ckd-rct",
+    "title": "Lipozomálne alebo konvenčné železo pri anémii detí s CKD: randomizované skúšanie",
+    "excerpt": "U 68 detí s CKD bez hemodialýzy nezvýšilo lipozomálne železo hemoglobín viac ako konvenčné železo. Zvýšilo však sérové železo a saturáciu transferínu a malo menej nežiaducich účinkov.",
+    "alt": "Odmerka s tmavým sirupom a lyžička na stole v detskej ambulancii.",
+    "refs": ["43106802", "36481700"]
+  },
+  {
+    "n": "13",
+    "slug": "konverzia-na-belatacept-metaanalyza-cas-konverzie",
+    "title": "Konverzia na belatacept po transplantácii obličky: metaanalýza funkcie štepu a času konverzie",
+    "excerpt": "Konverzia z kalcineurínových inhibítorov na belatacept bola spojená s vyššou eGFR o 5,5 ml/min/1,73 m² a nižším rizikom zlyhania štepu. Optimálny čas konverzie zostáva neurčený.",
+    "alt": "Infúzny stojan s vakom pri prázdnom kresle v dennom stacionári.",
+    "refs": ["43156110", "26816011", "34706967"]
+  },
+  {
+    "n": "14",
+    "slug": "cyklokremicitan-sodno-zirkonicity-akutna-hyperkaliemia-japonsko",
+    "title": "Cyklokremičitan sodno-zirkoničitý a akútna hyperkaliémia v Japonsku: prerušený časový rad",
+    "excerpt": "Po schválení SZC v Japonsku postupne klesal podiel hospitalizovaných s hyperkaliémiou, ktorí potrebovali dialýzu, bez nárastu mortality. Ide o asociáciu na úrovni populácie.",
+    "alt": "Vrecúško s práškom a pohár vody na nemocničnom stolíku pri lôžku.",
+    "refs": ["43147952", "25402495", "32149451"]
+  },
+  {
+    "n": "15",
+    "slug": "kultivacne-negativna-peritonitida-pd-lyza-vodou-16s-rrna",
+    "title": "Kultivačne negatívna peritonitída pri PD: lýza výpustku vodou a sekvenovanie 16S rRNA",
+    "excerpt": "Lýza dialyzačného výpustku vodou a väčší objem vzorky znížili podiel kultivačne negatívnej peritonitídy z 33 na 20 %. Sekvenovanie 16S rRNA záchyt vyvolávateľa významne nezlepšilo.",
+    "alt": "Kultivačné fľaštičky a vak s výpustkom na stole mikrobiologického laboratória.",
+    "refs": ["42979901", "35264029"]
+  }
+]

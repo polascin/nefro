@@ -981,5 +981,35 @@ function getSourceArticleAuthors(): array {
         'tirzepatid-deti-diabetes-2-typu-hyperfiltracia' => ['Petter Bjornstad', 'Tamara S Hannon', 'Juan M Maldonado', 'Kari Ranta', 'Karthik Chandrasekhar Pamidipati', 'Hiren Patel', 'Brandon K Bergman'],
         // Kidney Int Rep 2027, doi 10.1016/j.ekir.2026.107128, PMID 43032296; autori overení v PubMed 2026-12-08.
         'mezagitamab-anti-cd38-iga-nefropatia-96-tyzdnov' => ['Jonathan Barratt', 'Dong Ki Kim', 'Inwhee Park', 'Jessica Ryan', 'Yosuke Saka', 'Mamiko Shimamoto', 'Yusuke Suzuki', 'Iwona Dobler', 'M K Farmer', 'Cheryl Li', 'Van Anh Nguyen', 'Parth Patwari'],
+        // Clin Kidney J 2026, doi 10.1093/ckj/sfag285, PMID 42978858; autori overení v PubMed 2026-12-10.
+        'inhibitory-ras-neproteinuricka-ckd-emulacia-skusania' => ['Fan Luo', 'Luhua Jin', 'Shiyu Zhou', 'Ruixuan Chen', 'Mingzhen Pang', 'Yuxin Lin', 'Yanqin Li', 'Licong Su', 'Xin Xu', 'Sheng Nie', 'Fan Fan Hou'],
+        // J Am Soc Nephrol 2026, doi 10.1681/ASN.0000001296, PMID 43024395; autori overení v PubMed 2026-12-10.
+        'pegcetakoplan-c3g-ic-mpgn-valiant-52-tyzdnov' => ['Carla M Nester', 'Andrew S Bomback', 'Gema Ariceta', 'Yahsou Delmas', 'Bradley P Dixon', 'Daniel P Gale', 'Larry A Greenbaum', 'Seung Hyeok Han', 'Nicole Isbel', 'Christoph Licht', 'Antonio Mastrangelo', 'Masashi Mizuno', 'Maria Izabel Neves de Holanda', 'Matthew C Pickering', 'Giuseppe Remuzzi', 'Nicole C A J Van De Kar', 'Marina Vivarelli', 'Patrick D Walker', 'Dean Wallace', 'Daniel Zecher', 'Moglie Le Quintrec', 'Yael Borovitz', 'Nabil Melhem', 'Eli Khankin', 'Zhongshen Wang', 'Elena Surova', 'Johan Szamosi', 'Fadi Fakhouri'],
+        // Clin J Am Soc Nephrol 2026, doi 10.2215/CJN.0000001270, PMID 43159134; autori overení v PubMed 2026-12-10.
+        'peritonealna-dialyza-po-hemodialyze-usrds-vysledky' => ['Lawrence Slapcoff', 'Kaitlyn Repeck', 'Brian Bieber', 'Purna Mukhopadhyay', 'Eric Young', 'Ronald L Pisoni', 'Mihran Naljayan', 'Dinesh Chatoth', 'Nupur Gupta', 'Thao Pascual', 'Lauren Stern', 'Jenny Shen', 'Jeffrey Perl'],
+        // Kidney360 2026, doi 10.34067/KID.0000001448, PMID 43083837; autori overení v PubMed 2026-12-10.
+        'menej-casta-hemodialyza-anzdata-mortalita' => ['Katharine Hegerty', 'Ryan Gately', 'Allison Jaure', 'Martin Wolley', 'Carmel M Hawley', 'David W Johnson', 'Andrea K Viecelli'],
+        // Intensive Care Med 2026, doi 10.1007/s00134-026-08602-3, PMID 42970124; autori overení v PubMed 2026-12-10.
+        'hydrogenuhlicitan-sodny-metabolicka-acidoza-jis-metaanalyza' => ['Nuanprae Kitisin', 'Humphrey G M Walker', 'Boris Jung', 'Samir Jaber', 'Paul Mouncey', 'Lu Ke', 'Nattaya Raykateeraroj', 'Yukiko Hikasa', 'Alessandro Caroli', 'Ary Serpa Neto'],
+        // Kidney Int Rep 2026, doi 10.1016/j.ekir.2026.107118, PMID 42985525; autori overení v PubMed 2026-12-10.
+        'skore-k-bit-krvacanie-biopsia-oblicky' => ['Rena Suzukawa', 'Daiei Takahashi', 'Takanori Hasegawa', 'Shunsuke Inaba', 'Ken Ikenouchi', 'Yuta Nakano', 'Yurina Yataka', 'Mizuki Watada', 'Motoki Hoshino', 'Wakana Shoda', 'Tamaki Kuyama', 'Eisei Sohara', 'Kiyohide Fushimi', 'Shinichi Uchida', 'Shintaro Mandai'],
+        // Clin Transplant 2026, doi 10.1111/ctr.70775, PMID 43159135; autori overení v PubMed 2026-12-10.
+        'transplantacia-oblicky-v-noci-cez-vikend-metaanalyza' => ['Ayham Mohammad Hussein', 'Bara M Hammadeh', 'Ayham Asassfeh', 'Ghina Yaghi', 'Dana Suboh', 'Ahmed Nabhan', 'Anas Albattikhi', 'Yazan Al-Adwan', 'Matthew Cooper', 'Badi Rawashdeh'],
+        // Clin Transplant 2026, doi 10.1111/ctr.70733, PMID 42977693; autori overení v PubMed 2026-12-10.
+        'transplantacia-oblicky-hbsag-pozitivny-darca-metaanalyza' => ['Dhruv Ahuja', 'Beatrice P Concepcion', 'Yuhong Yuan', 'Rachel Forbes', 'James L Rogers', 'Helen S Te', 'Yvonne El Kassis'],
+        // J Nephrol 2026, doi 10.1093/joneph/aajag302, PMID 43153406; autori overení v PubMed 2026-12-10.
+        'blokada-baff-april-iga-nefropatia-sietova-metaanalyza' => ['Rohit Vondivillu Srinivasan', 'Adhish Vondivillu Srinivasan', 'Michelle Singh', 'Arjun Anilkumar', 'Vladimír Tesař'],
+        // Kidney Int Rep 2026, doi 10.1016/j.ekir.2026.107107, PMID 42985088; autori overení v PubMed 2026-12-10.
+        'cervena-kvasnicova-ryza-beni-kodzi-poskodenie-obliciek-priebeh' => ['Yohei Doi', 'Maki Shinzawa', 'Isao Matsui', 'Masaomi Nangaku', 'Yoshitaka Isaka', 'Collaborators'],
+        // Kidney360 2026, doi 10.34067/KID.0000001419, PMID 43002475; autori overení v PubMed 2026-12-10.
+        'arteriovenozny-pristup-srdcove-komplikacie-medicare' => ['Helena Smith', 'Chien-Yu Huang', 'Brett Salomon', 'Eric A Secemsky', 'Mohamad A Hussain'],
+        // Kidney Med 2026, doi 10.1016/j.xkme.2026.101488, PMID 43106802; autori overení v PubMed 2026-12-10.
+        'lipozomalne-zelezo-anemia-deti-ckd-rct' => ['Sunil Kushwah', 'Lesa Dawman', 'Nusrat Shafiq', 'Prateek Bhatia', 'Harbir Singh Kohli', 'Karalanglin Tiewsoh'],
+        // Ren Fail 2026, doi 10.1080/0886022X.2026.2762580, PMID 43156110; autori overení v PubMed 2026-12-10.
+        'konverzia-na-belatacept-metaanalyza-cas-konverzie' => ['Yu Wang', 'Shanbiao Hu', 'Chen Gao', 'Lei Liu', 'Hedong Zhang', 'Xiaoqiong Yuan', 'Chenxi Zhong', 'Shanguang Tang', 'Xiaotian Tang'],
+        // Am J Nephrol 2026, doi 10.1159/000550435, PMID 43147952; autori overení v PubMed 2026-12-10.
+        'cyklokremicitan-sodno-zirkonicity-akutna-hyperkaliemia-japonsko' => ['Hiroki Shimada', 'Kayoko Mizuno', 'Koji Kawakami'],
+        // Perit Dial Int 2026, doi 10.1177/08968608261493217, PMID 42979901; autori overení v PubMed 2026-12-10.
+        'kultivacne-negativna-peritonitida-pd-lyza-vodou-16s-rrna' => ['Luxme Nadarajah', 'Ian Butler', 'Holly Ciesielczuk', 'Jonathon Lambourne', 'Stanley Fan'],
     ];
 }
