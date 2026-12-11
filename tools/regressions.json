@@ -6,6 +6,7 @@
   "tools/test_ambulatory_labs.php",
   "tools/test_article_excerpts.php",
   "tools/test_article_pagination.php",
+  "tools/test_article_table_scope.php",
   "tools/test_botguard_privacy.php",
   "tools/test_calculator_history_guard.php",
   "tools/test_calculator_schema.php",

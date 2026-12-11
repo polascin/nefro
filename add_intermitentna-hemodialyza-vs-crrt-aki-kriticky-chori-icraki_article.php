@@ -78,10 +78,10 @@ $articles[] = [
   <table class="article-table">
     <thead>
       <tr>
-        <th>Klinický ukazovateľ / štúdia</th>
-        <th>Skupina IHD</th>
-        <th>Skupina CRRT</th>
-        <th>Efekt / medziskupinové porovnanie</th>
+        <th scope="col">Klinický ukazovateľ / štúdia</th>
+        <th scope="col">Skupina IHD</th>
+        <th scope="col">Skupina CRRT</th>
+        <th scope="col">Efekt / medziskupinové porovnanie</th>
       </tr>
     </thead>
     <tbody>

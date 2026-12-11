@@ -55,6 +55,13 @@ if (!function_exists('siteChangelogEntries')) {
     {
         return [
             [
+                'date' => '2026-12-11 03:20',
+                'category' => 'calculators',
+                'title' => 'Ambulantná kalkulačka: riadok za kumulatívnou tabuľkou nedostane dátum stĺpca',
+                'description' => 'Ak za kumulatívnym výpisom s viacerými dátumami odberu nasledoval bežný riadok, napríklad „Hb 98 g/l“ alebo dva parametre v jednom riadku, hodnoty sa priradili k najbližšiemu stĺpcu. Mohli dostať nesprávny dátum a pri starších odberoch vľavo aj vypadnúť z výberu posledného odberu. Taký riadok sa teraz číta ako samostatný výpis a dátum zo stĺpca nedostane.',
+                'url' => 'calculator_ambulatory.php#labs-section',
+            ],
+            [
                 'date' => '2026-12-06 02:14',
                 'category' => 'portal',
                 'title' => 'Microsoft Clarity je v súhrne príjemcov a cookies',

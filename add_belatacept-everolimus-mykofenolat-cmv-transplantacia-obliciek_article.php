@@ -26,7 +26,7 @@ $articles = [[
 <h2>Výsledky</h2>
 <p>Z 295 pacientov liečených belataceptom dostávalo 183 (62,0 %) kombináciu s everolimom a 112 (38,0 %) kombináciu s MMF. Každá skupina mala vlastnú párovanú kontrolnú skupinu na takrolime a MMF. [1]</p>
 <div class="table-responsive" role="region" aria-label="Päťročná kumulatívna incidencia CMV DNAémie a akútnej rejekcie" tabindex="0"><table>
-<thead><tr><th>Porovnanie</th><th>CMV DNAémia za 5 rokov</th><th>Akútna rejekcia</th></tr></thead>
+<thead><tr><th scope="col">Porovnanie</th><th scope="col">CMV DNAémia za 5 rokov</th><th scope="col">Akútna rejekcia</th></tr></thead>
 <tbody>
 <tr><td>Belatacept + MMF oproti párovaným kontrolám</td><td>27,1 % oproti 8,4 % (p &lt; 0,001)</td><td>31,9 % oproti 10,7 % (p &lt; 0,001)</td></tr>
 <tr><td>Belatacept + everolimus oproti párovaným kontrolám</td><td>5,7 % oproti 12,1 % (p = 0,04)</td><td>4,4 % oproti 11,1 % (p = 0,06)</td></tr>

@@ -57,9 +57,9 @@ $articles[] = [
   <table class="article-table">
     <thead>
       <tr>
-        <th>Úroveň a oblasť vyšetrenia</th>
-        <th>Technická modalita</th>
-        <th>Cielené klinické otázky a jadrové kompetencie nefrológa</th>
+        <th scope="col">Úroveň a oblasť vyšetrenia</th>
+        <th scope="col">Technická modalita</th>
+        <th scope="col">Cielené klinické otázky a jadrové kompetencie nefrológa</th>
       </tr>
     </thead>
     <tbody>
