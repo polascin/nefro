@@ -104,11 +104,11 @@ $articles[] = [
   <table class="article-table">
     <thead>
       <tr>
-        <th>Liek (názov)</th>
-        <th>Molekulárny cieľ a podávanie</th>
-        <th>Indikácia a registračná štúdia</th>
-        <th>Primárny výsledok účinnosti</th>
-        <th>Kľúčové bezpečnostné špecifiká</th>
+        <th scope="col">Liek (názov)</th>
+        <th scope="col">Molekulárny cieľ a podávanie</th>
+        <th scope="col">Indikácia a registračná štúdia</th>
+        <th scope="col">Primárny výsledok účinnosti</th>
+        <th scope="col">Kľúčové bezpečnostné špecifiká</th>
       </tr>
     </thead>
     <tbody>

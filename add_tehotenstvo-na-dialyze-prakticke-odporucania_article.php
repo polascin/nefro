@@ -30,7 +30,7 @@ $articles = [[
 <p>Prehľad z týchto údajov odvodzuje praktický cieľ: koncentráciu urey pred dialýzou v strede týždňa udržiavať pod 12,5 mmol/l (dusík urey pod 35 mg/dl), pretože vyššie hodnoty mali 88 % senzitivitu pre nepriaznivý výsledok pre plod. Pri zachovanej reziduálnej funkcii alebo pri začiatku dialýzy počas tehotenstva možno intenzitu titrovať podľa reziduálnej funkcie. Kt/V nie je v tehotenstve validovaným ukazovateľom. [1]</p>
 <h2>Dialyzačný roztok, objem a výživa</h2>
 <div class="table-responsive" role="region" aria-label="Úpravy liečby počas tehotenstva na hemodialýze" tabindex="0"><table>
-<thead><tr><th>Oblasť</th><th>Postup uvedený v prehľade</th></tr></thead>
+<thead><tr><th scope="col">Oblasť</th><th scope="col">Postup uvedený v prehľade</th></tr></thead>
 <tbody>
 <tr><td>Draslík v roztoku</td><td>zvyčajne 3 mEq/l</td></tr>
 <tr><td>Vápnik v roztoku</td><td>zvyčajne 1,5 mmol/l</td></tr>

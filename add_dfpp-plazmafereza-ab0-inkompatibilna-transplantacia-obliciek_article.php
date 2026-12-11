@@ -26,7 +26,7 @@ $articles = [[
 <h2>Výsledky</h2>
 <p>Po párovaní zostalo v analýze 24 pacientov v skupine PE a 63 v skupine DFPP. [1]</p>
 <div class="table-responsive" role="region" aria-label="Výsledky po šiestich mesiacoch podľa metódy prípravy" tabindex="0"><table>
-<thead><tr><th>Ukazovateľ</th><th>DFPP (n = 63)</th><th>PE (n = 24)</th><th>p</th></tr></thead>
+<thead><tr><th scope="col">Ukazovateľ</th><th scope="col">DFPP (n = 63)</th><th scope="col">PE (n = 24)</th><th scope="col">p</th></tr></thead>
 <tbody>
 <tr><td>Akútna rejekcia do 6 mesiacov</td><td>6,3 %</td><td>33,3 %</td><td>0,003</td></tr>
 <tr><td>Úmrtie do 6 mesiacov</td><td>0 %</td><td>12,5 %</td><td>0,019</td></tr>

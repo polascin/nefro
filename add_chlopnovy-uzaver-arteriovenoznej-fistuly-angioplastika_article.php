@@ -29,7 +29,7 @@ $articles = [[
 <p>Priemerný vek bol 56 rokov, 60,6 % tvorili muži a medián trvania dialýzy bol 35,3 mesiaca. Najčastejšou príčinou zlyhania obličiek bola glomerulonefritída (55,3 %), diabetes ako príčinu malo 17,0 % pacientov. Typ I mala polovica súboru (50 pacientov, 53,2 %), typ II 44 pacientov (46,8 %). [1]</p>
 <p>Po angioplastike sa medián prietoku v brachiálnej artérii zvýšil zo 162 na 1060 ml/min. Priemer ošetrenej chlopňovej lézie po dilatácii bol 4,0 ± 0,8 mm. Počas sledovania malo udalosť primárnej priechodnosti 47 pacientov (50,0 %) a udalosť sekundárnej priechodnosti 24 pacientov (25,5 %). [1]</p>
 <div class="table-responsive" role="region" aria-label="Priechodnosť po angioplastike chlopňového uzáveru" tabindex="0"><table>
-<thead><tr><th>Čas od zákroku</th><th>Primárna priechodnosť cieľovej lézie</th><th>Sekundárna priechodnosť</th></tr></thead>
+<thead><tr><th scope="col">Čas od zákroku</th><th scope="col">Primárna priechodnosť cieľovej lézie</th><th scope="col">Sekundárna priechodnosť</th></tr></thead>
 <tbody>
 <tr><td>6 mesiacov</td><td>88,3 % (95 % CI od 82,0 do 95,0)</td><td>92,6 % (95 % CI od 87,4 do 98,0)</td></tr>
 <tr><td>1 rok</td><td>74,5 % (95 % CI od 66,2 do 83,8)</td><td>85,1 % (95 % CI od 78,2 do 92,6)</td></tr>

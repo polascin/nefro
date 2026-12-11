@@ -26,7 +26,7 @@ $articles = [[
 <h2>Výsledky</h2>
 <p>Do analýzy vstúpilo 169 042 účastníkov v intervenčných a 188 398 v kontrolných ramenách. Počas mediánu sledovania 4,2 roka malo závažnú kardiovaskulárnu udalosť 11,4 % liečených a 13,0 % kontrol. Relatívny účinok na 5 mm Hg zníženia systolického tlaku sa medzi decilmi rizika nelíšil. [1]</p>
 <div class="table-responsive" role="region" aria-label="Absolútny prínos podľa decilu kardiovaskulárneho rizika" tabindex="0"><table>
-<thead><tr><th>Ukazovateľ</th><th>Najnižší decil (riziko pod 4 %)</th><th>Najvyšší decil (riziko nad 27 %)</th></tr></thead>
+<thead><tr><th scope="col">Ukazovateľ</th><th scope="col">Najnižší decil (riziko pod 4 %)</th><th scope="col">Najvyšší decil (riziko nad 27 %)</th></tr></thead>
 <tbody>
 <tr><td>Absolútne zníženie päťročného rizika</td><td>0,4 percentuálneho bodu</td><td>2,6 percentuálneho bodu</td></tr>
 <tr><td>Počet liečených na zabránenie jednej udalosti za 5 rokov</td><td>255</td><td>38</td></tr>
