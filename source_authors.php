@@ -25,6 +25,14 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'semaglutid-rocny-sklon-egfr-metaanalyza' => ['Peichen Zhang', 'Tianzhi Zang'],
+        'vysoko-normalna-albuminuria-a1-diabetes-pokles-egfr' => ['Rawya Ali', 'Nastaran Sharifian', 'Caoimhe Casey', 'Damian Griffin', 'Andrew J Simpkin', 'Matthew D Griffin', 'Tomás P Griffin'],
+        'romosozumab-alendronat-kardiovaskularne-riziko-ckd' => ['Chi-Ruei Li', 'Hsu-Tung Lee', 'Tse-Yu Chen', 'Kuan-Kai Tung', 'Ya-Lien Deng', 'Cheng-Ying Lee', 'Tsung-Hsien Lee'],
+        'modifikovany-kreatininovy-index-mortalita-peritonealna-dialyza' => ['Kazuhiro Okamura', 'Shunsuke Yamada', 'Shoji Tsuneyoshi', 'Tomoya Hamashoji', 'Kazuhiko Tsuruya', 'Tetsuro Ago', 'Toshiaki Nakano'],
+        'citrat-heparin-uzatvaracie-roztoky-dialyzacne-katetre' => ['Khaled Hemdan', 'Abdelrahman Gabr', 'Sara Hamdan', 'Abdelrahman Ghanem', 'Renée Sophia Vallejo', 'Omar Gomaa', 'Ahmed Oun'],
+        'kriteria-dozrievania-avf-ultrazvuk-uab-kdoqi' => ['Seung Yun Chae', 'Hanbi Lee', 'Yaeni Kim', 'Hye Eun Yoon', 'Byung Ha Chung', 'Seok Joon Shin', 'Cheol Whee Park', 'Hoon Suk Park'],
+        'skorovaci-balon-balon-s-liekom-stenoza-dialyzacneho-pristupu' => ['Aiqiang Zhou', 'Liangzhu Hu', 'Yong Lu', 'Mei Dong', 'Yedong He', 'Chao Wang', 'Yafei Zi', 'Tao Huang', 'Luxiang Wen', 'Yangdong Liu'],
+        'lokoregionalna-lokalna-anestezia-zakladanie-avf' => ['Sara Dominijanni', 'Paola Lombardo', 'Paola Tatangelo', 'Miriana Moscatelli', 'Barbara Borzacca', 'Stefano Bartoli', 'Gianluca Smedile', 'Roberto Gabrielli', 'Roberto Cancellieri', 'Dario Patti', 'Massimo Galletti', 'Fabrizio Cristiano', 'Anna Mudoni', 'Paolo Menè', 'Anteo Di Napoli'],
         'znizovanie-krvneho-tlaku-kardiovaskularne-riziko-metaanalyza' => ['Zeinab Bidel', 'Milad Nazarzadeh', 'Borislava Mihaylova', 'Qianqian Yang', 'Johan Sundström', 'Nathalie Conrad', 'Dexter Canoy', 'Guyu Zeng', 'David M Kent', 'William C Cushman', 'John Chalmers', 'Koon K Teo', 'Carl J Pepine', 'Barry R Davis', 'Mark Woodward', 'Kazem Rahimi', 'Blood Pressure Lowering Treatment Trialists’ Collaboration'],
         'belatacept-everolimus-mykofenolat-cmv-transplantacia-obliciek' => ['Holland Stacey', 'Grier Stretch', 'Peyton Crest', 'Puneet Sood', 'Larissa Lauer', 'Piper Stacey', 'Flavio Vincenti', 'John P Roberts'],
         'hemodialyza-dvakrat-tyzdenne-komplikacie-cievneho-pristupu' => ['Thomas S van Lieshout', 'Sanne Roos', 'Alferso C Abrahams', 'Erik L Penne', 'Frans J van Ittersum', 'Aaltje Y Adema', 'Brigit C van Jaarsveld', 'DOMESTICO study group7'],
