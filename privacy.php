@@ -300,9 +300,10 @@ include 'legal_head.php';
                 <p>
                     Tieto Zásady môžeme aktualizovať. Podstatné zmeny zvýrazníme v sekcii
                     „Súhrn posledných zmien“ vyššie a zmení sa dátum poslednej aktualizácie.
-                    Náš systém správy cookies uchováva verziu platného súhlasu; pri každej
-                    podstatnej zmene sa verzia aktualizuje a všetkým návštevníkom sa znova
-                    zobrazí banner na potvrdenie nových podmienok (v súlade s čl. 7 ods. 3 GDPR).
+                    Ak zmeníme účel alebo rozsah voliteľného spracúvania tak, že doterajší súhlas
+                    zmenu nepokrýva, pred začatím takého spracúvania vás v nastaveniach cookies
+                    požiadame o nový súhlas. Podľa čl. 7 ods. 3 GDPR môžete súhlas kedykoľvek
+                    odvolať. Odvolanie nemá vplyv na zákonnosť spracúvania pred odvolaním.
                 </p>
 
                 <!-- 13. KONTAKT -->

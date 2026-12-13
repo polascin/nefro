@@ -55,6 +55,13 @@ if (!function_exists('siteChangelogEntries')) {
     {
         return [
             [
+                'date' => '2026-12-13 09:29',
+                'category' => 'portal',
+                'title' => 'Zrozumiteľnejšie pravidlá súhlasu s cookies',
+                'description' => 'Zásady ochrany osobných údajov vysvetľujú, kedy portál požaduje nový súhlas a ako možno doterajší súhlas odvolať.',
+                'url' => '/privacy',
+            ],
+            [
                 'date' => '2026-12-11 03:20',
                 'category' => 'calculators',
                 'title' => 'Ambulantná kalkulačka: riadok za kumulatívnou tabuľkou nedostane dátum stĺpca',
