@@ -25,6 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'oblickove-zlyhanie-po-intravezikalnej-liecbe-bcg' => ['Kanako Nagaoka', 'Hiroshi Kuji'],
         'hemoperfuzia-ha130-pruritus-hemodialyza' => ['Giuseppe Coppolino', 'Davide Mauro', 'Antonietta Errante', 'Sara Pugliese', 'Francesco Dragone', 'Antonio Castelliti', 'Alessandro F Colombo', 'Federico Ruosi', 'Maria teresa Zicarelli', 'Irma Figlia', 'Antonio Nicoletti', 'Marta Greco', 'Davide Bolignano'],
         'semaglutid-rocny-sklon-egfr-metaanalyza' => ['Peichen Zhang', 'Tianzhi Zang'],
         'vysoko-normalna-albuminuria-a1-diabetes-pokles-egfr' => ['Rawya Ali', 'Nastaran Sharifian', 'Caoimhe Casey', 'Damian Griffin', 'Andrew J Simpkin', 'Matthew D Griffin', 'Tomás P Griffin'],
