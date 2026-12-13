@@ -26,6 +26,7 @@
   "tools/test_publication_stripe.php",
   "tools/test_search.php",
   "tools/test_ui_preferences.mjs",
+  "tools/test-clarity.cjs",
   "tools/test_katex.mjs",
   "tools/test_config_isolation.php",
   "tools/test_ci_gate.php",

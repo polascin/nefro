@@ -1,5 +1,5 @@
-# Rsync exclude patterns pre GitHub Actions deploy (.github/workflows/deploy.yml).
-# Odvodené z hooks/deploy-ignore.txt (SFTP hook) — nič z tohto nepatrí do web rootu.
+# Zoznam vo formáte rsync, odvodený z hooks/deploy-ignore.txt.
+# SFTP používa hooks/deploy-ignore.txt. Paritu overuje tools/test_internal_dirs_deny.php.
 .git
 .gitattributes
 .github

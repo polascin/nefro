@@ -56,8 +56,9 @@ a [TLS konfigurácie Mailpitu](https://mailpit.axllent.org/docs/configuration/sm
 
 ## Čo kontroluje sada
 
-`tools/regressions.json` je spoločný zoznam všetkých `tools/test_*.php` a
-`tools/test_*.mjs`. Runner odmietne chýbajúci, duplicitný alebo neplatný záznam
+`tools/regressions.json` je spoločný zoznam testov `tools/test_*.php`,
+`tools/test_*.mjs` a `tools/test-*.cjs`. Patrí sem aj izolovaný test udelenia
+a odvolania súhlasu pre Microsoft Clarity. Runner odmietne chýbajúci, duplicitný alebo neplatný záznam
 a skončí nenulovo pri prvej chybe. Každý PHP test beží v samostatnom procese
 s vlastnou neprodukčnou konfiguráciou.
 

@@ -14,7 +14,11 @@ if ($missingExtensions !== []) {
     exit(1);
 }
 $manifest = json_decode((string) file_get_contents(__DIR__ . '/regressions.json'), true, 512, JSON_THROW_ON_ERROR);
-$discovered = array_merge(glob(__DIR__ . '/test_*.php') ?: [], glob(__DIR__ . '/test_*.mjs') ?: []);
+$discovered = array_merge(
+    glob(__DIR__ . '/test_*.php') ?: [],
+    glob(__DIR__ . '/test_*.mjs') ?: [],
+    glob(__DIR__ . '/test-*.cjs') ?: []
+);
 $discovered = array_map(static fn (string $path): string => 'tools/' . basename($path), $discovered);
 $listed = $manifest;
 sort($discovered);
@@ -31,7 +35,7 @@ putenv('NEFRO_ENV_PATH=' . $testConfig);
 try {
     foreach ($manifest as $test) {
         $path = $root . '/' . $test;
-        if (!preg_match('~^tools/test_[a-z0-9_]+\.(php|mjs)$~D', $test) || !is_file($path)) {
+        if (!preg_match('~^tools/(?:test_[a-z0-9_]+\.(?:php|mjs)|test-[a-z0-9-]+\.cjs)$~D', $test) || !is_file($path)) {
             throw new RuntimeException('Invalid regression manifest entry.');
         }
         $command = [str_ends_with($test, '.php') ? PHP_BINARY : 'node', $path];

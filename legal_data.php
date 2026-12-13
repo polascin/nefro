@@ -25,7 +25,8 @@ define('LEGAL_DATA_INCLUDED', 1);
  *
  * `consentVersion` sa MUSÍ zhodovať s konštantou `consentVersion`
  * v `ui-preferences.js` — pri jej zmene sa všetkým návštevníkom znova
- * zobrazí cookie banner (GDPR čl. 7 ods. 3 — nový súhlas pri zmene podmienok).
+ * zobrazí cookie banner. Verziu zmeň pri zmene voliteľného spracúvania,
+ * ktorú doterajší súhlas nepokrýva.
  * @return array<string, mixed>
  */
 function legalInfo(): array
