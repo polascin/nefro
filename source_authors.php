@@ -25,6 +25,12 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'funkcia-obliciek-predcasne-narodene-deti-korigovany-vek' => ['Siddhant Negi', 'Sudarsan Krishnasamy', 'Nivedita Mondal', 'Nishad Plakkal', 'Sunita Vellathussery Chakkalakkoombil', 'Medha Rajappa', 'Bobbity Deepthi', 'Darshan Rajatadri', 'Sriram Krishnamurthy'],
+        'ubytok-svalstva-oblicky-energeticky-metabolizmus' => ['Mitsuharu Kojima', 'Yuka Sato', 'Akiyoshi Hirayama', 'Akihiro Ryuge', 'Takahiro Imaizumi', 'Kayaho Maeda', 'Noritoshi Kato', 'Yohei Kozaki', 'Masahiro Sugimura', 'Yuhei Noda', 'Katsuaki Shibata', 'Chikao Onogi', 'Kota Tanabe', 'Mikito Takefuji', 'Kenya Terabe', 'Kazuhiro Furuhashi', 'Tomoki Kosugi', 'Naotake Tsuboi', 'Kenji Kadomatsu', 'Shoichi Maruyama'],
+        'polycysticka-choroba-obliciek-prudenie-proximalny-tubulus' => ['Cheng Ma', 'Ramin Banan Sadeghian', 'Kazuya Fujimoto', 'Toshikazu Araoka', 'Ryuji Yokokawa'],
+        'metylglyoxal-starnutie-filtracna-bariera-nefrocyty' => ['Lie Cheng', 'Wan-Ju Yeh', 'Fan-Chi Chang', 'Hong-Wen Tang', 'Chih-Chiang Chan', 'Shuei-Liong Lin', 'Shu-Yi Huang'],
+        'perlive-mineralne-vody-a-kalciumoxalatova-nefrolitiaza' => ['Simone J M Stoots', 'Rob Geraghty', 'Guido M Kamphuis', 'Enakshee Jamnadass', 'Michaël M E L Henderickx', 'Eugenio Ventimiglia', 'Olivier Traxer', 'Etienne X Keller', 'Vincent De Coninck', 'Michele Talso', 'Panagiotis Kallidonis', 'Esteban Emiliani', 'Ewa Bres-Niewada', 'Sadaf S Karim', 'Angela Piccirilli', 'Athanasios Vagionis', 'Bhaskar K Somani'],
+        'invazivna-aspergiloza-po-transplantacii-oblicky-profylaxia' => ['M Hong Nguyen', 'Jo-Anne H Young', 'Shahid Husain', 'Nitipong Permpalung', 'David R Andes', 'Miranda So', 'Monica I Ardura', 'Antonio C Arrieta', 'Eric J Bow', 'Pranatharthi H Chandrasekar', 'Sharon C-A Chen', 'Sarah P Hammond', 'Sophia A Koo', 'Thomas F Patterson', 'George R Thompson', 'Mindy G Schuster', 'C Orla Morrissey', 'Valéry Lavergne'],
         'oblickove-zlyhanie-po-intravezikalnej-liecbe-bcg' => ['Kanako Nagaoka', 'Hiroshi Kuji'],
         'hemoperfuzia-ha130-pruritus-hemodialyza' => ['Giuseppe Coppolino', 'Davide Mauro', 'Antonietta Errante', 'Sara Pugliese', 'Francesco Dragone', 'Antonio Castelliti', 'Alessandro F Colombo', 'Federico Ruosi', 'Maria teresa Zicarelli', 'Irma Figlia', 'Antonio Nicoletti', 'Marta Greco', 'Davide Bolignano'],
         'semaglutid-rocny-sklon-egfr-metaanalyza' => ['Peichen Zhang', 'Tianzhi Zang'],
