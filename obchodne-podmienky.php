@@ -271,8 +271,9 @@ include 'legal_head.php';
                     sprístupnená, odstúpenie oznámte e-mailom na
                     <a href="mailto:<?= htmlspecialchars($seller['email'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($seller['email'], ENT_QUOTES, 'UTF-8') ?></a>
                     s uvedením variabilného symbolu. Postačuje jednoznačne formulované vyhlásenie;
-                    formulár nie je povinný. Zaplatenú sumu vám predávajúci vráti na účet,
-                    z ktorého platba prišla, najneskôr do 14 dní od doručenia oznámenia.
+                    formulár nie je povinný. Predávajúci vám vráti prijaté platby do
+                    14 dní od doručenia oznámenia. Použije rovnaký spôsob, akým ste
+                    platili, pokiaľ sa s vami nedohodne na inom spôsobe bez poplatkov pre vás.
                 </p>
                 <p>
                     Ak ste nakupovali <strong>ako podnikateľ</strong> (uviedli ste IČO),
