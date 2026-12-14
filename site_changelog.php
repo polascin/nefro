@@ -55,6 +55,13 @@ if (!function_exists('siteChangelogEntries')) {
     {
         return [
             [
+                'date' => '2026-12-14 01:46',
+                'category' => 'portal',
+                'title' => 'Obnovenie voľby cookies po poškodení uloženej voľby',
+                'description' => 'Ak portál nedokáže prečítať uloženú voľbu v súbore cookie, odstráni ju a znova zobrazí nastavenia súhlasu.',
+                'url' => '/cookies',
+            ],
+            [
                 'date' => '2026-12-13 09:29',
                 'category' => 'portal',
                 'title' => 'Zrozumiteľnejšie pravidlá súhlasu s cookies',
