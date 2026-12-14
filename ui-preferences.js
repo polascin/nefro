@@ -65,10 +65,9 @@ const analyticsSuppressedForPage = (() => {
     return false;
 })();
 
-// Verzia Privacy Policy — pri zmene zásad aktualizovať tento reťazec.
-// MUSÍ sa zhodovať s `consentVersion` v legal_data.php (legalInfo()).
-// Všetky uložené súhlasy zo staršej verzie sa automaticky invalidujú
-// a banner sa zobrazí znova (GDPR čl. 7 ods. 3 — nový súhlas pri zmene podmienok).
+// Verzia súhlasu sa mení, keď zmenené spracúvanie vyžaduje nový súhlas.
+// Musí sa zhodovať s `consentVersion` v legal_data.php. Starší súhlas
+// sa po zmene verzie nepoužije a banner sa zobrazí znova.
 const consentVersion = '2026-11-01';
 const consentMaxAgeMs = consentCookieMaxAgeDays * 24 * 60 * 60 * 1000;
 const consentFutureToleranceMs = 5 * 60 * 1000;
@@ -108,18 +107,18 @@ function readStoredConsentSync() {
     }
 
     if (!consent) {
-        const cookieVal = getCookieSync(consentKey);
-        if (cookieVal) {
-            try {
+        try {
+            const cookieVal = getCookieSync(consentKey);
+            if (cookieVal !== null) {
                 const parsed = JSON.parse(cookieVal);
                 if (isStoredConsentValid(parsed)) {
                     consent = parsed;
                 } else {
                     expireConsentCookieSync();
                 }
-            } catch (e) {
-                expireConsentCookieSync();
             }
+        } catch (e) {
+            expireConsentCookieSync();
         }
     }
     if (consent && globalPrivacyControlEnabled) {
@@ -444,8 +443,6 @@ function initPrivacyManager() {
 
     function saveConsent(consentData) {
         consentData.timestamp = new Date().toISOString();
-        // Uložiť aktuálnu verziu súhlasu — pri budúcej zmene Privacy Policy
-        // stačí aktualizovať konštantu consentVersion na začiatku súboru
         consentData.version = consentVersion;
         persistConsent(consentData);
         setCookieBannerVisible(false);

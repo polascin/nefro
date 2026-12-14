@@ -19,6 +19,7 @@ function validConsent(timestamp = new Date().toISOString()) {
 function makeContext({
     localValue = null,
     cookieValue = null,
+    rawCookieValue = null,
     gpc = false,
     pathname = '/index.php',
     search = '',
@@ -27,6 +28,7 @@ function makeContext({
     if (localValue !== null) storage.set(key, localValue);
     const cookies = new Map();
     if (cookieValue !== null) cookies.set(key, encodeURIComponent(cookieValue));
+    if (rawCookieValue !== null) cookies.set(key, rawCookieValue);
     const appendedScripts = [];
 
     const localStorage = {
@@ -105,6 +107,15 @@ for (const payload of [
     const payload = validConsent();
     const { context } = makeContext({ localValue: '{', cookieValue: JSON.stringify(payload) });
     assert.equal(read(context).analytics, true, 'platný cookie fallback sa musí použiť');
+}
+
+{
+    const { context, cookies, appendedScripts } = makeContext({ rawCookieValue: '%E0%A4%A' });
+    assert.equal(read(context), null, 'poškodené percentové kódovanie sa musí odmietnuť');
+    assert.equal(cookies.has(key), false, 'poškodený súhlas sa musí odstrániť');
+    assert.equal(context.window.npsHasConsent('analytics'), false);
+    assert.equal(context.window.lastConsentEvent.detail, false);
+    assert.equal(appendedScripts.length, 0);
 }
 
 {
