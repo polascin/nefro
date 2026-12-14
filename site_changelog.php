@@ -55,6 +55,13 @@ if (!function_exists('siteChangelogEntries')) {
     {
         return [
             [
+                'date' => '2026-12-14 01:49',
+                'category' => 'portal',
+                'title' => 'Spresnenie vrátenia platieb za publikácie',
+                'description' => 'Obchodné podmienky uvádzajú, že pri odstúpení od zmluvy sa platba vracia rovnakým spôsobom, akým bola uhradená. Iný spôsob je možný po dohode bez poplatku pre kupujúceho.',
+                'url' => '/obchodne-podmienky',
+            ],
+            [
                 'date' => '2026-12-14 01:46',
                 'category' => 'portal',
                 'title' => 'Obnovenie voľby cookies po poškodení uloženej voľby',
