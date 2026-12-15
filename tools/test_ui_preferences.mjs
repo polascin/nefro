@@ -20,6 +20,7 @@ function makeContext({
     localValue = null,
     cookieValue = null,
     rawCookieValue = null,
+    cookieBlocked = false,
     gpc = false,
     pathname = '/index.php',
     search = '',
@@ -44,9 +45,11 @@ function makeContext({
     };
     Object.defineProperty(document, 'cookie', {
         get() {
+            if (cookieBlocked) throw new Error('Úložisko cookies je zablokované.');
             return [...cookies.entries()].map(([name, value]) => `${name}=${value}`).join('; ');
         },
         set(value) {
+            if (cookieBlocked) throw new Error('Úložisko cookies je zablokované.');
             const [pair, ...attributes] = String(value).split(';');
             const separator = pair.indexOf('=');
             const name = pair.slice(0, separator).trim();
@@ -107,6 +110,35 @@ for (const payload of [
     const payload = validConsent();
     const { context } = makeContext({ localValue: '{', cookieValue: JSON.stringify(payload) });
     assert.equal(read(context).analytics, true, 'platný cookie fallback sa musí použiť');
+}
+
+{
+    const { context } = makeContext({ localValue: JSON.stringify(validConsent()), cookieBlocked: true });
+    assert.equal(read(context).analytics, true, 'zablokované cookies nesmú zneplatniť voľbu v localStorage');
+}
+
+{
+    const olderGrant = validConsent(new Date(Date.now() - 60000).toISOString());
+    const newerDenial = { ...validConsent(), analytics: false, marketing: false };
+    const { context, appendedScripts } = makeContext({
+        localValue: JSON.stringify(olderGrant),
+        cookieValue: JSON.stringify(newerDenial),
+    });
+    assert.equal(read(context).analytics, false, 'novšie odmietnutie v cookie má prednosť');
+    assert.equal(context.window.npsHasConsent('marketing'), false);
+    assert.equal(context.window.lastConsentEvent.detail, false);
+    assert.equal(appendedScripts.length, 0);
+}
+
+{
+    const olderGrant = validConsent(new Date(Date.now() - 60000).toISOString());
+    const newerDenial = { ...validConsent(), analytics: false, marketing: false };
+    const { context, appendedScripts } = makeContext({
+        localValue: JSON.stringify(newerDenial),
+        cookieValue: JSON.stringify(olderGrant),
+    });
+    assert.equal(read(context).analytics, false, 'novšie odmietnutie v localStorage má prednosť');
+    assert.equal(appendedScripts.length, 0);
 }
 
 {

@@ -88,8 +88,7 @@ function getCookieSync(name) {
     return match ? decodeURIComponent(match[1]) : null;
 }
 
-// Synchrónne načítanie súhlasu z localStorage alebo cookie pred inicializáciou GA4.
-// Overuje verziu — pri nezhode vráti null (vynúti zobrazenie bannera).
+// Pri zlyhaní zápisu do jedného úložiska môže novšia voľba zostať iba v druhom.
 function readStoredConsentSync() {
     let consent = null;
     try {
@@ -106,20 +105,18 @@ function readStoredConsentSync() {
         // Ignorovať chyby localStorage
     }
 
-    if (!consent) {
-        try {
-            const cookieVal = getCookieSync(consentKey);
-            if (cookieVal !== null) {
-                const parsed = JSON.parse(cookieVal);
-                if (isStoredConsentValid(parsed)) {
-                    consent = parsed;
-                } else {
-                    expireConsentCookieSync();
-                }
+    try {
+        const cookieVal = getCookieSync(consentKey);
+        if (cookieVal !== null) {
+            const parsed = JSON.parse(cookieVal);
+            if (!isStoredConsentValid(parsed)) {
+                writeConsentCookie('', 0);
+            } else if (!consent || Date.parse(parsed.timestamp) >= Date.parse(consent.timestamp)) {
+                consent = parsed;
             }
-        } catch (e) {
-            expireConsentCookieSync();
         }
+    } catch (e) {
+        writeConsentCookie('', 0);
     }
     if (consent && globalPrivacyControlEnabled) {
         consent = { ...consent, marketing: false };
@@ -164,9 +161,13 @@ function initializeGA4() {
     gtag('config', 'G-0JT5VMQ61K');
 }
 
-function expireConsentCookieSync() {
+function writeConsentCookie(value, maxAge) {
     const securePart = window.location.protocol === 'https:' ? '; Secure' : '';
-    document.cookie = `${consentKey}=; Path=/; Max-Age=0; SameSite=Lax${securePart}`;
+    try {
+        document.cookie = `${consentKey}=${encodeURIComponent(value)}; Path=/; Max-Age=${maxAge}; SameSite=Lax${securePart}`;
+    } catch (e) {
+        // Prehliadač môže úložisko cookies blokovať.
+    }
 }
 
 function isStoredConsentValid(value, nowMs = Date.now()) {
@@ -242,27 +243,17 @@ function initPrivacyManager() {
     let currentConsent = null;
     let hasResponded = false;
 
-    function setCookie(name, value, days) {
-        const maxAge = Math.max(1, Math.floor(days * 24 * 60 * 60));
-        const securePart = window.location.protocol === 'https:' ? '; Secure' : '';
-        document.cookie = `${name}=${encodeURIComponent(value)}; Path=/; Max-Age=${maxAge}; SameSite=Lax${securePart}`;
-    }
-
     function persistConsent(consentData) {
         const serializedConsent = JSON.stringify(consentData);
 
-        let localStorageSaved = false;
         try {
             localStorage.setItem(consentKey, serializedConsent);
-            localStorageSaved = true;
         } catch (e) {
             console.warn('NPS Privacy Manager: Nepodarilo sa uložiť nastavenia do localStorage, používam cookie fallback.', e);
         }
 
         // Cookie fallback zároveň drží consent dostupný aj bez localStorage.
-        setCookie(consentKey, serializedConsent, consentCookieMaxAgeDays);
-
-        return localStorageSaved;
+        writeConsentCookie(serializedConsent, consentCookieMaxAgeDays * 86400);
     }
 
     function syncCookieBannerSpace() {
