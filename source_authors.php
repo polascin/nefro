@@ -25,6 +25,18 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'endotelin-proteinuria-a-pokles-filtracie' => ['Fotini Iatridi', 'Marieta Theodorakopoulou', 'Panagiota Anyfanti'],
+        'zanoreny-kateter-a-zaciatok-peritonealnej-dialyzy' => ['Shunta Hori', 'Mitsuru Tomizawa', 'Kuniaki Inoue', 'Akira Tachibana', 'Yuki Oda', 'Kenta Onishi', 'Yosuke Morizawa', 'Daisuke Gotoh', 'Yasushi Nakai', 'Makito Miyake', 'Tatsuo Yoneda'],
+        'pobyt-v-prirode-a-psychicka-pohoda-pri-chorobe-obliciek' => ['Eleanor M Taylor', 'Noelle Robertson', 'Ella C Ford', 'Gurneet K Sohansoha', 'Roseanne E Billany', 'Alice C Smith', 'Courtney J Lightfoot'],
+        'sebestacnost-a-vyber-cvicenia-pri-chorobe-obliciek' => ['Thái Bình Trần', 'Jeanette M Thom', 'Shaundeep Sen', 'Kelly Lambert', 'Ria Arnold'],
+        'receptor-vitaminu-d-a-starnutie-podocytov' => ['Jie Gu', 'Hao Wu', 'Xujiao Chen', 'Huaizhou You', 'Mengjing Wang', 'Li Ni', 'Jianping Mao', 'Jing Chen'],
+        'amyloid-v-oblicke-od-biopsie-k-modelu' => ['Arjunmohan Mohan', 'Humayra Afrin', 'Jielu Robichaud', 'Muhammad Ibrahim Khan', 'Saad J Kenderian', 'Taxiarchis Kourelis', 'Nelson Leung', 'Navin R Gupta'],
+        'liecba-obezity-pred-darcovstvom-oblicky' => ['Macey L Levan', 'Katya Kaplow', 'Kelly Terlizzi', 'Jasmine M Akhtar', 'Karen B Vanterpool', 'Josie Maier', 'Davis Johnstone', 'Daniela Shuman', 'Carolyn N Sidoti', 'Dorry L Segev', 'Allan B Massie', 'Ali B Abbasi', 'Babak J Orandi'],
+        'neuplna-obnova-tubulov-po-akutnom-poskodeni-obliciek' => ['Waleed Rahmani', 'Benjamin D Humphreys'],
+        'olovo-v-krvi-a-riziko-zlyhania-obliciek' => ['Matthew F Blum', 'Amy A Schultz', 'Ana Navas-Acien', 'Brad C Astor', 'Morgan E Grams'],
+        'anti-pla2r-proteinuria-a-relaps-po-remisii-mentor' => ['Sean J Barbour', 'Fernando C Fervenza', 'Dilshani Induruwage', 'Brad Rovin', 'Michelle Hladunewich', 'Heather N Reich', 'Richard Lafayette', 'Nabeel Aslam', 'Gerald B Appel', 'Ladan Zand', 'Daniel C Cattran', 'MENTOR Trial investigators'],
+        'fosfatemia-po-dlhej-hemodialyze' => ['John T Daugirdas'],
+        'clostridioides-difficile-pri-chorobe-obliciek' => ['Richard R Watkins', 'Troy King', 'Tracy L Lemonovich'],
         'rsv-ockovanie-hemodialyza-renoir-monet' => ['Venkatesh Nadar', 'Jose Cardona', 'Daniel P Eiras', 'William J Towner', 'Farah Rahman', 'Tarek Mikati', 'John Woodside', 'Zaynah Majid-Mahomed', 'Maria Maddalena Lino', 'Elliot DeHaan', 'Michael Patton', 'Kumar Ilangovan', 'Elena V Kalinina', 'David Cooper', 'David Radley', 'Kena A Swanson', 'Annaliesa S Anderson', 'Alejandra C Gurtman', 'Iona Munjal'],
         'punkcia-fistuly-buttonhole-bakteriemia' => ['Edison Vitório de Souza Júnior', 'Diego Alcântara Alves', 'Claudiomiro da Silva Alonso', 'Randson Souza Rosa', 'Namie Okino Sawada'],
         'mocovy-egf-obinutuzumab-lupusova-nefritida' => ['Holly J Clarke', 'Ben Lanza', 'Peiqing Yu', 'William F Pendergraft', 'Theodore A Omachi', 'Harini Raghu', 'Juan M Mejia-Vilet', 'Rachel B Jones', 'Brad H Rovin'],
