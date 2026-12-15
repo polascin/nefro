@@ -1,0 +1,172 @@
+<?php
+/**
+ * add_TEMPLATE_popular_article.php
+ * ════════════════════════════════════════════════════════════════════════════
+ * ŠABLÓNA pre POPULARIZAČNÝ článok (sekcia „Pre pacientov“ → populars.php).
+ * Určené pre poučených pacientov a verejnosť — jednoduchý jazyk, obrázky.
+ *
+ * Postup:
+ *   1. Skopíruj tento súbor ako  add_<slug>_article.php
+ *   2. Vyplň všetky sekcie označené  ← VYPLNIŤ
+ *   3. Obrázky nahraj do priečinka  img/  (commitni ich tiež)
+ *   4. git add + git commit  →  deploy hook automaticky nahrá súbory na server
+ *   5. Spusti cez SSH:
+ *      ssh -i "$HOME/.ssh/nefro_deploy" -p 26650 \
+ *          uid58858@shell.r1.websupport.sk \
+ *          "php /data/8/6/868f981d-e598-4e71-b7f5-246f2e180cef/polascin.net/sub/nefro/add_<slug>_article.php"
+ * ════════════════════════════════════════════════════════════════════════════
+ *
+ * PRAVIDLÁ PRE POPULARIZAČNÝ OBSAH:
+ *   • Jazyk    – jednoduchý, priateľský, bez odborného žargónu. Skratky (CKD, eGFR)
+ *                vždy raz vysvetli ľudskou rečou. Krátke vety, „vykajte“ čitateľovi.
+ *   • title    – čistý text, bez HTML; zrozumiteľný aj laikovi
+ *   • slug     – len [a-z0-9-], max 80 znakov, unikátny. Diakritika → ASCII.
+ *   • excerpt  – 1–2 vety, čo sa čitateľ dozvie; zobrazí sa na karte v sekcii
+ *   • content  – HTML; NEZAČÍNAJ <h2> zhodným s titulom (duplikát)
+ *                Obrázok → <figure><img src="img/<súbor>.png" alt="popis" loading="lazy">
+ *                          <figcaption>Popis obrázka</figcaption></figure>
+ *                PRVÝ <img> v obsahu sa automaticky použije ako náhľad karty.
+ *                Vždy vyplň zmysluplný alt text (prístupnosť + SEO).
+ *                Nadpisy sekcií → <h2>; zoznam → <ul>/<ol> + <li>
+ *                Tabuľka → <th scope="col"> v <thead>, <th scope="row"> v <tbody>;
+ *                          CELÚ <table> obaľ do
+ *                          <div class="table-responsive" role="region"
+ *                               aria-label="…" tabindex="0">
+ *                          (bez wrapperu široká tabuľka rozbije mobil)
+ *   • category – 'popularne' (nastavené automaticky nižšie — needituj)
+ *   • is_top   – 0 = bežný, 1 = odporúčaný (zobrazí sa s odznakom navrchu sekcie)
+ *   • author   – autor projektu (predvolene 'MUDr. Ľubomír Polaščín').
+ *
+ *   ⚠ PÔVODNÍ AUTORI ZDROJA (widget „Zúčastnení autori“ + filter ?autor=):
+ *      Pole `author` je VŽDY len autor projektu, preto sa pôvodní autori
+ *      zdrojového článku k autorom NEpridajú automaticky. Ak je článok
+ *      slovenským spracovaním KONKRÉTNEHO zdrojového článku, doplň jeho
+ *      pôvodných autorov do  source_authors.php  (mapa slug → [mená]) — tá je
+ *      autoritatívna a zobrazí ich vo widgete aj vo filtri. Mená len z otvorených
+ *      bibliografických API (Crossref/PubMed) či verejných správ — NIE z paywallu.
+ *      Bez mapy funguje len fallback: prvý autor z presnej značky „Zdroj:“ v obsahu.
+ */
+
+// Ochrana – len admin alebo CLI
+if (php_sapi_name() !== 'cli') {
+    require_once __DIR__ . '/auth.php';
+    requireAdmin();
+    requireAdminMutationConfirmation('Vložiť alebo aktualizovať popularizačný článok');
+}
+require_once __DIR__ . '/db_config.php';
+/** @var \PDO $pdo */
+require_once __DIR__ . '/article_publisher.php';
+
+// ── Dáta článku ───────────────────────────────────────────────────────────────
+
+$articles = [];
+
+$articles[] = [
+    'title'        => 'Treba jednoduchú cystu obličky kontrolovať?',
+    'slug'         => 'minuta-nefro-jednoducha-cysta-oblicky',
+    'author'       => 'MUDr. Ľubomír Polaščín',  // autor projektu; pôvodných autorov zdroja pridaj do source_authors.php (slug → mená)
+    'published_at' => date('Y-m-d H:i:s'),   // ← dátum + čas zverejnenia (upraviť ak treba)
+    'is_top'       => 0,                     // ← 1 ak má byť odporúčaný navrchu sekcie
+    'excerpt'      => 'Jednoduchá cysta obličky je dutinka vyplnená tekutinou. Lekár ju často nájde náhodou pri ultrazvuku. Ďalší postup závisí od jej vzhľadu a od toho, či spôsobuje ťažkosti.',
+    'content'      => <<<'HTML'
+<figure><img src="img/minuta-nefro-jednoducha-cysta-oblicky-1.png" alt="Obrys obličky s okrúhlou modrou cystou pri jej vonkajšom okraji." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Ilustračná scéna. Modrá dutinka pri okraji obličky znázorňuje jednoduchú cystu vyplnenú tekutinou.</figcaption></figure>
+<p>Jednoduchá cysta obličky je dutinka s tenkou, hladkou stenou, vyplnená tekutinou. Lekár ju často nájde pri ultrazvuku brucha, na ktorý ste prišli z iného dôvodu.</p>
+<h2>Kedy stačí vedieť o náleze</h2>
+<p>Jednoduchá cysta je nezhubná a väčšinou nespôsobuje ťažkosti. Ak lekár potvrdí, že máte jednoduchú cystu, ktorá vám nespôsobuje ťažkosti, zvyčajne ju netreba liečiť ani kvôli nej chodiť na pravidelné kontroly. Ak vám už lekár kontrolu naplánoval, riaďte sa jeho odporúčaním.</p>
+<h2>Čo si overiť v správe</h2>
+<p>Ak sa v správe píše iba o cyste, spýtajte sa lekára, či má znaky jednoduchej cysty. Keď jej vzhľad na ultrazvuku nie je jednoznačný, lekár môže odporučiť ďalšie vyšetrenie.</p>
+<figure><img src="img/minuta-nefro-jednoducha-cysta-oblicky-2.png" alt="Ultrazvuková sonda vedľa monitora s kresbou obličky a tmavou okrúhlou dutinkou pri jej okraji." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Ilustračná scéna. Kresba na monitore ukazuje, ako môže jednoduchá cysta vyzerať pri ultrazvuku.</figcaption></figure>
+<h2>Kedy sa ozvať lekárovi</h2>
+<p>Ak pocítite bolesť v boku alebo spozorujete krv v moči, povedzte to lekárovi. Posúdi, čo tieto ťažkosti spôsobuje.</p>
+<h2>Fiktívny príklad</h2>
+<p>Vo fiktívnom príklade lekár pri vyšetrení žlčníka nájde aj jednoduchú cystu obličky. Keďže má typický vzhľad a nespôsobuje ťažkosti, ďalší ultrazvuk iba kvôli cyste neplánuje.</p>
+<p>Otázky o svojich výsledkoch či liečbe preberte s ošetrujúcim tímom.</p>
+<h2>Zdroje</h2>
+<p><small><em>National Institute of Diabetes and Digestive and Kidney Diseases. <a href="https://www.niddk.nih.gov/health-information/kidney-disease/simple-kidney-cysts" target="_blank" rel="noopener noreferrer">Simple Kidney Cysts</a>.</em></small></p>
+<p><small><em>Patrick O. Richard, Philippe D. Violette, Bimal Bhindi, Rodney H. Breau, Matthieu Gratton, Michael A.S. Jewett, Anil Kapoor, Frederic Pouliot, Michael Leveridge, Alan I. So, Tom F. Whelan, Ricardo A. Rendon, Simon Tanguay, Antonio Finelli. <a href="https://cuaj.ca/index.php/journal/article/view/8389" target="_blank" rel="noopener noreferrer">2023 UPDATE - Canadian Urological Association guideline: Management of cystic renal lesions</a>.</em></small></p>
+<p><small><em>National Institute for Health and Care Excellence. <a href="https://www.nice.org.uk/guidance/ng256/chapter/Diagnosis" target="_blank" rel="noopener noreferrer">Kidney cancer: diagnosis and management (NG256), Diagnosis</a>.</em></small></p>
+HTML,
+];
+
+// ── Vkladanie do databázy ──────────────────────────────────────────────────────
+
+// POZOR: každý vložený článok zaradí samostatné avízo pre KAŽDÉHO odberateľa.
+// Pri dávke N článkov to znamená N × počet odberateľov e-mailov naraz
+// (2026-09-09: 12 článkov = 144 e-mailov). Preto je predvolená hodnota `false`.
+// Na `true` prepni vedome — pri jednom článku, ktorý má ísť do newslettera.
+$result = upsertArticles($pdo, $articles, 'popularne', [
+    'enqueue_newsletter' => false,
+    'regenerate_pdf' => true,
+    'log_prefix' => 'add_minuta-nefro-jednoducha-cysta-oblicky_article',
+]);
+
+$inserted    = $result['inserted'];
+$updated     = $result['updated'];
+$skipped     = $result['skipped'];
+$queuedTotal = $result['queued'];
+$errors      = $result['errors'];
+
+$total = count($articles);
+
+if (php_sapi_name() === 'cli') {
+    echo "\n";
+    echo "──────────────────────────────────────────────────────\n";
+    echo "Migrácia popularizačného článku: " . $articles[0]['title'] . "\n";
+    echo "──────────────────────────────────────────────────────\n";
+    echo "Výsledok: $inserted vložených, $updated aktualizovaných z $total článkov.\n";
+    echo "Preskočení (bez zmeny):        $skipped\n";
+    echo "Zaradených do fronty avíz:     $queuedTotal\n";
+    if (!empty($errors)) {
+        echo "\nChyby:\n";
+        foreach ($errors as $err) {
+            echo "  - $err\n";
+        }
+    }
+    echo "──────────────────────────────────────────────────────\n\n";
+} else {
+    ?>
+    <!DOCTYPE html>
+    <html lang="sk">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Migrácia popularizačného článku</title>
+      <link rel="stylesheet" href="index.css?v=20260509-1&cb=<?= filemtime('index.css') ?>">
+    </head>
+    <body>
+      <main class="container pt-60 pb-60">
+        <div class="auth-container">
+          <h2>Migrácia popularizačného článku</h2>
+
+          <?php if (!empty($errors)): ?>
+            <div class="alert alert-error">
+              <ul><?php foreach ($errors as $err): ?><li><?= htmlspecialchars($err) ?></li><?php endforeach; ?></ul>
+            </div>
+          <?php endif; ?>
+
+          <div class="alert <?= ($inserted + $updated) > 0 ? 'alert-success' : 'alert-info' ?>">
+            <p><strong>Výsledok:</strong> <?= $inserted ?> vložených, <?= $updated ?> aktualizovaných z <?= $total ?> článkov. <?= $skipped ?> bez zmeny.</p>
+            <?php if ($queuedTotal > 0): ?>
+              <p>Do fronty avíz zaradených: <strong><?= $queuedTotal ?></strong> e-mailov.</p>
+            <?php endif; ?>
+          </div>
+
+          <ul>
+            <?php foreach ($articles as $a): ?>
+              <li><strong><?= htmlspecialchars($a['title']) ?></strong> (slug: <code><?= htmlspecialchars($a['slug']) ?></code>)</li>
+            <?php endforeach; ?>
+          </ul>
+
+          <p class="mt-30">
+            <a href="populars.php" class="btn-primary">← Späť na sekciu Pre pacientov</a>
+            &nbsp;
+            <a href="admin_articles.php" class="btn-secondary-small">Správa článkov</a>
+          </p>
+        </div>
+      </main>
+      <?php include 'footer.php'; ?>
+    </body>
+    </html>
+    <?php
+}
+?>
