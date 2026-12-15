@@ -25,6 +25,9 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'rsv-ockovanie-hemodialyza-renoir-monet' => ['Venkatesh Nadar', 'Jose Cardona', 'Daniel P Eiras', 'William J Towner', 'Farah Rahman', 'Tarek Mikati', 'John Woodside', 'Zaynah Majid-Mahomed', 'Maria Maddalena Lino', 'Elliot DeHaan', 'Michael Patton', 'Kumar Ilangovan', 'Elena V Kalinina', 'David Cooper', 'David Radley', 'Kena A Swanson', 'Annaliesa S Anderson', 'Alejandra C Gurtman', 'Iona Munjal'],
+        'punkcia-fistuly-buttonhole-bakteriemia' => ['Edison Vitório de Souza Júnior', 'Diego Alcântara Alves', 'Claudiomiro da Silva Alonso', 'Randson Souza Rosa', 'Namie Okino Sawada'],
+        'mocovy-egf-obinutuzumab-lupusova-nefritida' => ['Holly J Clarke', 'Ben Lanza', 'Peiqing Yu', 'William F Pendergraft', 'Theodore A Omachi', 'Harini Raghu', 'Juan M Mejia-Vilet', 'Rachel B Jones', 'Brad H Rovin'],
         'anti-gbm-glomerulonefritida-transplantacia-oblicky-linearne-depozita' => ['Sophie Coche', 'Ben Sprangers', 'Steven Van Laecke', 'Laurent Weekers', 'Vicky De Meyer', 'Rachel Hellemans', 'Diego Castanares', 'Heleen Ameye', 'Eric Goffin', 'Nathalie Demoulin', 'Valentine Gillion', 'Michel Mourad', 'Tom Darius', 'Antoine Buemi', 'Arnaud Devresse', 'Nada Kanaan'],
         'umela-inteligencia-chronicka-choroba-obliciek-diagnoza-alebo-prognoza' => ['Md. Assaduzzaman', 'Nushamd-A-Shawmeem', 'Sourav Saha', 'Masud Rana Nayeem', 'Tapasy Rabeya', 'Md. Mizanur Rahman', 'Md Ali Hossain', 'Ahmed Moustafa', 'Suman Ahmmed', 'Ohidujjaman'],
         'vcasny-zachyt-chronickej-choroby-obliciek-od-nalezu-po-liecbu' => ['Ayana Korsa', 'Wubshet Tesfaye', 'Kamal Sud', 'Ines Krass', 'Ronald L Castelino'],
