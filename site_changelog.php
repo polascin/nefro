@@ -55,6 +55,13 @@ if (!function_exists('siteChangelogEntries')) {
     {
         return [
             [
+                'date' => '2026-12-15 01:35',
+                'category' => 'portal',
+                'title' => 'Načítanie poslednej voľby súhlasu s cookies',
+                'description' => 'Ak sa nastavenia súhlasu uložia iba do jedného úložiska prehliadača, pri ďalšej návšteve sa použije novšia platná voľba.',
+                'url' => '/cookies.php',
+            ],
+            [
                 'date' => '2026-12-14 01:49',
                 'category' => 'portal',
                 'title' => 'Spresnenie vrátenia platieb za publikácie',
