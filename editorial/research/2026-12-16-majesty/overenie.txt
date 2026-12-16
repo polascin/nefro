@@ -1,0 +1,6 @@
+16. 12. 2026
+EMA VR-0000350995, stanovisko CHMP z 10. 12. 2026. Odporúčanie rozšíriť indikáciu, rozhodnutie Komisie ani slovenská úhrada sa netvrdia.
+PubMed a Crossref overené pre 42246654, 34556256, 31269364, 33649098, 34778952. V záznamoch bez označenia stiahnutia. HTTP odpovede v http.tsv vrátane ochranných stránok 203, 403 a 419. Dokument FDA načítaný zo servera aj lokálne cez requests.
+MAJESTY, NCT04629248. FDA tabuľka 26 používa 72 a 70 randomizovaných, článok 71 a 70 s dostupnými údajmi. Roche, polročná prezentácia, snímka o MAJESTY, chýbajúci údaj v 104. týždni u jedného pacienta. NEJM po viacnásobnej imputácii 37 % a 6 %. Normalizácia albumínu sa nevyžadovala.
+Produkcia cc0442e3, ID 3116. Druhý beh bez zmien vrátane PDF. Oba fronty 0. Článok, obrázok, domovská stránka dostupné. PDF chránené, overené cez SSH.
+Google Disk 17mplUKXkwzcF9taZLSQZurOOtIDoPklo. Zhodné MD5 všetkých troch JPG.
