@@ -25,6 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'apd-capd-remodelacia-srdca' => ['Yuxin Ai', 'Yifan Li', 'Hongtu Hu', 'Yuqi Zhu', 'Wang Xin', 'Shuiqin Gong', 'Mengying Yao', 'Shuangjiang Li', 'Heng Yao', 'Yu Cao', 'Mengda Tang', 'Yinghui Huang'],
         'obinutuzumab-primarna-membranozna-nefropatia-chmp-majesty' => ['Joyani Das'],
         'pmma-an69st-septicke-poskodenie-obliciek' => ['Masafumi Fukuda', 'Nobuhisa Hirayu', 'Yoshihiro Miyazaki', 'Masakazu Nabeta', 'Masahiro Kawamura', 'Osamu Yamaga', 'Kei Fukami', 'Osamu Takasu'],
         'endotelin-proteinuria-a-pokles-filtracie' => ['Fotini Iatridi', 'Marieta Theodorakopoulou', 'Panagiota Anyfanti'],
