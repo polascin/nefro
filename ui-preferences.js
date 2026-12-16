@@ -189,7 +189,15 @@ function isStoredConsentValid(value, nowMs = Date.now()) {
 }
 
 function deleteGoogleAnalyticsCookies() {
-    const cookieNames = document.cookie
+    let cookies;
+    try {
+        cookies = document.cookie;
+    } catch (e) {
+        // Blokované cookies nesmú prerušiť spracovanie ostatných volieb.
+        return;
+    }
+
+    const cookieNames = cookies
         .split(';')
         .map(part => part.split('=')[0].trim())
         .filter(name => /^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(name));
@@ -211,7 +219,11 @@ function deleteGoogleAnalyticsCookies() {
     cookieNames.forEach(name => {
         domainVariants.forEach(domain => {
             const domainPart = domain ? `; Domain=${domain}` : '';
-            document.cookie = `${name}=; Path=/; Max-Age=0; SameSite=Lax${domainPart}${securePart}`;
+            try {
+                document.cookie = `${name}=; Path=/; Max-Age=0; SameSite=Lax${domainPart}${securePart}`;
+            } catch (e) {
+                // Prehliadač môže zápis cookies blokovať aj pri povolenom čítaní.
+            }
         });
     });
 }

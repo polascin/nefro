@@ -21,6 +21,7 @@ function makeContext({
     cookieValue = null,
     rawCookieValue = null,
     cookieBlocked = false,
+    cookieWriteBlocked = false,
     gpc = false,
     pathname = '/index.php',
     search = '',
@@ -49,7 +50,7 @@ function makeContext({
             return [...cookies.entries()].map(([name, value]) => `${name}=${value}`).join('; ');
         },
         set(value) {
-            if (cookieBlocked) throw new Error('Úložisko cookies je zablokované.');
+            if (cookieBlocked || cookieWriteBlocked) throw new Error('Zápis cookies je zablokovaný.');
             const [pair, ...attributes] = String(value).split(';');
             const separator = pair.indexOf('=');
             const name = pair.slice(0, separator).trim();
@@ -115,6 +116,35 @@ for (const payload of [
 {
     const { context } = makeContext({ localValue: JSON.stringify(validConsent()), cookieBlocked: true });
     assert.equal(read(context).analytics, true, 'zablokované cookies nesmú zneplatniť voľbu v localStorage');
+}
+
+for (const cookieAccess of [{}, { cookieBlocked: true }, { cookieWriteBlocked: true }]) {
+    const { context, storage, cookies } = makeContext({
+        localValue: JSON.stringify(validConsent()),
+        ...cookieAccess,
+    });
+    const element = {
+        setAttribute() {},
+        removeAttribute() {},
+        classList: { contains: () => false },
+        getBoundingClientRect: () => ({ height: 0 }),
+        addEventListener() {},
+    };
+    context.document.body = { style: { setProperty() {} }, insertAdjacentHTML() {} };
+    context.document.getElementById = () => element;
+    storage.set('nefro.ambulatory.labs.v1', 'syntetická hodnota');
+    cookies.set('_ga', 'syntetická-hodnota');
+
+    const storedDenial = { ...validConsent(), analytics: false, marketing: false };
+    storage.set(key, JSON.stringify(storedDenial));
+    vm.runInContext('initPrivacyManager()', context);
+
+    assert.equal(storage.has('nefro.ambulatory.labs.v1'), false,
+        'pri odmietnutých preferenciách sa starý údaj odstráni aj pri blokovaných cookies');
+    assert.equal(context.window.lastConsentEvent.type, 'nps:consent-changed');
+    assert.equal(context.window.lastConsentEvent.detail.preferences, false);
+    assert.equal(typeof context.window.openCookiePreferences, 'function');
+    assert.equal(cookies.has('_ga'), Boolean(cookieAccess.cookieBlocked || cookieAccess.cookieWriteBlocked));
 }
 
 {
