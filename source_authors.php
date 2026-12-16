@@ -25,6 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'pmma-an69st-septicke-poskodenie-obliciek' => ['Masafumi Fukuda', 'Nobuhisa Hirayu', 'Yoshihiro Miyazaki', 'Masakazu Nabeta', 'Masahiro Kawamura', 'Osamu Yamaga', 'Kei Fukami', 'Osamu Takasu'],
         'endotelin-proteinuria-a-pokles-filtracie' => ['Fotini Iatridi', 'Marieta Theodorakopoulou', 'Panagiota Anyfanti'],
         'zanoreny-kateter-a-zaciatok-peritonealnej-dialyzy' => ['Shunta Hori', 'Mitsuru Tomizawa', 'Kuniaki Inoue', 'Akira Tachibana', 'Yuki Oda', 'Kenta Onishi', 'Yosuke Morizawa', 'Daisuke Gotoh', 'Yasushi Nakai', 'Makito Miyake', 'Tatsuo Yoneda'],
         'pobyt-v-prirode-a-psychicka-pohoda-pri-chorobe-obliciek' => ['Eleanor M Taylor', 'Noelle Robertson', 'Ella C Ford', 'Gurneet K Sohansoha', 'Roseanne E Billany', 'Alice C Smith', 'Courtney J Lightfoot'],
