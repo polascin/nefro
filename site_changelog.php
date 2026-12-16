@@ -55,6 +55,13 @@ if (!function_exists('siteChangelogEntries')) {
     {
         return [
             [
+                'date' => '2026-12-16 01:34',
+                'category' => 'portal',
+                'title' => 'Nastavenia súhlasu pri blokovaných cookies',
+                'description' => 'Nastavenia súhlasu možno otvoriť aj v prehliadači, ktorý blokuje prístup ku cookies. Pri odmietnutých preferenciách sa staršie lokálne údaje kalkulačiek vymažú aj v tomto prípade.',
+                'url' => '/cookies.php',
+            ],
+            [
                 'date' => '2026-12-15 01:35',
                 'category' => 'portal',
                 'title' => 'Načítanie poslednej voľby súhlasu s cookies',
