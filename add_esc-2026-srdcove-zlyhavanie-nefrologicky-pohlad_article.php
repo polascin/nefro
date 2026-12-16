@@ -19,7 +19,7 @@ $articles[] = [
     'title'        => 'ESC 2026 a srdcové zlyhávanie: čo sa mení z nefrologického pohľadu',
     'slug'         => 'esc-2026-srdcove-zlyhavanie-nefrologicky-pohlad',
     'author'       => 'MUDr. Ľubomír Polaščín',
-    'published_at' => date('Y-m-d H:i:s'),
+    'published_at' => '2026-09-24 07:34:11',
     'is_top'       => 0,
     'excerpt'      => 'ESC 2026 mení klasifikáciu srdcového zlyhávania, zavádza rámec FMT–AMT–GDIT a zaraďuje eGFR aj UACR do vstupného vyšetrenia. Čo z toho prakticky vyplýva pre nefrológa?',
     'content'      => <<<'HTML'
@@ -136,7 +136,7 @@ $articles[] = [
 <ol>
   <li><small><em>Køber L, Adamo M, Ruwald AC, Tomasoni D, Anderson LJ, Andersson C, Brugts JJ, Chioncel O, Donal E, Ferdinandy P, Jhund PS, Leyva F, Lorusso R, Madigan M, Mullens W, Paolillo S, Ryan N, Simpson M, Thiele H, Thune JJ, Van Craenenbroeck EM, Van Laake LW, Verbakel M; ESC Guidelines Advisory Group. 2026 ESC Guidelines for the management of heart failure. Eur Heart J. 2026;ehag100. doi: 10.1093/eurheartj/ehag100. PMID 42661420. <a href="https://doi.org/10.1093/eurheartj/ehag100" target="_blank" rel="noopener noreferrer">DOI</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/42661420/" target="_blank" rel="noopener noreferrer">PubMed</a>; <a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/heart-failure/" target="_blank" rel="noopener noreferrer">ESC</a>.</em></small></li>
   <li><small><em>European Society of Cardiology. 2026 ESC Guidelines for the management of heart failure: Official Slide Set. Publikované 28. augusta 2026. <a href="https://dam-assets.escardio.org/download/b2e587389baa11f185de06bdfb3e4be9" target="_blank" rel="noopener noreferrer">Oficiálna prezentácia ESC</a>.</em></small></li>
-  <li><small><em>Damman K, ter Maaten JM, Mayne KJ, et al. 2026 ESC Guidelines for the management of cardiovascular disease and chronic kidney disease, in collaboration with the European Renal Association (ERA). Eur Heart J. 2026;ehag098. doi: 10.1093/eurheartj/ehag098. PMID 42661426. <a href="https://doi.org/10.1093/eurheartj/ehag098" target="_blank" rel="noopener noreferrer">DOI</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/42661426/" target="_blank" rel="noopener noreferrer">PubMed</a>.</em></small></li>
+  <li><small><em>Damman K, ter Maaten JM, Mayne KJ, et al. 2026 ESC Guidelines for the management of cardiovascular disease and chronic kidney disease, in collaboration with the European Renal Association (ERA). Eur Heart J. 2026;ehag098. doi: 10.1093/eurheartj/ehag098. PMID 42661426. <a href="https://doi.org/10.1093/eurheartj/ehag098" target="_blank" rel="noopener noreferrer">DOI</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/42661426/" target="_blank" rel="noopener noreferrer">PubMed</a>. <a href="https://doi.org/10.1093/eurheartj/ehag884" target="_blank" rel="noopener noreferrer">Oficiálna oprava z 26. októbra 2026</a> (DOI 10.1093/eurheartj/ehag884).</em></small></li>
   <li><small><em>Bayes-Genis A, Docherty KF, Petrie MC, Januzzi JL, Mueller C, Anderson L, et al. Practical algorithms for early diagnosis of heart failure and heart stress using NT-proBNP: a clinical consensus statement from the Heart Failure Association of the ESC. Eur J Heart Fail. 2023;25(11):1891–1898. doi: 10.1002/ejhf.3036. PMID 37712339. <a href="https://doi.org/10.1002/ejhf.3036" target="_blank" rel="noopener noreferrer">DOI</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/37712339/" target="_blank" rel="noopener noreferrer">PubMed</a>.</em></small></li>
 </ol>
 

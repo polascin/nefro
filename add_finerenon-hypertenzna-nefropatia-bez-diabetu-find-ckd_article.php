@@ -22,7 +22,7 @@ $articles[] = [
     'title'        => 'Finerenón pri hypertenznej nefropatii bez diabetu: čo prináša analýza FIND-CKD?',
     'slug'         => 'finerenon-hypertenzna-nefropatia-bez-diabetu-find-ckd',
     'author'       => 'MUDr. Ľubomír Polaščín',
-    'published_at' => date('Y-m-d H:i:s'),
+    'published_at' => '2026-09-13 20:04:11',
     'is_top'       => 0,
     'excerpt'      => 'Prespecifikovaná analýza FIND-CKD naznačuje renálny prínos finerenónu aj pri nediabetickej CKD pripísanej hypertenznej nefropatii. Výsledok je klinicky podnetný, no nepreukazuje účinok nezávislý od tlaku ani sám osebe nemení európsku indikáciu.',
     'content'      => <<<'HTML'
@@ -214,7 +214,7 @@ $articles[] = [
   <li>Heerspink HJL, Agarwal R, Cherney DZI, et al. Design and baseline characteristics of the Finerenone, in addition to standard of care, on the progression of kidney disease in patients with non-diabetic chronic kidney disease trial. <em>Nephrology Dialysis Transplantation</em>. 2025;40(2):308-319. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11852274/" target="_blank" rel="noopener noreferrer">Otvorený plný text</a>.</li>
   <li>ClinicalTrials.gov. A Trial to Learn How Well Finerenone Works and How Safe it is in Adult Participants With Non-diabetic Chronic Kidney Disease (FIND-CKD), NCT05047263. <a href="https://clinicaltrials.gov/study/NCT05047263" target="_blank" rel="noopener noreferrer">Záznam štúdie</a>.</li>
   <li>European Medicines Agency. Kerendia: EPAR a aktuálne informácie o lieku. Aktualizované 7. mája 2026. <a href="https://www.ema.europa.eu/en/medicines/human/EPAR/kerendia" target="_blank" rel="noopener noreferrer">EMA</a>; <a href="https://www.ema.europa.eu/en/documents/product-information/kerendia-epar-product-information_en.pdf" target="_blank" rel="noopener noreferrer">informácie o lieku</a>.</li>
-  <li>European Society of Cardiology. 2026 ESC Guidelines for the management of cardiovascular disease and chronic kidney disease. <a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-chronic-kidney-disease/" target="_blank" rel="noopener noreferrer">Oficiálne usmernenie</a>.</li>
+  <li>European Society of Cardiology. 2026 ESC Guidelines for the management of cardiovascular disease and chronic kidney disease. <a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-chronic-kidney-disease/" target="_blank" rel="noopener noreferrer">Oficiálne usmernenie</a>. <a href="https://doi.org/10.1093/eurheartj/ehag884" target="_blank" rel="noopener noreferrer">Oficiálna oprava z 26. októbra 2026</a> (DOI 10.1093/eurheartj/ehag884).</li>
   <li>KDIGO. 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. <a href="https://kdigo.org/guidelines/ckd-evaluation-and-management/" target="_blank" rel="noopener noreferrer">Oficiálna stránka</a>.</li>
   <li>Bayer. Finerenone slowed kidney function decline and reduced kidney-cardiovascular risk versus placebo in patients with hypertensive nephropathy. Tlačová správa, 30. augusta 2026. <a href="https://www.bayer.com/media/en-us/finerenone-slowed-kidney-function-decline-and-reduced-kidney-cardiovascular-risk-versus-placebo-in-patients-with-hypertensive-nephropathy/" target="_blank" rel="noopener noreferrer">Tlačová správa s absolútnymi počtami a podielmi</a>.</li>
 </ol>

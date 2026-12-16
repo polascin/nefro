@@ -26,7 +26,7 @@ $articles[] = [
     'title'        => 'Päť krokov k včasnému odhaleniu srdcového zlyhávania v primárnej starostlivosti: praktický diagnostický rámec',
     'slug'         => 'pat-krokov-vcasne-odhalenie-srdcoveho-zlyhavania-ps',
     'author'       => 'MUDr. Ľubomír Polaščín',
-    'published_at' => date('Y-m-d H:i:s'),
+    'published_at' => '2026-09-03 12:07:32',
     'is_top'       => 0,
     'excerpt'      => 'Päťkrokový rámec včasného záchytu srdcového zlyhávania v primárnej starostlivosti: anamnéza, natriuretické peptidy s výhradou pri CKD, rizikové skupiny, včasná echokardiografia a komorbidity.',
     'content'      => <<<'HTML'
@@ -228,7 +228,7 @@ $articles[] = [
   <li><strong>Çelik A, Öztürk GZ, Çavuşoğlu Y, et al.</strong> <em>Guideline for the Use of Natriuretic Peptides in the Early Diagnosis and Management of Heart Failure in Primary Care (Joint Consensus Report by the Eurasian Society of Heart Failure and the Turkish Association of Family Medicine).</em> Balkan Med J. 2025;42(2):94–107. doi: 10.4274/balkanmedj.galenos.2025.2024-12-110. PMID 40033605. PMC11881534. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11881534/" target="_blank" rel="noopener noreferrer">PMC (voľne dostupný text)</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/40033605/" target="_blank" rel="noopener noreferrer">PubMed</a>.</li>
   <li><strong>Myhre PL, Vaduganathan M, Claggett BL, et al.</strong> <em>Association of Natriuretic Peptides With Cardiovascular Prognosis in Heart Failure With Preserved Ejection Fraction: Secondary Analysis of the TOPCAT Randomized Clinical Trial.</em> JAMA Cardiol. 2018;3(10):1000–1005. doi: 10.1001/jamacardio.2018.2568. PMID 30140899. JAMA Network ID 2697771. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6233827/" target="_blank" rel="noopener noreferrer">PMC (voľne dostupný text)</a>; <a href="https://doi.org/10.1001/jamacardio.2018.2568" target="_blank" rel="noopener noreferrer">DOI</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/30140899/" target="_blank" rel="noopener noreferrer">PubMed</a>.</li>
   <li><strong>Taylor CJ, Ordóñez-Mena JM, Lay-Flurrie SL, et al.</strong> <em>Age-adjusted natriuretic peptide thresholds for a diagnosis of heart failure in the community: diagnostic accuracy study.</em> ESC Heart Fail. 2025. Validácia vekových prahov HFA 2023. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12450762/" target="_blank" rel="noopener noreferrer">PMC</a>.</li>
-  <li><strong>Damman K, Ter Maaten JM, Mayne KJ, et al.</strong> <em>2026 ESC Guidelines for the management of cardiovascular disease and chronic kidney disease, in collaboration with the European Renal Association (ERA).</em> Eur Heart J. 2026. doi: 10.1093/eurheartj/ehag098. PMID 42661426. Súbežné usmernenie ESC/ERA z 28. augusta 2026; nie je spracovaným zdrojom tohto článku. <a href="https://doi.org/10.1093/eurheartj/ehag098" target="_blank" rel="noopener noreferrer">DOI</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/42661426/" target="_blank" rel="noopener noreferrer">PubMed</a>.</li>
+  <li><strong>Damman K, Ter Maaten JM, Mayne KJ, et al.</strong> <em>2026 ESC Guidelines for the management of cardiovascular disease and chronic kidney disease, in collaboration with the European Renal Association (ERA).</em> Eur Heart J. 2026. doi: 10.1093/eurheartj/ehag098. PMID 42661426. Súbežné usmernenie ESC/ERA z 28. augusta 2026; nie je spracovaným zdrojom tohto článku. <a href="https://doi.org/10.1093/eurheartj/ehag098" target="_blank" rel="noopener noreferrer">DOI</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/42661426/" target="_blank" rel="noopener noreferrer">PubMed</a>. <a href="https://doi.org/10.1093/eurheartj/ehag884" target="_blank" rel="noopener noreferrer">Oficiálna oprava z 26. októbra 2026</a> (DOI 10.1093/eurheartj/ehag884).</li>
 </ol>
 
 <p><em><strong>Poznámka k dôkazom:</strong> Päť krokov (cielená anamnéza vrátane námahovej a nočnej dýchavice, ortopnoe, únavy, opuchov členkov, nevysvetleného nárastu hmotnosti a opakovaných respiračných infekcií; natriuretické peptidy; rizikové skupiny; včasná echokardiografia; komorbidity) je spracovaním verejne dostupného textu Medscape (autor Michael van den Heuvel). Autori ESC task force nie sú autormi spracovaného zdroja a vo widgete „Zúčastnení autori“ sa neuvádzajú. Ambulantné prahy BNP &lt;35&nbsp;pg/ml a NT-proBNP &lt;125&nbsp;pg/ml a akútne prahy BNP &lt;100&nbsp;pg/ml a NT-proBNP &lt;300&nbsp;pg/ml sú z ESC 2021 a zhodne ich cituje PMC11881534. Doplnkové prahy pri HFpEF podľa rytmu (125 / 365 a 35 / 105&nbsp;pg/ml) sú z ESC 2021. Vekové prahy 125 / 250 / 500&nbsp;pg/ml a percentuálne zníženie prahu pri obezite sú z konsenzu HFA 2023 (PMID 37712339) a z otvorenej validačnej práce Taylorovej a spol. Analýza TOPCAT (PMID 30140899) je prognostická, nie diagnostická. Plný text ESC 2026 (PMID 42661420) nebol pri príprave čítaný ako otvorený dokument – preto sa z neho neodvádzajú nové prahy.</em></p>
@@ -236,7 +236,7 @@ HTML,
 ];
 
 $result = upsertArticles($pdo, $articles, 'odborne', [
-    'enqueue_newsletter' => true,
+    'enqueue_newsletter' => false,
     'regenerate_pdf' => true,
     'log_prefix' => 'add_pat-krokov-vcasne-odhalenie-srdcoveho-zlyhavania-ps_article',
 ]);
