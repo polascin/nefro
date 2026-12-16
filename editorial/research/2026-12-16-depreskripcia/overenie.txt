@@ -1,0 +1,13 @@
+16. 12. 2026
+Samostatný odborný prehľad. Francúzske údaje sa nepoužili. Modelový príklad bez pacientskych údajov.
+PubMed a Crossref, bez zisteného stiahnutia. Pri číselných výsledkoch sa použili publikované abstrakty. KDIGO podľa úplného textu. HTTP výsledky v http.tsv vrátane ochranných stránok.
+1. PMID 32543669, EQUAL. Vstupná analýza 1 317 účastníkov, vek aspoň 65 rokov, päť krajín. Hranice 5 a 10 liekov, 91 % a 43 %. Bez hodnotenia primeranosti jednotlivých predpisov.
+2. PMID 31359099, 180 pacientov. Kontrola liečby v oboch skupinách. Opomenutie liečby, pomer šancí 0,42. Bez preukázaného rozdielu v dodržiavaní liečby a kvalite života.
+3. PMID 34979160, observačná kohorta 74 084 pacientov bez dialýzy. Rozdiel 0,40 percentuálneho bodu po vážení pri kombinovanom ukazovateli. Dávky vymedzujú skupiny.
+4. PMID 36326117, 411 pacientov. STOP-ACEi, eGFR po troch rokoch 12,6 a 13,3. Populácia nie je obmedzená na seniorov.
+5. PMID 38490803, KDIGO 2024, body 3.6.5, 3.6.7, 4.2 a 4.3.
+6. PMID 41916794, pilotné skúšanie na hemodialýze, 54 dospelých. Uskutočniteľnosť a bezpečnosť.
+7. PMID 36688482, Cochrane. Opakovaná hospitalizácia, 17 skúšaní, 9 561 pacientov. Nie výlučne nefrologická populácia.
+8. PMID 35373095, prehľad Kidney360, princípy depreskripcie.
+Produkcia 7cf94f00, ID 3118, druhý beh bez zmien. Oba fronty 0. Štvorstranové PDF overené cez SSH a pdftotext.
+Google Disk 17mplUKXkwzcF9taZLSQZurOOtIDoPklo, zhodné MD5 všetkých troch JPG.
