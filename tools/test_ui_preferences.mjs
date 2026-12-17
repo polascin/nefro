@@ -22,6 +22,7 @@ function makeContext({
     rawCookieValue = null,
     cookieBlocked = false,
     cookieWriteBlocked = false,
+    localWriteBlocked = false,
     gpc = false,
     pathname = '/index.php',
     search = '',
@@ -35,7 +36,10 @@ function makeContext({
 
     const localStorage = {
         getItem: name => storage.has(name) ? storage.get(name) : null,
-        setItem: (name, value) => storage.set(name, String(value)),
+        setItem(name, value) {
+            if (localWriteBlocked) throw new Error('Zápis do localStorage je zablokovaný.');
+            storage.set(name, String(value));
+        },
         removeItem: name => storage.delete(name),
     };
     const document = {
@@ -158,6 +162,50 @@ for (const cookieAccess of [{}, { cookieBlocked: true }, { cookieWriteBlocked: t
     assert.equal(context.window.npsHasConsent('marketing'), false);
     assert.equal(context.window.lastConsentEvent.detail, false);
     assert.equal(appendedScripts.length, 0);
+}
+
+{
+    const olderGrant = { ...validConsent(new Date(Date.now() - 60000).toISOString()), preferences: true };
+    const { context, storage, cookies } = makeContext({
+        localValue: JSON.stringify(olderGrant),
+        cookieValue: JSON.stringify(olderGrant),
+        localWriteBlocked: true,
+        cookieWriteBlocked: true,
+    });
+    const elements = new Map();
+    context.document.body = { style: { setProperty() {} }, insertAdjacentHTML() {} };
+    context.document.getElementById = id => {
+        if (!elements.has(id)) {
+            elements.set(id, {
+                setAttribute() {},
+                removeAttribute() {},
+                classList: { contains: () => false, add() {}, remove() {} },
+                getBoundingClientRect: () => ({ height: 0 }),
+                addEventListener(type, handler) { this[type] = handler; },
+                focus() {},
+            });
+        }
+        return elements.get(id);
+    };
+
+    vm.runInContext('initPrivacyManager()', context);
+    assert.equal(context.window.npsHasConsent('preferences'), true);
+    elements.get('btnRejectAll').click();
+    assert.equal(context.window.lastConsentEvent.detail.preferences, false);
+    assert.equal(storage.get(key), JSON.stringify(olderGrant));
+    assert.equal(decodeURIComponent(cookies.get(key)), JSON.stringify(olderGrant));
+    for (const category of ['analytics', 'marketing', 'preferences']) {
+        assert.equal(context.window.npsHasConsent(category), false, `odmietnutie platí na otvorenej stránke pre ${category}`);
+    }
+
+    context.window.openCookiePreferences();
+    assert.equal(elements.get('toggleAnalytics').checked, false);
+    assert.equal(elements.get('toggleMarketing').checked, false);
+    assert.equal(elements.get('togglePreferences').checked, false);
+
+    const newerGrant = { ...olderGrant, timestamp: new Date(Date.now() + 1000).toISOString() };
+    storage.set(key, JSON.stringify(newerGrant));
+    assert.equal(context.window.npsHasConsent('preferences'), true, 'novšia uložená voľba má prednosť');
 }
 
 {
