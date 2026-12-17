@@ -55,7 +55,7 @@ if (!function_exists('siteChangelogEntries')) {
     {
         return [
             [
-                'date' => '2026-12-17 01:41',
+                'date' => '2026-12-17 01:40',
                 'category' => 'portal',
                 'title' => 'Voľba súhlasu pri blokovanom ukladaní',
                 'description' => 'Ak prehliadač zablokuje zápis do oboch úložísk súhlasu, portál na otvorenej stránke zohľadní práve zvolenú možnosť. Platí to aj pri odmietnutí predtým povolených voliteľných nastavení.',
