@@ -55,6 +55,13 @@ if (!function_exists('siteChangelogEntries')) {
     {
         return [
             [
+                'date' => '2026-12-17 19:55',
+                'category' => 'calculators',
+                'title' => 'IgAN Prediction Tool: výpočet dočasne stiahnutý',
+                'description' => 'Zjednodušená verzia výpočtu rizika progresie IgA nefropatie používala koeficienty, ktoré sa nepodarilo overiť v pôvodnej publikácii Barbour 2019. Stránka teraz uvádza potrebné údaje a odkazuje na oficiálny validovaný nástroj.',
+                'url' => '/calculator_igan.php',
+            ],
+            [
                 'date' => '2026-12-17 11:30',
                 'category' => 'calculators',
                 'title' => 'Prehľadnejšie kalkulačky a opravy výpočtov',

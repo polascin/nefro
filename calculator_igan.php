@@ -1,138 +1,17 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/auth.php';
-require_once __DIR__ . '/db_config.php';
-/** @var \PDO $pdo */
-require_once __DIR__ . '/calculators_common.php';
 
-$siteName = "Nefro-projekt Slovensko";
+/*
+ * IgAN Prediction Tool: výpočet stiahnutý 2026-12-17.
+ * Predchádzajúci zjednodušený model (eGFR, proteinúria, MAP, RASB, IS; S0 0,972) nemal
+ * koeficienty dohľadateľné v Barbour 2019 (JAMA Intern Med 2019;179(7):942–952) ani v jeho
+ * suplemente. Stránka do implementácie overeného modelu odkazuje na oficiálny nástroj.
+ * Staré uložené záznamy zostávajú v histórii výpočtov (calculator_key "igan").
+ */
+
 $baseUrl = "https://nefro.polascin.net/";
-$pageUrl = $baseUrl . "calculator_igan.php";
-$pageTitle = "IgAN Prediction Tool: riziko progresie IgA nefropatie";
-$pageDesc =
-    "International IgA Nephropathy Prediction Tool (Barbour 2019): odhad 5-ročného rizika poklesu eGFR o ≥50 % alebo ESKD u pacientov s IgA nefropatiou.";
-
-$errors = [];
-$messages = [];
-$calculated = null;
-$savedResults = [];
-
-$form = [
-    "egfr" => calculatorPostString("egfr"),
-    "egfr_unit" => calculatorPostString("egfr_unit", EGFR_UNIT_ML_MIN),
-    "uprot_g_day" => calculatorPostString("uprot_g_day"),
-    "map_mmhg" => calculatorPostString("map_mmhg"),
-    "rasb" => calculatorPostString("rasb", "0"),
-    "immuno" => calculatorPostString("immuno", "0"),
-    "patient_first_name" => calculatorPostString("patient_first_name"),
-    "patient_last_name" => calculatorPostString("patient_last_name"),
-    "patient_birth_date" => calculatorPostString("patient_birth_date"),
-    "patient_birth_number" => calculatorPostString("patient_birth_number"),
-    "patient_insurance_code" =>
-        calculatorPostString("patient_insurance_code"),
-    "examination_date" => calculatorPostString("examination_date", date("Y-m-d")),
-];
-
-calculatorHandleLoadId($pdo, $form, $messages);
-
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $action = calculatorPostString("action");
-
-    if (!validateCsrfToken(calculatorPostString("csrf_token"))) {
-        $errors[] = "Neplatný CSRF token.";
-    } elseif ($action === "delete_saved") {
-        calculatorHandleDeleteSaved($pdo, $errors, $messages, 'calculator_igan');
-    } else {
-        $patient = calculatorPatientDataFromRequest($_POST);
-        calculatorValidateOptionalPatientData($patient, $errors);
-
-        $form["egfr_unit"] = calculatorNormalizeEgfrUnit($form["egfr_unit"]);
-        $egfr = calculatorParseEgfrToMlMin(
-            $form["egfr"],
-            $form["egfr_unit"],
-            $errors,
-            0.0,
-            150.0,
-        );
-        $uprotGDay = calculatorParsePositiveFloat($form["uprot_g_day"]);
-        $mapMmhg = calculatorParsePositiveFloat($form["map_mmhg"]);
-        $rasbBool = $form["rasb"] === "1";
-        $immunoBool = $form["immuno"] === "1";
-
-        if ($uprotGDay === null) {
-            $errors[] = "Proteinúria musí byť kladné číslo (napr. 1.5).";
-        } elseif ($uprotGDay > 30) {
-            $errors[] = "Proteinúria musí byť ≤ 30 g/deň.";
-        }
-
-        if ($mapMmhg === null) {
-            $errors[] = "Stredný arteriálny tlak (MAP) musí byť kladné číslo.";
-        } elseif ($mapMmhg < 50 || $mapMmhg > 200) {
-            $errors[] = "MAP musí byť v rozsahu 50–200 mmHg.";
-        }
-
-        if (empty($errors)) {
-            $risk5yr = iganRisk(
-                $egfr,
-                $uprotGDay,
-                $mapMmhg,
-                $rasbBool,
-                $immunoBool,
-            );
-            $interp = iganInterpretation($risk5yr);
-            $calculated = [
-                "egfr" => $egfr,
-                "uprot_g_day" => $uprotGDay,
-                "map_mmhg" => $mapMmhg,
-                "rasb" => $rasbBool,
-                "immuno" => $immunoBool,
-                "risk5yr" => $risk5yr,
-                "interpretation" => $interp["interpretation"],
-                "warnings" => $interp["warnings"],
-            ];
-
-            if (isLoggedIn()) {
-                try {
-                    $saved = calculatorSaveResult(
-                        $pdo,
-                        (int) $_SESSION["user_id"],
-                        "igan",
-                        "IgAN Prediction Tool",
-                        $patient,
-                        [
-                            "examination_date" => $form["examination_date"],
-                            "egfr" => $egfr,
-                            "egfr_unit" => $form["egfr_unit"],
-                            "uprot_g_day" => $uprotGDay,
-                            "map_mmhg" => $mapMmhg,
-                            "rasb" => $rasbBool,
-                            "immuno" => $immunoBool,
-                        ],
-                        ["risk5yr" => $risk5yr],
-                    );
-                    if ($saved) {
-                        $messages[] = "Výsledok bol uložený.";
-                    }
-                } catch (\Throwable $e) {
-                    $errors[] =
-                        "Výsledok sa nepodarilo uložiť: " .
-                        htmlspecialchars($e->getMessage());
-                }
-            }
-        }
-    }
-}
-
-if (isLoggedIn()) {
-    try {
-        $savedResults = calculatorFetchSavedResults(
-            $pdo,
-            (int) $_SESSION["user_id"],
-            "igan",
-        );
-    } catch (\Throwable $e) {
-    }
-}
+$officialToolUrl = "https://qxcalc.app.link/igarisk";
 ?>
 <!DOCTYPE html>
 <html lang="sk">
@@ -142,7 +21,7 @@ if (isLoggedIn()) {
       "IgAN Prediction Tool: riziko progresie IgA nefropatie | Nefro-projekt Slovensko";
   $canonicalUrl = "https://nefro.polascin.net/calculator_igan.php";
   $seoDescription =
-      "International IgA Nephropathy Prediction Tool (Barbour 2019): odhad 5-ročného rizika poklesu eGFR o ≥50 % alebo ESKD.";
+      "International IgA Nephropathy Prediction Tool (Barbour 2019): aké údaje pripraviť a kde nájsť oficiálny validovaný nástroj na odhad rizika progresie IgA nefropatie.";
   $structuredData = [
       [
           "@context" => "https://schema.org",
@@ -187,152 +66,44 @@ if (isLoggedIn()) {
         <div class="content-wrapper">
             <div class="auth-container auth-container--wide">
                 <h2>IgAN Prediction Tool</h2>
-                <p class="auth-subtitle">Odhad 5-ročného rizika poklesu eGFR o ≥&thinsp;50&thinsp;% alebo ESKD pri IgA nefropatii (orientačný odhad podľa premenných modelu Barbour et al. 2019, pozri upozornenie nižšie).</p>
+                <p class="auth-subtitle">Odhad rizika poklesu eGFR o ≥&thinsp;50&thinsp;% alebo zlyhania obličiek pri IgA nefropatii podľa medzinárodného modelu Barbour a&nbsp;kol. (2019).</p>
 
                 <div class="info-box-yellow">
-                    <strong>⚠ Zjednodušený orientačný model, nie validovaný International IgAN Prediction Tool.</strong>
-                    Publikované modely Barbour 2019 obsahujú aj vek, Oxford MEST skóre a interakčné členy; koeficienty tejto zjednodušenej verzie sa nepodarilo overiť v primárnom zdroji.
-                    Na klinické rozhodnutia použite oficiálny
-                    <a href="https://qxcalc.app.link/igarisk" target="_blank" rel="noopener noreferrer">International IgAN Prediction Tool (QxMD)</a>.
+                    <strong>Výpočet je dočasne stiahnutý.</strong>
+                    Pôvodná zjednodušená verzia na tejto stránke používala koeficienty, ktoré sa nepodarilo overiť v primárnom zdroji,
+                    preto sme ju odstránili. Kým nebude implementovaný overený model, použite oficiálny validovaný nástroj.
                 </div>
 
-                <details class="calc-formula-box">
-                    <summary>Vzorec: IgAN Prediction Tool (Barbour 2019)</summary>
-                    <div class="calc-formula-content">
-                        <div class="calc-formula-line">\[ \begin{aligned} LP = &-0.02663 \cdot (\text{eGFR} - 66) + 0.55198 \cdot (\text{prot} - 1.7) \\ &+ 0.00678 \cdot (\text{MAP} - 96) - 0.23079 \cdot (\text{RASB} - 0.65) \\ &- 0.63861 \cdot (\text{IS} - 0.21) \end{aligned} \]</div>
-                        <div class="calc-formula-line">\[ \text{Riziko (5 r.)} = (1 - 0.972^{\exp(LP)}) \times 100\% \]</div>
-                    </div>
-                </details>
-
-                <?php foreach ($messages as $message): ?>
-                    <div class="alert alert-success" role="status"><p><?= htmlspecialchars(
-                        $message,
-                    ) ?></p></div>
-                <?php endforeach; ?>
-
-                <?php if (!empty($errors)): ?>
-                    <div class="alert alert-error" role="alert"><ul><?php foreach (
-                        $errors
-                        as $error
-                    ): ?><li><?= htmlspecialchars(
-    $error,
-) ?></li><?php endforeach; ?></ul></div>
-                <?php endif; ?>
-
-                <?php if ($calculated !== null): ?>
-                <div class="calc-result-box" role="status" aria-label="Výsledok kalkulácie" aria-live="polite">
-                    <h3>Výsledok: IgAN Prediction Tool</h3>
-                    <div class="calc-result-grid">
-                        <div class="calc-result-item calc-result-item--highlight">
-                            <span class="calc-result-label">5-ročné riziko progresie</span>
-                            <span class="calc-result-value"><?= number_format(
-                                $calculated["risk5yr"],
-                                1,
-                                ",",
-                                " ",
-                            ) ?>&thinsp;%</span>
-                        </div>
-                    </div>
-                    <?php foreach ($calculated["interpretation"] as $line): ?>
-                        <p class="calc-result-note"><?= htmlspecialchars(
-                            $line,
-                        ) ?></p>
-                    <?php endforeach; ?>
-                    <?php foreach ($calculated["warnings"] as $w): ?>
-                        <p class="calc-result-warning">⚠ <?= htmlspecialchars(
-                            $w,
-                        ) ?></p>
-                    <?php endforeach; ?>
-                    <div class="form-actions no-print">
-                        <button type="button" class="btn-primary js-print">Vytlačiť výpočet</button>
-                        <a href="calculator_history.php?calc=igan" class="btn-secondary">História IgAN</a>
-                    </div>
+                <div class="form-actions">
+                    <a href="<?= htmlspecialchars($officialToolUrl) ?>" class="btn-primary" target="_blank" rel="noopener noreferrer">Otvoriť International IgAN Prediction Tool (QxMD)</a>
+                    <a href="calculators.php" class="btn-secondary">Späť na prehľad</a>
                 </div>
-                <?php endif; ?>
 
-                <form method="POST" action="calculator_igan.php" novalidate>
-                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(
-                        generateCsrfToken(),
-                    ) ?>">
+                <div class="form-section calc-result-mt24">
+                    <h3>Čo si pripraviť</h3>
+                    <p>Údaje platia k obdobiu biopsie obličky:</p>
+                    <ul>
+                        <li>eGFR (CKD-EPI) a vek,</li>
+                        <li>systolický a diastolický krvný tlak (nástroj z nich počíta stredný arteriálny tlak),</li>
+                        <li>proteinúria v g/deň,</li>
+                        <li>histologické skóre Oxford MEST (M, E, S, T),</li>
+                        <li>liečba blokátorom RAAS v čase biopsie,</li>
+                        <li>imunosupresívna liečba v čase biopsie alebo pred ňou.</li>
+                    </ul>
+                    <p>Model bol odvodený u dospelých s biopticky overenou IgA nefropatiou. Výsledok je odhad pre populáciu podobnú derivačnej kohorte a nenahrádza klinické posúdenie.</p>
+                </div>
 
-                    <div class="form-section">
-                        <h3>Povinné vstupy na výpočet</h3>
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="examination_date">Dátum vyšetrenia <span class="required">*</span></label>
-                                <input type="date" id="examination_date" name="examination_date" required class="form-control" max="<?= htmlspecialchars(formatUserTimestamp(time(), 'Y-m-d')) ?>" value="<?= htmlspecialchars($form['examination_date']) ?>">
-                            </div>
-                                                        <div class="form-group">
-                                <label for="igan_egfr">eGFR <span class="required">*</span></label>
-                                <div class="flex-gap-8-end">
-                                    <input type="text" id="igan_egfr" name="egfr" inputmode="decimal" required class="form-control flex-1 js-egfr-value" value="<?= htmlspecialchars(
-                                        $form["egfr"],
-                                    ) ?>">
-                                    <?php calculatorRenderEgfrUnitSelect($form["egfr_unit"]); ?>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="igan_uprot">Proteinúria (g/deň) <span class="required">*</span></label>
-                                <input type="number" id="igan_uprot" name="uprot_g_day" min="0.01" max="30" step="0.01" required class="form-control" value="<?= htmlspecialchars(
-                                    $form["uprot_g_day"],
-                                ) ?>">
-                            </div>
-                            <div class="form-group">
-                                <label for="igan_map">MAP (mmHg) <span class="required">*</span></label>
-                                <input type="number" id="igan_map" name="map_mmhg" min="50" max="200" step="1" required class="form-control" value="<?= htmlspecialchars(
-                                    $form["map_mmhg"],
-                                ) ?>">
-                            </div>
-                            <div class="form-group">
-                                <label for="igan_rasb">Blokáda RAAS <span class="required">*</span></label>
-                                <select id="igan_rasb" name="rasb" class="form-control">
-                                    <option value="0" <?= $form["rasb"] === "0"
-                                        ? "selected"
-                                        : "" ?>>Nie</option>
-                                    <option value="1" <?= $form["rasb"] === "1"
-                                        ? "selected"
-                                        : "" ?>>Áno</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="igan_immuno">Imunosupresívna liečba <span class="required">*</span></label>
-                                <select id="igan_immuno" name="immuno" class="form-control">
-                                    <option value="0" <?= $form["immuno"] ===
-                                    "0"
-                                        ? "selected"
-                                        : "" ?>>Nie</option>
-                                    <option value="1" <?= $form["immuno"] ===
-                                    "1"
-                                        ? "selected"
-                                        : "" ?>>Áno</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
-                    <div class="form-actions">
-                        <button type="submit" class="btn-primary" id="igan_submit">Vypočítať riziko</button>
-                        <a href="calculator_igan.php" class="btn-secondary">Vymazať formulár</a>
-                        <a href="calculators.php" class="btn-secondary">Späť na prehľad</a>
-                    </div>
-                </form>
+                <div class="info-box-green">
+                    <strong>Zdroj:</strong>
+                    <a href="https://pubmed.ncbi.nlm.nih.gov/30980653/" target="_blank" rel="noopener noreferrer">Barbour SJ a&nbsp;kol. Evaluating a New International Risk-Prediction Tool in IgA Nephropathy. JAMA Intern Med. 2019;179(7):942–952</a>
+                    (<a href="https://doi.org/10.1001/jamainternmed.2019.0600" target="_blank" rel="noopener noreferrer">DOI 10.1001/jamainternmed.2019.0600</a>).
+                    Staré uložené výsledky nájdete v <a href="calculator_history.php?calc=igan">histórii výpočtov</a>; vznikli neoverenou verziou a nemajú sa používať na klinické rozhodnutia.
+                </div>
             </div>
 
             <?php include "calculator_disclaimer.php"; ?>
-
-            <?php calculatorRenderSavedResultsTable(
-                $savedResults,
-                'calculator_igan.php',
-                function (array $row): void {
-                    $result = is_array($row['result_payload']) ? $row['result_payload'] : [];
-                    echo number_format((float) ($result['risk5yr'] ?? 0), 1, ',', ' ') . '&thinsp;% (5-r.)';                },
-                'calc-result-mt32'
-            ); ?>
         </div>
     </main>
-    <script src="egfr-units.js?cb=<?= filemtime(__DIR__ . '/egfr-units.js') ?>" defer></script>
-    <script src="patient_autofill.js?v=<?= filemtime("patient_autofill.js") ?>" defer></script>
     <?php include "footer.php"; ?>
 </body>
 </html>

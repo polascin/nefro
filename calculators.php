@@ -486,8 +486,8 @@ $schemaWebApp = [
 
                     <article class="feature-card calculator-card">
                         <h3>IgAN Prediction Tool</h3>
-                        <p>Odhad 5-ročného rizika poklesu eGFR o ≥50 % alebo ESKD pri IgA nefropatii. Klinický model (Barbour 2019) bez požiadavky na histológiu.</p>
-                        <a href="calculator_igan.php" class="btn-primary">Otvoriť kalkulačku</a>
+                        <p>Riziko progresie IgA nefropatie (Barbour 2019). Výpočet je dočasne stiahnutý; stránka uvádza potrebné údaje a odkaz na oficiálny validovaný nástroj.</p>
+                        <a href="calculator_igan.php" class="btn-primary">Otvoriť stránku</a>
                     </article>
 
                     <article class="feature-card calculator-card">

@@ -200,83 +200,17 @@ clinicalRefTest(
     'calculator_adpkd.php volá adpkdClassify a adpkdInterpretation z common',
 );
 
-// IgAN Prediction Tool: pin aktuálneho iganRisk (Barbour 2019; bez zmeny koeficientov)
-// egfr, uprot g/deň, MAP, RASB, immuno → 5yr % (zaokrúhlené na 0,1 ako vo UI)
-$iganRiskCases = [
-    [66.0, 1.7, 96.0, true, false, 3.0],
-    [66.0, 1.7, 96.0, false, false, 3.7],
-    [66.0, 1.7, 96.0, true, true, 1.6],
-    [45.0, 2.5, 110.0, true, false, 8.6],
-    [30.0, 3.5, 120.0, false, false, 26.9],
-    [20.0, 4.0, 130.0, false, true, 26.2],
-    [90.0, 0.5, 85.0, true, false, 0.8],
-    [15.0, 6.0, 140.0, false, false, 88.0],
-];
-foreach ($iganRiskCases as $i => [$egfr, $uprot, $map, $rasb, $immuno, $expected]) {
-    $got = round(iganRisk($egfr, $uprot, $map, $rasb, $immuno), 1);
-    clinicalRefApprox($expected, $got, 0.05, 'IgAN risk #' . ($i + 1));
-}
-
+// IgAN Prediction Tool: výpočet stiahnutý 2026-12-17 (koeficienty neoverené v Barbour 2019).
+// Stránka odkazuje na oficiálny nástroj; neoverený model sa nesmie vrátiť bez overeného zdroja.
 $iganCommonSource = (string) file_get_contents(dirname(__DIR__) . '/calculators_common.php');
-clinicalRefTest(
-    str_contains($iganCommonSource, 'function iganRisk')
-        && str_contains($iganCommonSource, '-0.02663')
-        && str_contains($iganCommonSource, '0.55198')
-        && str_contains($iganCommonSource, '0.00678')
-        && str_contains($iganCommonSource, '-0.23079')
-        && str_contains($iganCommonSource, '-0.63861')
-        && str_contains($iganCommonSource, 'pow(0.972, exp($lp))')
-        && str_contains($iganCommonSource, '$egfr - 66.0')
-        && str_contains($iganCommonSource, '$uprotGDay - 1.7')
-        && str_contains($iganCommonSource, '$map - 96.0'),
-    'calculators_common.php musí mať iganRisk s Barbour 2019 koeficientmi',
-);
-
-// IgAN interpretácia: pásma 5yr <5 / <15 / <40 / ≥40 % (správanie + wiring)
-$iganLow = iganInterpretation(3.0);
-clinicalRefTest(
-    $iganLow['warnings'] === []
-        && str_contains($iganLow['interpretation'][0], 'nízke riziko progresie'),
-    'IgAN <5 %: nízke riziko bez varovania',
-);
-$iganMid = iganInterpretation(10.0);
-clinicalRefTest(
-    $iganMid['warnings'] === []
-        && str_contains($iganMid['interpretation'][0], 'stredné riziko')
-        && str_contains($iganMid['interpretation'][0], 'RASB'),
-    'IgAN 5–15 %: stredné riziko bez varovania',
-);
-$iganHigh = iganInterpretation(25.0);
-clinicalRefTest(
-    count($iganHigh['warnings']) === 1
-        && str_contains($iganHigh['interpretation'][0], 'vysoké riziko')
-        && str_contains($iganHigh['warnings'][0], 'KDIGO 2021 IgAN'),
-    'IgAN 15–40 %: vysoké riziko + varovanie imunosupresie',
-);
-$iganVeryHigh = iganInterpretation(50.0);
-clinicalRefTest(
-    count($iganVeryHigh['warnings']) === 1
-        && str_contains($iganVeryHigh['interpretation'][0], 'veľmi vysoké riziko')
-        && str_contains($iganVeryHigh['warnings'][0], 'VYSOKÉ RIZIKO')
-        && str_contains($iganVeryHigh['warnings'][0], 'náhradu funkcie obličiek'),
-    'IgAN ≥40 %: veľmi vysoké riziko + urgentné varovanie',
-);
-
 $iganPageSource = (string) file_get_contents(dirname(__DIR__) . '/calculator_igan.php');
 clinicalRefTest(
-    str_contains($iganCommonSource, 'function iganInterpretation')
-        && str_contains($iganCommonSource, '$risk5yr < 5.0')
-        && str_contains($iganCommonSource, '$risk5yr < 15.0')
-        && str_contains($iganCommonSource, '$risk5yr < 40.0')
-        && str_contains($iganCommonSource, 'KDIGO 2021 IgAN Guidelines'),
-    'calculators_common.php musí mať iganInterpretation s prahmi 5 / 15 / 40 %',
-);
-clinicalRefTest(
-    str_contains($iganPageSource, 'iganRisk(')
-        && str_contains($iganPageSource, 'iganInterpretation(')
-        && !str_contains($iganPageSource, 'function iganRisk')
-        && !str_contains($iganPageSource, 'function iganInterpretation'),
-    'calculator_igan.php volá iganRisk a iganInterpretation z common',
+    !function_exists('iganRisk')
+        && !str_contains($iganCommonSource, '0.55198')
+        && !str_contains($iganPageSource, 'iganRisk(')
+        && !str_contains($iganPageSource, '<form')
+        && str_contains($iganPageSource, 'qxcalc.app.link/igarisk'),
+    'IgAN: neoverený výpočet je stiahnutý, stránka odkazuje na oficiálny nástroj',
 );
 
 // ─── EKFC Q plateau a polynóm ───

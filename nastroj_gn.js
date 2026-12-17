@@ -292,7 +292,7 @@
                     ] }
                 ],
                 links: [
-                    { href: 'calculator_igan.php', label: 'IgAN Prediction Tool (riziko progresie)' },
+                    { href: 'calculator_igan.php', label: 'IgAN Prediction Tool (odkaz na oficiálny nástroj)' },
                     { href: 'calculator_uacr.php', label: 'UACR a KDIGO klasifikácia' }
                 ]
             },

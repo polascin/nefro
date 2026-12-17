@@ -23,6 +23,7 @@ $registry = [
     'calculator_furst.php' => ['10768609'],
     'calculator_adpkd.php' => ['24904092'],
     'calculator_gupta.php' => ['38538012'],
+    'calculator_igan.php' => ['30980653'],
     'calculator_kdpi.php' => ['19623019'],
     'calculator_mgrs.php' => ['30510265'],
     'calculator_mehran.php' => ['15464318'],

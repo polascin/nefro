@@ -31,7 +31,7 @@ const CALC_LABELS = [
     'ckdpc_grams_2022'         => 'CKD-PC (Grams 2022)',
     'ckm_stage'                => 'Štádium CKM',
     'prevent_aha_2024'         => 'PREVENT (AHA 2024)',
-    'igan'                     => 'IgAN riziko',
+    'igan'                     => 'IgAN riziko (stiahnutá neoverená verzia)',
     'adpkd'                    => 'Mayo ADPKD',
     'aki_fena_feurea'          => 'AKI: FENa/FEurea',
     'ca_corrected'             => 'Korigovaný vápnik',
@@ -460,6 +460,9 @@ $totalCount = array_sum(array_column($statsByCalc, 'count'));
                 $a10 = (float)($rp['ascvd_10yr'] ?? 0);
                 $resultText = 'ASCVD 10r: ' . number_format($a10,1,',',' ') . '%';
                 $riskCls = $a10 < 3 ? 'risk-low' : ($a10 < 5 ? 'risk-moderate' : ($a10 < 10 ? 'risk-high' : 'risk-very-high'));
+            } elseif ($calcType === 'igan') {
+                // Výpočet IgAN bol stiahnutý (neoverené koeficienty); staré číslo sa nezobrazuje.
+                $resultText = 'neoverený model, nepoužívať';
             } elseif ($calcType === 'cg_crcl') {
                 $resultText = number_format((float)($rp['crcl'] ?? 0),1,',',' ') . ' ml/min';
             } elseif ($calcType === 'uacr_kdigo') {
