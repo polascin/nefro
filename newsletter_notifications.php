@@ -1118,6 +1118,12 @@ if (!function_exists('getWeeklyDigestArticles')) {
             WHERE is_published = 1
               AND published_at > :since
               AND published_at <= :until
+              AND slug NOT IN (
+                  'sympatikus-a-kognicia-pri-ckd',
+                  'liecba-obezity-hmotnost-a-oblickove-vysledky',
+                  'hyperkaliemia-od-odberu-po-patiromer',
+                  'kreatin-kreatinin-a-merana-filtracia'
+              )
             ORDER BY published_at DESC, id DESC");
         $stmt->execute(['since' => $since, 'until' => $until]);
         return $stmt->fetchAll();

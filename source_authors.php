@@ -25,6 +25,10 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'sympatikus-a-kognicia-pri-ckd' => ['Naseem Bazargan'],
+        'liecba-obezity-hmotnost-a-oblickove-vysledky' => ['Beverly G. Tchang'],
+        'hyperkaliemia-od-odberu-po-patiromer' => ['Matthew F. Watto', 'Paul N. Williams'],
+        'kreatin-kreatinin-a-merana-filtracia' => ['Christopher Labos'],
         'apd-capd-remodelacia-srdca' => ['Yuxin Ai', 'Yifan Li', 'Hongtu Hu', 'Yuqi Zhu', 'Wang Xin', 'Shuiqin Gong', 'Mengying Yao', 'Shuangjiang Li', 'Heng Yao', 'Yu Cao', 'Mengda Tang', 'Yinghui Huang'],
         'obinutuzumab-primarna-membranozna-nefropatia-chmp-majesty' => ['Joyani Das'],
         'pmma-an69st-septicke-poskodenie-obliciek' => ['Masafumi Fukuda', 'Nobuhisa Hirayu', 'Yoshihiro Miyazaki', 'Masakazu Nabeta', 'Masahiro Kawamura', 'Osamu Yamaga', 'Kei Fukami', 'Osamu Takasu'],

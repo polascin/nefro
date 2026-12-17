@@ -24,6 +24,10 @@ $rows = [
     [7, 'current-window-end', $end, 1],
     [8, 'following-window', '2026-12-07 08:00:01', 1],
     [9, 'missing-publish-time', null, 1],
+    [50, 'sympatikus-a-kognicia-pri-ckd', '2026-12-05 11:00:00', 1],
+    [51, 'liecba-obezity-hmotnost-a-oblickove-vysledky', '2026-12-05 11:00:00', 1],
+    [52, 'hyperkaliemia-od-odberu-po-patiromer', '2026-12-05 11:00:00', 1],
+    [53, 'kreatin-kreatinin-a-merana-filtracia', '2026-12-05 11:00:00', 1],
 ];
 foreach ($rows as [$id, $slug, $publishedAt, $isPublished]) {
     $insert->execute([$id, 'Title ' . $id, $slug, 'Public excerpt', $publishedAt, $isPublished]);
