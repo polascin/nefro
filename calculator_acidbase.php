@@ -292,6 +292,10 @@ if (isLoggedIn()) {
                             <p class="calc-accent-text">Interpretácia: <?= htmlspecialchars(
                                 $calculated["interpretation"],
                             ) ?></p>
+                        <?php else: ?>
+                            <p class="calc-accent-text calc-result-mt16">Interpretácia: <?= htmlspecialchars(
+                                $calculated["interpretation"],
+                            ) ?></p>
                         <?php endif; ?>
                         <?php if ($winters !== null): ?>
                             <p class="calc-result-mt16"><strong>Wintersova očakávaná pCO₂:</strong> <?= htmlspecialchars(
