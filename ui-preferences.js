@@ -126,6 +126,18 @@ function readStoredConsentSync() {
 }
 
 const initialConsent = readStoredConsentSync() || defaultSettings;
+let pageConsent = null;
+
+function readEffectiveConsent() {
+    const stored = readStoredConsentSync();
+    // Zápis môže zlyhať, aj keď je staršia voľba stále čitateľná.
+    if (pageConsent && isStoredConsentValid(pageConsent)
+        && (!stored || Date.parse(pageConsent.timestamp) >= Date.parse(stored.timestamp))) {
+        return pageConsent;
+    }
+
+    return stored;
+}
 
 // Jednotné rozhranie pre skripty, ktoré smú používať voliteľné úložisko
 // až po platnom súhlase pre aktuálnu verziu zásad.
@@ -134,7 +146,7 @@ window.npsHasConsent = function (category) {
         return true;
     }
 
-    const consent = readStoredConsentSync();
+    const consent = readEffectiveConsent();
     return Boolean(consent && consent[category] === true);
 };
 
@@ -447,6 +459,7 @@ function initPrivacyManager() {
     function saveConsent(consentData) {
         consentData.timestamp = new Date().toISOString();
         consentData.version = consentVersion;
+        pageConsent = consentData;
         persistConsent(consentData);
         setCookieBannerVisible(false);
         closeModal();
@@ -506,7 +519,7 @@ function initPrivacyManager() {
         document.body.style.overflow = 'hidden'; // Zabrániť scrollovaniu pod modalom
         
         // Obnova aktuálnych nastavení do toggle tlačidiel
-        const saved = readStoredConsentSync();
+        const saved = readEffectiveConsent();
 
         const effectiveSettings = saved || defaultSettings;
 
@@ -519,8 +532,8 @@ function initPrivacyManager() {
         if (savedInfo) {
             if (saved && saved.timestamp) {
                 const savedDate = new Date(saved.timestamp);
-                savedInfo.textContent = 'Vaša posledná voľba bola uložená ' +
-                    savedDate.toLocaleDateString('sk-SK', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
+                savedInfo.textContent = 'Dátum poslednej voľby: ' +
+                    savedDate.toLocaleDateString('sk-SK', { day: 'numeric', month: 'long', year: 'numeric' });
                 savedInfo.hidden = false;
             } else {
                 savedInfo.hidden = true;
