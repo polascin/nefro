@@ -25,6 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'bakterialna-pneumonia-pri-hemodialyze' => ['Kenta Nakayama', 'Futoshi Kawaura', 'Takuya Kishi', 'Tomohiro Imamura', 'Kohei Yamanouchi', 'Ayako Matsuo', 'Naoko Aragane', 'Akira Kitajima', 'Kazuma Fujimoto', 'Ayako Takamori', 'Koichiro Takahashi'],
         'sympatikus-a-kognicia-pri-ckd' => ['Naseem Bazargan'],
         'liecba-obezity-hmotnost-a-oblickove-vysledky' => ['Beverly G. Tchang'],
         'hyperkaliemia-od-odberu-po-patiromer' => ['Matthew F. Watto', 'Paul N. Williams'],
