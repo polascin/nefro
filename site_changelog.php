@@ -55,6 +55,13 @@ if (!function_exists('siteChangelogEntries')) {
     {
         return [
             [
+                'date' => '2026-12-17 01:41',
+                'category' => 'portal',
+                'title' => 'Voľba súhlasu pri blokovanom ukladaní',
+                'description' => 'Ak prehliadač zablokuje zápis do oboch úložísk súhlasu, portál na otvorenej stránke zohľadní práve zvolenú možnosť. Platí to aj pri odmietnutí predtým povolených voliteľných nastavení.',
+                'url' => '/cookies.php',
+            ],
+            [
                 'date' => '2026-12-16 01:35',
                 'category' => 'portal',
                 'title' => 'Nastavenia súhlasu pri blokovaných cookies',
