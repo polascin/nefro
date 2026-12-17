@@ -55,6 +55,13 @@ if (!function_exists('siteChangelogEntries')) {
     {
         return [
             [
+                'date' => '2026-12-17 11:30',
+                'category' => 'calculators',
+                'title' => 'Prehľadnejšie kalkulačky a opravy výpočtov',
+                'description' => 'Formuláre začínajú klinickými vstupmi, identifikácia pacienta je voliteľná a zbalená, po výpočte sa stránka presunie na výsledok. Vek sa počíta k dátumu vyšetrenia, UACR sa zaraďuje podľa jednotky zadania, Δ/Δ pomer sa hodnotí len pri acidóze so zvýšenou AG, CRRT návrh zohľadňuje výpadky a odkazy na históriu výpočtov opäť fungujú.',
+                'url' => '/calculators.php',
+            ],
+            [
                 'date' => '2026-12-17 01:40',
                 'category' => 'portal',
                 'title' => 'Voľba súhlasu pri blokovanom ukladaní',

@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Auto-doplniť vek z dátumu narodenia / rodného čísla, ak pole ostalo prázdne
         if ($form['age_years'] === '') {
-            $derived = calculatorAgeFromPatient($patient);
+            $derived = calculatorAgeFromPatient($patient, $form['examination_date']);
             if ($derived !== null) {
                 $form['age_years'] = (string) $derived;
             }
@@ -316,7 +316,7 @@ if (isLoggedIn()) {
                     liekov. Kombinovaná verzia (kreatinín + cystatín C) má najmenšie skreslenie.
                 </div>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorec: EKFC</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \text{eGFR} = 107{,}3 \times \left(\frac{\text{biomarker}}{Q}\right)^{\alpha} \times \begin{cases} 1 & \text{vek} \le 40 \\ 0{,}990^{(\text{vek}-40)} & \text{vek} > 40 \end{cases} \]</div>
@@ -361,7 +361,6 @@ if (isLoggedIn()) {
 
                 <form method="POST" action="calculator_ekfc.php">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generateCsrfToken()) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -411,6 +410,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>

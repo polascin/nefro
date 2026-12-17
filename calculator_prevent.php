@@ -331,7 +331,7 @@ function preventRenderOutcome(string $title, array $pair, bool $show30): void
                 <h2>PREVENT: AHA 2024</h2>
                 <p class="auth-subtitle">Predicting Risk of cardiovascular disease EVENTs: 10- a 30-ročné absolútne riziko pre Total CVD, ASCVD a srdcové zlyhávanie (vek 30–79 r.).</p>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorec a model: PREVENT (Khan 2024, logistická regresia)</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \text{Riziko} = \dfrac{e^{\,lp}}{1 + e^{\,lp}} \times 100\% \]</div>
@@ -363,7 +363,6 @@ function preventRenderOutcome(string $title, array $pair, bool $show30): void
 
                 <form method="POST" action="calculator_prevent.php">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generateCsrfToken()) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -485,6 +484,7 @@ function preventRenderOutcome(string $title, array $pair, bool $show30): void
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>

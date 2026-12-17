@@ -61,9 +61,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     "urr" => round($urr, 1),
                     "ktv" => round($ktv, 2),
                     "interpretation" =>
-                        $ktv >= 1.2 && $urr >= 65
-                            ? "Adekvátna dialýza podľa štandardov (Kt/V ≥ 1.2, URR ≥ 65%)."
-                            : "Suboptimálna dialyzačná dávka. Zvážte predĺženie času alebo zvýšenie prietoku krvi/dialyzátu.",
+                        ($ktv >= 1.4
+                            ? "Dávka spĺňa cieľ KDOQI 2015 pre HD 3× týždenne (spKt/V ≥ 1,4)."
+                            : ($ktv >= 1.2
+                                ? "Minimálna dávka splnená (spKt/V ≥ 1,2), cieľ KDOQI 2015 pre HD 3× týždenne je spKt/V 1,4."
+                                : "Suboptimálna dialyzačná dávka (spKt/V < 1,2). Zvážte predĺženie času alebo zvýšenie prietoku krvi či dialyzátu."))
+                        . ($urr < 65 ? " URR je pod 65 %." : ""),
                 ];
 
                 if ($action === "save") {
@@ -157,13 +160,13 @@ if (isLoggedIn()) {
             <div class="auth-container auth-container--wide">
                 <h2>Kt/V (Daugirdas II) a Urea Reduction Ratio (URR)</h2>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorce: Kt/V (Daugirdas II) a URR</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \text{URR} = \left(1 - \frac{U_{\text{post}}}{U_{\text{pre}}}\right) \times 100\% \]</div>
                         <div class="calc-formula-line">\[ \begin{aligned} r &= \frac{U_{\text{post}}}{U_{\text{pre}}} \\ \text{Kt/V} &= -\ln(r - 0.008 \cdot t) + (4 - 3.5r) \cdot \frac{UF}{W} \end{aligned} \]</div>
                         <div class="calc-formula-vars">
-                            $U_{\text{pre/post}}$ = močová urea pred/po dialýze &bull;
+                            $U_{\text{pre/post}}$ = sérová urea pred/po dialýze &bull;
                             $t$ = čas dialýzy (h) &bull;
                             $UF$ = ultrafiltrát (L) &bull;
                             $W$ = postdialyzačná hmotnosť (kg)
@@ -190,7 +193,6 @@ if (isLoggedIn()) {
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(
                         generateCsrfToken(),
                     ) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -216,6 +218,7 @@ if (isLoggedIn()) {
                             ) ?>" required></div>
                         </div>
                     </div>
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>
@@ -236,7 +239,7 @@ if (isLoggedIn()) {
                         ) ?></p>
                         <div class="form-actions no-print calc-formula-mt24">
                             <button type="button" class="btn-primary js-print">Vytlačiť výpočet</button>
-                            <a href="calculator_history.php?calc=ktv_urr" class="btn-secondary">História Kt/V</a>
+                            <a href="calculator_history.php?calc=hd_ktv" class="btn-secondary">História Kt/V</a>
                         </div>
                     </div>
                 <?php endif; ?>

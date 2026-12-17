@@ -48,7 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         calculatorValidateExaminationDate($form["examination_date"], $errors);
         // Auto-doplniť vek z dát. narodenia / rodného čísla, ak pole ostalo prázdne
         if ($form["age_years"] === "") {
-            $derived = calculatorAgeFromPatient($patient);
+            $derived = calculatorAgeFromPatient($patient, $form["examination_date"]);
             if ($derived !== null) {
                 $form["age_years"] = (string) $derived;
             }
@@ -245,7 +245,7 @@ if (isLoggedIn()) {
                     Pôvodne validované pre PCI (Mehran 2004).
                 </div>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Bodovanie: Mehran 2004</summary>
                     <div class="calc-formula-content">
                         <ul class="mb-0">
@@ -288,7 +288,6 @@ if (isLoggedIn()) {
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(
                         generateCsrfToken(),
                     ) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Vstupy na výpočet</h3>
@@ -326,6 +325,7 @@ if (isLoggedIn()) {
                         </fieldset>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>

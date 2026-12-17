@@ -60,7 +60,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
         if (empty($errors)) {
-            $egfrValue = (float) $egfr;
+            // Kategóriu určujeme zo zobrazenej (zaokrúhlenej) hodnoty, rovnako ako calculator_egfr.php.
+            $egfrValue = round((float) $egfr, 1);
             $uacrInput = (float) $uacr;
             // Prepočet UACR na mg/g je len pre zobrazenie. Kategóriu A určujú
             // KDIGO prahy v pôvodnej jednotke, nie ×8,84.
@@ -200,7 +201,7 @@ if (isLoggedIn()) {
                 <h2>KDIGO G/A riziko CKD</h2>
                 <p class="auth-subtitle">Zadanie eGFR a UACR, automatické určenie G/A kategórie a orientačného rizika.</p>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Klasifikácia: KDIGO 2024 (G a A kategórie)</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \begin{aligned} &\text{G1: eGFR} \ge 90 \quad \text{G2: } 60\text{--}89 \quad \text{G3a: } 45\text{--}59 \\ &\text{G3b: } 30\text{--}44 \quad \text{G4: } 15\text{--}29 \quad \text{G5: eGFR} \lt 15 \\ &\text{(ml/min/1{,}73 m}^2\text{)} \\ &\text{A1: } \lt 30\text{ mg/g alebo } \lt 3\text{ mg/mmol} \\ &\text{A2: } 30\text{--}300\text{ mg/g alebo } 3\text{--}30\text{ mg/mmol} \\ &\text{A3: } \gt 300\text{ mg/g alebo } \gt 30\text{ mg/mmol} \end{aligned} \]</div>
@@ -239,7 +240,6 @@ if (isLoggedIn()) {
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(
                         generateCsrfToken(),
                     ) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -282,6 +282,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>
@@ -306,7 +307,7 @@ if (isLoggedIn()) {
                         ) ?></p>
                         <div class="form-actions no-print">
                             <button type="button" class="btn-primary js-print">Vytlačiť výpočet</button>
-                            <a href="calculator_history.php?calc=kdigo_risk" class="btn-secondary">História KDIGO</a>
+                            <a href="calculator_history.php?calc=kdigo_ga_risk" class="btn-secondary">História KDIGO</a>
                         </div>
                     </div>
                 <?php endif; ?>

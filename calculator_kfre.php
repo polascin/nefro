@@ -43,7 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         // Auto-doplniť vek z dát. narodenia / rodného čísla, ak pole ostalo prázdne
         if ($form["age_years"] === "") {
-            $derived = calculatorAgeFromPatient($patient);
+            $derived = calculatorAgeFromPatient($patient, $form["examination_date"]);
             if ($derived !== null) {
                 $form["age_years"] = (string) $derived;
             }
@@ -255,7 +255,7 @@ if (isLoggedIn()) {
                 <h2>KFRE: Kidney Failure Risk Equation</h2>
                 <p class="auth-subtitle">Predikcia rizika potreby dialýzy alebo transplantácie obličky (Tangri 4-parametrová verzia).</p>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorec: KFRE (Tangri 2011, Cox model, 4-parametrová)</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \begin{aligned} X = &-0.2201 \cdot (\text{Vek}/10 - 7.036) + 0.2467 \cdot (\text{Muž} - 0.5642) \\ &- 0.5567 \cdot (\text{eGFR}/5 - 7.222) \\ &+ 0.4510 \cdot (\ln(\text{UACR}) - 5.137) \end{aligned} \]</div>
@@ -298,7 +298,6 @@ if (isLoggedIn()) {
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(
                         generateCsrfToken(),
                     ) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -367,6 +366,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>
@@ -450,7 +450,7 @@ if (isLoggedIn()) {
 
                         <div class="form-actions no-print">
                             <button type="button" class="btn-primary js-print">Vytlačiť výpočet</button>
-                            <a href="calculator_history.php?calc=kfre" class="btn-secondary">História KFRE</a>
+                            <a href="calculator_history.php?calc=kfre_4v_tangri" class="btn-secondary">História KFRE</a>
                         </div>
                     </div>
 

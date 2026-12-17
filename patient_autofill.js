@@ -17,14 +17,27 @@
      * @param {string} dateStr
      * @returns {number|null}
      */
+    function referenceDate() {
+        // Vek k dátumu vyšetrenia (ak je zadaný a nie v budúcnosti), inak k dnešku.
+        var ex = document.getElementById('examination_date');
+        var now = new Date();
+        if (ex && /^\d{4}-\d{2}-\d{2}$/.test(ex.value)) {
+            var d = new Date(ex.value + 'T00:00:00');
+            if (!isNaN(d.getTime()) && d <= now) return d;
+        }
+        return now;
+    }
+
     function ageFromDate(dateStr) {
-        if (!dateStr) return null;
-        var b = new Date(dateStr), t = new Date();
+        if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+        var b = new Date(dateStr + 'T00:00:00'), t = referenceDate();
+        if (isNaN(b.getTime())) return null;
         var age = t.getFullYear() - b.getFullYear();
         var m = t.getMonth() - b.getMonth();
         if (m < 0 || (m === 0 && t.getDate() < b.getDate())) age--;
         return age >= 0 ? age : null;
     }
+    window.npsAgeAtExamination = ageFromDate;
 
     /**
      * Vyplní pole #age_years hodnotou veku, ak existuje.
@@ -63,6 +76,14 @@
             });
         }
 
+        // Zmena dátumu vyšetrenia → prepočet veku z dátumu narodenia
+        var exEl = document.getElementById('examination_date');
+        if (exEl && bdEl) {
+            exEl.addEventListener('change', function () {
+                if (bdEl.value) fillAge(ageFromDate(bdEl.value));
+            });
+        }
+
         // Rodné číslo → vek + pohlavie
         if (bnEl) {
             bnEl.addEventListener('input', function () {
@@ -72,7 +93,8 @@
                 var raw = this.value;
                 var parsedData = window.Utils.parseBirthNumber(raw);
                 if (!parsedData) return;
-                if (parsedData.age !== null) fillAge(parsedData.age);
+                var rcAge = parsedData.date ? ageFromDate(parsedData.date) : parsedData.age;
+                if (rcAge !== null && rcAge !== undefined) fillAge(rcAge);
                 if (parsedData.sex !== null) fillSex(parsedData.sex);
             });
         }

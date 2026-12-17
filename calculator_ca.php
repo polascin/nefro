@@ -6,6 +6,7 @@ require_once __DIR__ . '/db_config.php';
 require_once __DIR__ . '/calculators_common.php';
 
 $errors = [];
+$inputNotes = [];
 $messages = [];
 $calculated = null;
 $savedResults = [];
@@ -35,15 +36,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $patient = calculatorPatientDataFromRequest($_POST);
         calculatorValidateOptionalPatientData($patient, $errors);
 
-        $ca = calculatorParsePositiveFloat($form["calcium"]);
-        if ($ca === null) {
-            $errors[] = "Zadajte platnú hodnotu celkového vápnika.";
-        }
+        $ca = calculatorCalciumMmolLFromInput($form["calcium"], $errors, $inputNotes);
 
-        $alb = calculatorParsePositiveFloat($form["albumin"]);
-        if ($alb === null) {
-            $errors[] = "Zadajte platnú hodnotu sérového albumínu.";
-        }
+        $alb = calculatorAlbuminGLFromInput($form["albumin"], $errors, $inputNotes);
 
         if (empty($errors)) {
             $correctedCa = calculatorCorrectedCalcium($ca, $alb);
@@ -161,7 +156,7 @@ if (isLoggedIn()) {
                 <h2>Korigovaný vápnik pri hypoalbuminémii</h2>
                 <p class="auth-subtitle">U pacientov s CKD (a inými stavmi) spojenými s nízkou hladinou albumínu môže byť celkový vápnik falošne nízky. Ionizovaný vápnik zostáva relatívne stabilný. Táto kalkulačka prepočíta celkový vápnik vzhľadom na hladinu albumínu.</p>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorec pre výpočet</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \text{Ca}_{\text{korig}} = \text{Ca}_{\text{nameraný}} + 0.02 \times (40 - \text{Albumín}) \]</div>
@@ -170,6 +165,10 @@ if (isLoggedIn()) {
                         </div>
                     </div>
                 </details>
+
+                <?php foreach ($inputNotes as $inputNote): ?>
+                    <div class="alert alert-info" role="status"><p><?= htmlspecialchars($inputNote) ?></p></div>
+                <?php endforeach; ?>
 
                 <?php foreach ($messages as $message): ?>
                     <div class="alert alert-success" role="status"><p><?= htmlspecialchars(
@@ -191,7 +190,6 @@ if (isLoggedIn()) {
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(
                         generateCsrfToken(),
                     ) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -215,6 +213,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>
@@ -236,7 +235,7 @@ if (isLoggedIn()) {
 
                         <div class="form-actions no-print calc-result-mt24">
                             <button type="button" class="btn-primary js-print">Vytlačiť výpočet</button>
-                            <a href="calculator_history.php?calc=corrected_calcium" class="btn-secondary">História Vápnik</a>
+                            <a href="calculator_history.php?calc=ca_corrected" class="btn-secondary">História Vápnik</a>
                         </div>
                     </div>
                 <?php endif; ?>

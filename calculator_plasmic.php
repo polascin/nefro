@@ -225,7 +225,7 @@ if (isLoggedIn()) {
                     sekundárna TMA: lieky, malignita, gravidita, malígna hypertenzia).
                 </div>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Komponenty: PLASMIC (každý splnený = 1 bod, spolu 0 až 7)</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-vars">
@@ -268,7 +268,6 @@ if (isLoggedIn()) {
 
                 <form method="POST" action="calculator_plasmic.php">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generateCsrfToken()) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Laboratórne hodnoty</h3>
@@ -311,6 +310,7 @@ if (isLoggedIn()) {
                         </fieldset>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>

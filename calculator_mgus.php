@@ -210,7 +210,7 @@ if (isLoggedIn()) {
                     tento nástroj odhaduje len hematologickú progresiu, nie renálny význam.
                 </div>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Model: tri rizikové faktory (každý = 1 bod)</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \text{pomer} = \frac{\text{voľné } \kappa}{\text{voľné } \lambda} \]</div>
@@ -248,7 +248,6 @@ if (isLoggedIn()) {
 
                 <form method="POST" action="calculator_mgus.php">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generateCsrfToken()) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -279,6 +278,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>

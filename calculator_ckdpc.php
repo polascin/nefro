@@ -59,7 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         // Vek — auto-doplnenie z dát. narodenia / rodného čísla
         if ($form["age_years"] === "") {
-            $derived = calculatorAgeFromPatient($patient);
+            $derived = calculatorAgeFromPatient($patient, $form["examination_date"]);
             if ($derived !== null) {
                 $form["age_years"] = (string) $derived;
             }
@@ -353,7 +353,7 @@ if (isLoggedIn()) {
                     <a href="https://ckdpcrisk.org/gfrdecline40/" target="_blank" rel="noopener noreferrer">ckdpcrisk.org/gfrdecline40/</a>.
                 </div>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorec: CKD-PC / Grams 2022 (logistická regresia)</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ P = \frac{\exp(\eta)}{1 + \exp(\eta)} \]</div>
@@ -397,7 +397,6 @@ if (isLoggedIn()) {
                     ) ?>">
 
                     <!-- Voliteľné identifikačné údaje -->
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
                         <div class="form-grid">
@@ -622,6 +621,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <?php if (isLoggedIn()): ?>
@@ -769,7 +769,7 @@ if (isLoggedIn()) {
 
                         <div class="form-actions no-print calc-result-mt16">
                             <button type="button" class="btn-primary js-print">Vytlačiť výpočet</button>
-                            <a href="calculator_history.php?calc=ckd_pc_grams_2022" class="btn-secondary">História CKD-PC</a>
+                            <a href="calculator_history.php?calc=ckdpc_grams_2022" class="btn-secondary">História CKD-PC</a>
                             <a href="calculator_kfre.php" class="btn-secondary">Otvoriť KFRE (2-ročné &amp; 5-ročné)</a>
                         </div>
                     </div>

@@ -145,6 +145,14 @@ testSame(null, ambulatoryAgeAtExamination(
     ['year' => 2027, 'month' => 1, 'day' => 1],
     $examDate
 ), 'Narodenie po vyšetrení');
+testSame(59, ambulatoryAgeAtExamination(
+    ['year' => 1966, 'month' => 1, 'day' => 1, 'precision' => 'year'],
+    new \DateTimeImmutable('2026-03-10')
+), 'Len rok narodenia: odhad k 1. 7., nie k 1. 1.');
+testSame(59, ambulatoryAgeAtExamination(
+    ['year' => 1966, 'month' => 6, 'day' => 1, 'precision' => 'month'],
+    new \DateTimeImmutable('2026-06-10')
+), 'Mesiac a rok: odhad k 15. dňu');
 testSame('rok', ambulatoryYearsWord(1), '1 rok');
 testSame('roky', ambulatoryYearsWord(22), '22 roky');
 testSame('rokov', ambulatoryYearsWord(21), '21 rokov');

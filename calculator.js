@@ -202,8 +202,10 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             // Vypočítať vek
-            if (ageInp && (!ageInp.value || ageInp.value === '0') && parsedData.age >= 0) {
-                ageInp.value = parsedData.age;
+            var rcAge = (typeof window.npsAgeAtExamination === 'function' && parsedData.date)
+                ? window.npsAgeAtExamination(parsedData.date) : parsedData.age;
+            if (ageInp && (!ageInp.value || ageInp.value === '0') && rcAge !== null && rcAge >= 0) {
+                ageInp.value = rcAge;
             }
         }
 
@@ -406,5 +408,31 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     })();
+
+    // ── 6. POUŽITEĽNOSŤ FORMULÁRA ────────────────────────────────────────────
+    // Číselné textové polia (desatinná čiarka je povolená, preto nie type=number)
+    // dostanú na mobile numerickú klávesnicu a nevypĺňajú sa automaticky z prehliadača.
+    document.querySelectorAll('form[method="POST"] input[type="text"]').forEach(function (input) {
+        var name = input.name || '';
+        if (name.indexOf('patient_') === 0 || input.hasAttribute('inputmode')) return;
+        if (/note|diagnos|birth|name|text/i.test(name)) return;
+        if (input.closest('.calc-patient-section')) return;
+        var val = (input.value || '').trim();
+        if (val !== '' && !/^[-+]?\d*[.,]?\d*$/.test(val)) return;
+        input.setAttribute('inputmode', 'decimal');
+        if (!input.hasAttribute('autocomplete')) input.setAttribute('autocomplete', 'off');
+    });
+
+    // Po výpočte presuň pohľad na výsledok, aby ho používateľ nemusel hľadať pod formulárom.
+    var calcResult = document.querySelector('.calculator-result-block');
+    if (calcResult && !document.querySelector('.alert-error')) {
+        var rect = calcResult.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.6 || rect.top < 0) {
+            if (!calcResult.hasAttribute('tabindex')) calcResult.setAttribute('tabindex', '-1');
+            var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            calcResult.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+            try { calcResult.focus({ preventScroll: true }); } catch (e) { calcResult.focus(); }
+        }
+    }
 
 });

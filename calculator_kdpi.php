@@ -225,7 +225,12 @@ if (isLoggedIn()) {
     <main id="main-content" class="container main-content main-content--single-col" role="main">
         <div class="content-wrapper">
             <div class="auth-container auth-container--wide">
-                <h2>KDRI: index rizika darcu obličky</h2>
+                <h2>KDRI: index rizika darcu obličky (Rao 2009)</h2>
+                <div class="info-box-yellow">
+                    <strong>⚠ Historický model.</strong> OPTN od 31. 10. 2024 počíta KDRI a KDPI z prepočítaného modelu bez afroamerického pôvodu a bez HCV statusu
+                    (<a href="https://optn.transplant.hrsa.gov/news/race-and-hepatitis-c-status-no-longer-included-in-calculation-used-to-estimate-deceased-donor-kidney-function-policy-change-anticipated-to-increase-equity/" target="_blank" rel="noopener noreferrer">oznámenie OPTN</a>).
+                    Táto kalkulačka používa pôvodné koeficienty Rao 2009, preto sa jej výsledok môže od aktuálneho OPTN KDRI líšiť, najmä pri HCV+ darcovi. Slúži na orientáciu a porovnanie so staršou literatúrou.
+                </div>
                 <p class="auth-subtitle">Voliteľné údaje + darcovské faktory pre výpočet relatívneho rizika zlyhania štepu.</p>
 
                 <div class="info-box">
@@ -244,11 +249,11 @@ if (isLoggedIn()) {
                     tabuľku OPTN</strong>, ktoré sa každoročne menia, preto tu KDPI percentil zámerne
                     <strong>neuvádzame</strong>. Pre oficiálny KDPI použi
                     <a href="https://optn.transplant.hrsa.gov/data/allocation-calculators/kdpi-calculator/" target="_blank" rel="noopener noreferrer">kalkulačku OPTN</a>
-                    (zadaj rovnaké faktory + dátum). Model je odvodený z dát USA; pri prenose na
+                    (aktuálny model už nepoužíva pôvod ani HCV status). Model je odvodený z dát USA; pri prenose na
                     európsku populáciu interpretuj opatrne.
                 </div>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorec: KDRI_Rao (10 darcovských faktorov)</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \text{KDRI} = \exp\!\left(\sum \beta_i x_i\right),\quad S_{cr}[\text{mg/dL}] = S_{cr}[\mu\text{mol/L}] \div 88{,}4 \]</div>
@@ -289,7 +294,6 @@ if (isLoggedIn()) {
 
                 <form method="POST" action="calculator_kdpi.php">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generateCsrfToken()) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Darcovské faktory</h3>
@@ -338,6 +342,7 @@ if (isLoggedIn()) {
                         </fieldset>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>
@@ -376,7 +381,7 @@ if (isLoggedIn()) {
                             &ensp;&bull;&ensp; HCV+: <?= $calculated["hcv"] ? "áno" : "nie" ?>
                             &ensp;&bull;&ensp; DCD: <?= $calculated["dcd"] ? "áno" : "nie" ?>
                         </p>
-                        <p class="calc-result-detail"><strong>KDPI percentil:</strong> nie je vyčíslený (vyžaduje ročnú referenčnú populáciu OPTN). Pre oficiálny KDPI zadaj tie isté faktory do
+                        <p class="calc-result-detail"><strong>KDPI percentil:</strong> nie je vyčíslený (vyžaduje ročnú referenčnú populáciu OPTN). Pre oficiálny KDPI podľa aktuálneho modelu OPTN (bez pôvodu a HCV) použi
                             <a href="https://optn.transplant.hrsa.gov/data/allocation-calculators/kdpi-calculator/" target="_blank" rel="noopener noreferrer">kalkulačky OPTN</a>. Nižší KDRI/KDPI = priaznivejší štep (dlhšia očakávaná funkcia); vyšší = kratšia.</p>
                         <p class="calc-result-detail">KDRI je <strong>prognostická pomôcka</strong> na úrovni darcu; rozhodnutie o akceptácii štepu zohľadňuje aj recipienta, studenú ischémiu a klinický kontext.</p>
                         <div class="form-actions no-print">

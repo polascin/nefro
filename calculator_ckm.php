@@ -244,7 +244,7 @@ if (isLoggedIn()) {
                     pri liečbe možná a žiaduca.
                 </div>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Štádiá CKM (najvyššie splnené určuje zaradenie)</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-vars">
@@ -278,7 +278,6 @@ if (isLoggedIn()) {
 
                 <form method="POST" action="calculator_ckm.php">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generateCsrfToken()) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Adipozita a obličky</h3>
@@ -336,6 +335,7 @@ if (isLoggedIn()) {
                         </fieldset>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>

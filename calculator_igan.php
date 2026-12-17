@@ -187,14 +187,16 @@ if (isLoggedIn()) {
         <div class="content-wrapper">
             <div class="auth-container auth-container--wide">
                 <h2>IgAN Prediction Tool</h2>
-                <p class="auth-subtitle">Odhad 5-ročného rizika poklesu eGFR o ≥&thinsp;50&thinsp;% alebo ESKD pri IgA nefropatii (Barbour et al. 2019, klinický model).</p>
+                <p class="auth-subtitle">Odhad 5-ročného rizika poklesu eGFR o ≥&thinsp;50&thinsp;% alebo ESKD pri IgA nefropatii (orientačný odhad podľa premenných modelu Barbour et al. 2019, pozri upozornenie nižšie).</p>
 
                 <div class="info-box-yellow">
-                    <strong>⚠ Klinický model bez histológie.</strong> Pre presnejšie výsledky vrátane Oxford MEST-C skóre použite
-                    <a href="https://qxcalc.app.link/igarisk" target="_blank" rel="noopener noreferrer">QxMD IgAN Tool</a>.
+                    <strong>⚠ Zjednodušený orientačný model, nie validovaný International IgAN Prediction Tool.</strong>
+                    Publikované modely Barbour 2019 obsahujú aj vek, Oxford MEST skóre a interakčné členy; koeficienty tejto zjednodušenej verzie sa nepodarilo overiť v primárnom zdroji.
+                    Na klinické rozhodnutia použite oficiálny
+                    <a href="https://qxcalc.app.link/igarisk" target="_blank" rel="noopener noreferrer">International IgAN Prediction Tool (QxMD)</a>.
                 </div>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorec: IgAN Prediction Tool (Barbour 2019)</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \begin{aligned} LP = &-0.02663 \cdot (\text{eGFR} - 66) + 0.55198 \cdot (\text{prot} - 1.7) \\ &+ 0.00678 \cdot (\text{MAP} - 96) - 0.23079 \cdot (\text{RASB} - 0.65) \\ &- 0.63861 \cdot (\text{IS} - 0.21) \end{aligned} \]</div>
@@ -243,7 +245,7 @@ if (isLoggedIn()) {
                     <?php endforeach; ?>
                     <div class="form-actions no-print">
                         <button type="button" class="btn-primary js-print">Vytlačiť výpočet</button>
-                        <a href="calculator_history.php?calc=igan_risk" class="btn-secondary">História IgAN</a>
+                        <a href="calculator_history.php?calc=igan" class="btn-secondary">História IgAN</a>
                     </div>
                 </div>
                 <?php endif; ?>
@@ -252,7 +254,6 @@ if (isLoggedIn()) {
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(
                         generateCsrfToken(),
                     ) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -309,6 +310,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" class="btn-primary" id="igan_submit">Vypočítať riziko</button>
                         <a href="calculator_igan.php" class="btn-secondary">Vymazať formulár</a>

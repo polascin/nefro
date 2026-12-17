@@ -39,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         calculatorValidateOptionalPatientData($patient, $errors);
 
         if ($form["age_years"] === "") {
-            $derived = calculatorAgeFromPatient($patient);
+            $derived = calculatorAgeFromPatient($patient, $form["examination_date"]);
             if ($derived !== null) {
                 $form["age_years"] = (string) $derived;
             }
@@ -201,7 +201,7 @@ if (isLoggedIn()) {
                 <h2>Cockcroft-Gault (Odhad klírensu kreatinínu)</h2>
                 <p class="auth-subtitle">Štandard pre farmakokinetickú úpravu dávkovania väčšiny liekov pri renálnej insuficiencii (napr. DOAK, antibiotiká).</p>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorec: Cockcroft-Gault</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">
@@ -236,7 +236,6 @@ if (isLoggedIn()) {
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(
                         generateCsrfToken(),
                     ) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -294,6 +293,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>
@@ -315,7 +315,7 @@ if (isLoggedIn()) {
 
                         <div class="form-actions no-print calc-formula-mt24">
                             <button type="button" class="btn-primary js-print">Vytlačiť výpočet</button>
-                            <a href="calculator_history.php?calc=cockcroft_gault" class="btn-secondary">História CG</a>
+                            <a href="calculator_history.php?calc=cg_crcl" class="btn-secondary">História CG</a>
                         </div>
                     </div>
                 <?php endif; ?>

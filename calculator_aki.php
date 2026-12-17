@@ -225,7 +225,7 @@ if (isLoggedIn()) {
                 <h2>Frakčná exkrécia sodíka a urey (FENa / FEUrea)</h2>
                 <p class="auth-subtitle">Diferenciálna diagnostika akútneho poškodenia obličiek (AKI).</p>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorce a vysvetlivky</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \text{FENa} = \frac{U_{\text{Na}} \times S_{\text{Cr}}}{S_{\text{Na}} \times U_{\text{Cr}}} \times 100\% \]</div>
@@ -259,7 +259,6 @@ if (isLoggedIn()) {
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(
                         generateCsrfToken(),
                     ) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -351,6 +350,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>
@@ -391,7 +391,7 @@ if (isLoggedIn()) {
 
                         <div class="form-actions no-print calc-result-mt24">
                             <button type="button" class="btn-primary js-print">Vytlačiť výpočet</button>
-                            <a href="calculator_history.php?calc=aki_fenafeurea" class="btn-secondary">História AKI</a>
+                            <a href="calculator_history.php?calc=aki_fena_feurea" class="btn-secondary">História AKI</a>
                         </div>
                     </div>
                 <?php endif; ?>

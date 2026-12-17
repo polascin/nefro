@@ -43,7 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         calculatorValidateOptionalPatientData($patient, $errors);
 
         if ($form["age_years"] === "") {
-            $derived = calculatorAgeFromPatient($patient);
+            $derived = calculatorAgeFromPatient($patient, $form["examination_date"]);
             if ($derived !== null) {
                 $form["age_years"] = (string) $derived;
             }
@@ -78,15 +78,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $targetNa = 140.0;
         }
 
-        $infNa = calculatorParsePositiveFloat($form["infusion_na"]);
-        if ($infNa === null && $form["infusion_na"] === "0") {
-            $infNa = 0.0;
-        }
+        // 0 je platná hodnota (napr. 5 % glukóza), preto nezáporné číslo.
+        $infNa = calculatorParseNonNegativeFloat($form["infusion_na"]);
 
-        $infK = calculatorParsePositiveFloat($form["infusion_k"]);
-        if ($infK === null && $form["infusion_k"] === "0") {
-            $infK = 0.0;
-        }
+        $infK = calculatorParseNonNegativeFloat($form["infusion_k"]);
 
         $sGlucose = null;
         if (trim($form["s_glucose"]) !== "") {
@@ -263,7 +258,7 @@ if (isLoggedIn()) {
                 <h2>Poruchy sodíka a vody</h2>
                 <p class="auth-subtitle">Kalkulačka pre manažment hypernatrémie (deficit voľnej vody) a hyponatrémie (Adrogué-Madiasova rovnica).</p>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorce a vysvetlivky</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \text{TBW} = \text{Hmotnosť} \times (0.45 \text{ až } 0.6 \text{ podľa pohlavia a veku}) \]</div>
@@ -300,7 +295,6 @@ if (isLoggedIn()) {
                         generateCsrfToken(),
                     ) ?>">
 
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -355,6 +349,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>
@@ -416,7 +411,7 @@ if (isLoggedIn()) {
                         <?php endif; ?>
                         <div class="form-actions no-print calc-formula-mt24">
                             <button type="button" class="btn-primary js-print">Vytlačiť výpočet</button>
-                            <a href="calculator_history.php?calc=sodium_disorders" class="btn-secondary">História Sodík</a>
+                            <a href="calculator_history.php?calc=na_water_disorders" class="btn-secondary">História Sodík</a>
                         </div>
                     </div>
                 <?php endif; ?>

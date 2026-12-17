@@ -277,7 +277,7 @@ if (isLoggedIn()) {
                     rozhodnutie o redukcii dávky či alternatívnom režime.
                 </div>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Bodovanie (9 faktorov, súčet 0 až 22,5)</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-vars">
@@ -318,7 +318,6 @@ if (isLoggedIn()) {
 
                 <form method="POST" action="calculator_gupta.php">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generateCsrfToken()) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Faktory pred podaním cisplatiny</h3>
@@ -389,6 +388,7 @@ if (isLoggedIn()) {
                         </fieldset>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>

@@ -53,6 +53,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $errors[] = "Systémová koncentrácia (P) musí byť vyššia než venózna (V), lebo venózna krv je vyčistená; skontroluj vzorky.";
         }
 
+        if ($cA !== null && $cV !== null && $cA < $cV) {
+            $errors[] = "Arteriálna koncentrácia (A) nemôže byť nižšia než venózna (V); recirkulácia by vyšla nad 100 %. Skontrolujte poradie vzoriek.";
+        }
+
         if (empty($errors)) {
             $rawPct = calculatorUreaRecirculationPct((float) $cP, (float) $cA, (float) $cV);
             // A ≥ P ⇒ žiadna detegovateľná recirkulácia (záporná hodnota = chyba odberu/laboratória)
@@ -201,7 +205,7 @@ if (isLoggedIn()) {
                     krv vracajúca sa do pacienta).
                 </div>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorec: ureová recirkulácia</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ R\,[\%] = \frac{C_P - C_A}{C_P - C_V} \times 100 \]</div>
@@ -235,7 +239,6 @@ if (isLoggedIn()) {
 
                 <form method="POST" action="calculator_recirculation.php">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generateCsrfToken()) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -259,6 +262,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>

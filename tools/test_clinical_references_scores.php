@@ -57,9 +57,9 @@ scoresRefApprox(4.5 / PHOSPHATE_MMOLL_TO_MGDL, TLS_PHOS_ADULT, 0.01, 'Prah fosf�
 scoresRefApprox(6.5 / PHOSPHATE_MMOLL_TO_MGDL, TLS_PHOS_CHILD, 0.01, 'Prah fosfátu deti 2,1 mmol/L.');
 scoresRefApprox(7.0 / CALCIUM_MMOLL_TO_MGDL, TLS_CALCIUM, 0.01, 'Prah vápnika 1,75 mmol/L.');
 // Hranice sú neostré (≥ / ≤)
-$tlsEdges = tlsCairoBishop(476.0, 6.0, 1.45, 1.75, false, false, false, false);
+$tlsEdges = tlsCairoBishop(475.8, 6.0, 1.45, 1.75, false, false, false, false);
 scoresRefTest($tlsEdges['lab_count'] === 4 && $tlsEdges['ltls'] && !$tlsEdges['ctls'], 'Hraničné hodnoty sa počítajú (≥, ≤).');
-$tlsNone = tlsCairoBishop(475.9, 5.9, 1.44, 1.76, false, true, true, true);
+$tlsNone = tlsCairoBishop(475.7, 5.9, 1.44, 1.76, false, true, true, true);
 scoresRefTest($tlsNone['lab_count'] === 0 && !$tlsNone['ltls'] && !$tlsNone['ctls'], 'Bez laboratórneho TLS nie je klinický TLS ani pri klinických prejavoch.');
 // Jedna odchýlka nestačí
 $tlsOne = tlsCairoBishop(500.0, 4.5, 1.2, 2.2, false, true, false, false);

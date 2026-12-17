@@ -45,11 +45,12 @@ function fetchPatientEgfrHistory(PDO $pdo, int $userId, string $birthNumber): ar
          WHERE user_id = :uid
            AND calculator_key = 'egfr_ckd_epi_2021'
            AND patient_birth_number = :bn
-         ORDER BY created_at ASC
+         ORDER BY created_at DESC, id DESC
          LIMIT " . EGFR_SLOPE_MAX_ROWS
     );
     $stmt->execute(["uid" => $userId, "bn" => $birthNumber]);
-    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    // Najnovšie merania (DESC + LIMIT), potom chronologicky, aby pri rovnakom dátume vyhral posledný záznam.
+    $rows = array_reverse($stmt->fetchAll(PDO::FETCH_ASSOC));
 
     $points = [];
     foreach ($rows as $row) {
@@ -275,7 +276,7 @@ if (isLoggedIn()) {
                 <h2>Rýchlosť poklesu eGFR (Slope)</h2>
                 <p class="auth-subtitle">KDIGO 2024 zdôrazňuje potrebu identifikovať tzv. "fast progressors" (pokles eGFR &gt; 5 ml/min/rok).</p>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorec: rýchlosť poklesu eGFR (lineárna regresia)</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \text{Slope} = \frac{\sum_i (x_i - \bar{x})(y_i - \bar{y})}{\sum_i (x_i - \bar{x})^2} \]</div>
@@ -298,7 +299,6 @@ if (isLoggedIn()) {
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generateCsrfToken()) ?>">
                     <input type="hidden" name="max_row"    id="max_row" value="<?= (int)$form["max_row"] ?>">
 
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                         <div class="form-grid calc-item-separator">
                             <div class="form-group">
@@ -334,6 +334,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>

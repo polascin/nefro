@@ -115,9 +115,20 @@ function ambulatoryAgeAtExamination(array $birth, \DateTimeImmutable $examinatio
         return null;
     }
 
+    // Pri neúplnom dátume odhadneme narodenie do stredu obdobia (1. 7., resp. 15. deň),
+    // inak by 1. január systematicky nadhodnotil vek až o rok.
+    $month = $birth['month'];
+    $day = $birth['day'];
+    $precision = $birth['precision'] ?? 'day';
+    if ($precision === 'year') {
+        $month = 7;
+        $day = 1;
+    } elseif ($precision === 'month') {
+        $day = 15;
+    }
     $birthDate = \DateTimeImmutable::createFromFormat(
         '!Y-m-d',
-        sprintf('%04d-%02d-%02d', $birth['year'], $birth['month'], $birth['day']),
+        sprintf('%04d-%02d-%02d', $birth['year'], $month, $day),
     );
     if (!$birthDate instanceof \DateTimeImmutable) {
         return null;
@@ -170,6 +181,9 @@ function ambulatoryMainDiagnosis(string $gCategory, bool $chronicityConfirmed, b
     return ambulatoryIcd10CodeForGCategory($gCategory) . ' CKD ' . $gCategory;
 }
 
+/** Minimálne pokrytie meraní (roky) pre ročný sklon eGFR. */
+const AMBULATORY_SLOPE_MIN_YEARS = 0.25;
+
 /**
  * @param list<array{date: \DateTimeImmutable, egfr: float}> $points
  * @return array{slope: float, duration_years: float, count: int}|null
@@ -207,7 +221,8 @@ function ambulatoryCalculateEgfrSlope(array $points): ?array
         $denominator += $xDiff ** 2;
     }
 
-    if ($denominator <= 0.0) {
+    // Ročný sklon z meraní vzdialených len dni až týždne extrapoluje šum (napr. −260/rok).
+    if ($denominator <= 0.0 || max($x) < AMBULATORY_SLOPE_MIN_YEARS) {
         return null;
     }
 
@@ -684,6 +699,8 @@ function ambulatoryComputeReport(array $input): array
             '; obdobie: ' . ambulatoryFormatNumber($slopeResult['duration_years'], 1) . ' r.)';
     } elseif ($egfr !== null && count($input['slope_points']) < 2) {
         $skipped[] = 'eGFR slope: chýba predchádzajúce meranie';
+    } elseif ($egfr !== null) {
+        $skipped[] = 'eGFR slope: merania pokrývajú menej ako 3 mesiace';
     }
 
     if ($input['related_diagnoses'] !== '') {

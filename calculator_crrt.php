@@ -81,7 +81,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 'prescribed' => $prescribedDose,
                 'delivered' => $deliveredDose,
             ] = calculatorCrrtEffluentDose((float) $dialysate, (float) $replacement, (float) $netUf, (float) $weight, (float) $downtime);
-            $suggestedEffluent = (float) $targetDose * (float) $weight;
+            // Cieľ je dodaná dávka (KDIGO 2012, 5.8.1): predpis navýšime o očakávaný výpadok.
+            $suggestedEffluent = (float) $targetDose * (float) $weight / (1.0 - (float) $downtime / 100.0);
 
             $doseClass = crrtDoseClass($deliveredDose);
             $doseLabel = crrtDoseLabel($deliveredDose);
@@ -222,7 +223,7 @@ if (isLoggedIn()) {
                     dávky nemajú dokázaný prínos a zvyšujú stratu antibiotík, fosfátu a nutrientov.
                 </div>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorec: efluentová dávka CRRT</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ Q_{ef} = Q_{dial} + Q_{subst} + Q_{UF} \]</div>
@@ -258,7 +259,6 @@ if (isLoggedIn()) {
 
                 <form method="POST" action="calculator_crrt.php">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generateCsrfToken()) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -294,6 +294,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>
@@ -331,7 +332,7 @@ if (isLoggedIn()) {
                         </p>
                         <p class="calc-result-detail"><strong>Návrh prietoku pre cieľ <?= htmlspecialchars(number_format((float)$calculated["target_dose"], 1, ",", " ")) ?> mL/kg/h:</strong>
                             efluent ≈ <?= htmlspecialchars(number_format((float)$calculated["suggested_effluent"], 0, ",", " ")) ?> mL/h
-                            (cieľ KDIGO dodanej dávky: 20 až 25 mL/kg/h).
+                            <?php if ((float)$calculated["downtime_pct"] > 0): ?>(predpis navýšený o výpadok <?= htmlspecialchars(number_format((float)$calculated["downtime_pct"], 0, ",", " ")) ?> %, aby sa cieľ skutočne dodal; <?php else: ?>(<?php endif; ?>cieľ KDIGO dodanej dávky: 20 až 25 mL/kg/h).
                         </p>
                         <div class="form-actions no-print">
                             <button type="button" class="btn-primary js-print">Vytlačiť výpočet</button>

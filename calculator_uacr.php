@@ -62,7 +62,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             if ($cr_mmol_l > 0) {
                 $uacr_mg_mmol = calculatorUacrMgMmol($alb_mg_l, $cr_mmol_l);
                 $uacr_mg_g = calculatorUacrMgG($alb_mg_l, $cr_mmol_l);
-                $category = calculatorUacrACategory($uacr_mg_mmol);
+                // KDIGO prahy sú v každej jednotke samostatné (3/30 mg/mmol, 30/300 mg/g),
+                // nie presné prepočty; kategorizujeme v jednotke zodpovedajúcej zadanému kreatinínu.
+                $category = $form["u_cr_unit"] === "mg_dl"
+                    ? calculatorUacrACategory($uacr_mg_g, 'mg_g')
+                    : calculatorUacrACategory($uacr_mg_mmol);
 
                 $calculated = [
                     "mg_mmol" => round($uacr_mg_mmol, 2),
@@ -163,7 +167,7 @@ if (isLoggedIn()) {
             <div class="auth-container auth-container--wide">
                 <h2>UACR (Urine Albumin-to-Creatinine Ratio) a KDIGO A-štádium</h2>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorce: UACR a KDIGO A-štádium</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \text{UACR} = \frac{\text{Alb}_{\text{moč}}}{\text{Cr}_{\text{moč}}} \]</div>
@@ -193,7 +197,6 @@ if (isLoggedIn()) {
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(
                         generateCsrfToken(),
                     ) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -245,6 +248,7 @@ if (isLoggedIn()) {
                             </div>
                         </div>
                     </div>
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>
@@ -265,7 +269,7 @@ if (isLoggedIn()) {
                         <p><?= htmlspecialchars($calculated["desc"]) ?></p>
                         <div class="form-actions no-print calc-formula-mt24">
                             <button type="button" class="btn-primary js-print">Vytlačiť výpočet</button>
-                            <a href="calculator_history.php?calc=uacr" class="btn-secondary">História UACR</a>
+                            <a href="calculator_history.php?calc=uacr_kdigo" class="btn-secondary">História UACR</a>
                         </div>
                     </div>
                 <?php endif; ?>

@@ -237,7 +237,7 @@ if (isLoggedIn()) {
                     laboratórnych hodnôt v čase: TLS je dynamický proces, kontroluj opakovane.
                 </div>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Kritériá: Cairo-Bishop (každá odchýlka = 1 bod)</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-vars">
@@ -277,7 +277,6 @@ if (isLoggedIn()) {
 
                 <form method="POST" action="calculator_tls.php">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generateCsrfToken()) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Laboratórne kritériá</h3>
@@ -324,6 +323,7 @@ if (isLoggedIn()) {
                         </fieldset>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>

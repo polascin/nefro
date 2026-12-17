@@ -184,7 +184,7 @@ if (isLoggedIn()) {
                 <h2>Mayo ADPKD klasifikácia</h2>
                 <p class="auth-subtitle">Zaradenie pacienta s autozomálne dominantnou polycystickou chorobou obličiek (ADPKD) do tried 1A až 1E podľa Mayo klasifikácie (Irazabal 2015) na základe HtTKV a veku.</p>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorec: Mayo ADPKD klasifikácia (Irazabal 2015)</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \text{HtTKV} = \frac{\text{TKV [mL]}}{\text{výška [m]}} \]</div>
@@ -279,7 +279,7 @@ if (isLoggedIn()) {
                     <?php endforeach; ?>
                     <div class="form-actions no-print">
                         <button type="button" class="btn-primary js-print">Vytlačiť výpočet</button>
-                        <a href="calculator_history.php?calc=adpkd_mayo" class="btn-secondary">História ADPKD</a>
+                        <a href="calculator_history.php?calc=adpkd" class="btn-secondary">História ADPKD</a>
                     </div>
                 </div>
                 <?php
@@ -289,7 +289,6 @@ if (isLoggedIn()) {
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(
                         generateCsrfToken(),
                     ) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -335,6 +334,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" class="btn-primary" id="adpkd_submit">Klasifikovať</button>
                         <a href="calculator_adpkd.php" class="btn-secondary">Vymazať formulár</a>

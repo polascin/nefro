@@ -40,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         calculatorValidateExaminationDate($form["examination_date"], $errors);
         // Auto-doplniť vek z dát. narodenia / rodného čísla, ak pole ostalo prázdne
         if ($form["age_years"] === "") {
-            $derived = calculatorAgeFromPatient($patient);
+            $derived = calculatorAgeFromPatient($patient, $form["examination_date"]);
             if ($derived !== null) {
                 $form["age_years"] = (string) $derived;
             }
@@ -251,7 +251,7 @@ if (isLoggedIn()) {
                     je spravidla presnejší než kreatinín alebo cystatín C samostatne.
                 </div>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorec: CKD-EPI 2021 (kreatinín a cystatín C)</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \begin{aligned} \text{eGFR} = 135 &\times \min(S_{cr}/\kappa, 1)^{\alpha} \times \max(S_{cr}/\kappa, 1)^{-0.544} \\ &\times \min(S_{cys}/0.8, 1)^{-0.323} \times \max(S_{cys}/0.8, 1)^{-0.778} \\ &\times 0.9961^{\text{Vek}} \times [0.963 \text{ ak žena}] \end{aligned} \]</div>
@@ -292,7 +292,6 @@ if (isLoggedIn()) {
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(
                         generateCsrfToken(),
                     ) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -350,6 +349,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>

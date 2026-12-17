@@ -6,6 +6,7 @@ require_once __DIR__ . '/db_config.php';
 require_once __DIR__ . '/calculators_common.php';
 
 $errors = [];
+$inputNotes = [];
 $messages = [];
 $calculated = null;
 $savedResults = [];
@@ -43,7 +44,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $na = calculatorParsePositiveFloat($form["s_na"]);
         $cl = calculatorParsePositiveFloat($form["s_cl"]);
         $hco3 = calculatorParsePositiveFloat($form["s_hco3"]);
-        $alb = calculatorParsePositiveFloat($form["albumin"]);
+        $alb = trim($form["albumin"]) === "" ? 40.0 : calculatorAlbuminGLFromInput($form["albumin"], $errors, $inputNotes);
         $pco2Raw = trim($form["pco2"]);
         $pco2 = $pco2Raw === "" ? null : calculatorParsePositiveFloat($form["pco2"]);
 
@@ -55,9 +56,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
         if ($hco3 === null) {
             $errors[] = "Zadajte platnú hodnotu HCO3.";
-        }
-        if ($alb === null) {
-            $alb = 40.0;
         }
         if ($pco2Raw !== "" && $pco2 === null) {
             $errors[] = "Zadajte platnú hodnotu pCO₂ (mmHg), alebo pole nechajte prázdne.";
@@ -196,7 +194,7 @@ if (isLoggedIn()) {
                 <h2>Aniónová medzera, Delta-Delta pomer a respiračná kompenzácia</h2>
                 <p class="auth-subtitle">Základný nástroj na diagnostiku zmiešaných porúch acidobázickej rovnováhy.</p>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorce a vysvetlivky</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \text{AG} = \text{Na} - (\text{Cl} + \text{HCO}_3) \]</div>
@@ -221,6 +219,10 @@ if (isLoggedIn()) {
                     </div>
                 </details>
 
+                <?php foreach ($inputNotes as $inputNote): ?>
+                    <div class="alert alert-info" role="status"><p><?= htmlspecialchars($inputNote) ?></p></div>
+                <?php endforeach; ?>
+
                 <?php foreach ($messages as $message): ?>
                     <div class="alert alert-success" role="status"><p><?= htmlspecialchars(
                         $message,
@@ -239,7 +241,6 @@ if (isLoggedIn()) {
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(
                         generateCsrfToken(),
                     ) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -266,6 +267,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>
@@ -322,7 +324,7 @@ if (isLoggedIn()) {
                         <?php endif; ?>
                         <div class="form-actions no-print calc-formula-mt24">
                             <button type="button" class="btn-primary js-print">Vytlačiť výpočet</button>
-                            <a href="calculator_history.php?calc=anion_gap" class="btn-secondary">História Anión. medzera</a>
+                            <a href="calculator_history.php?calc=acidbase_ag" class="btn-secondary">História Anión. medzera</a>
                         </div>
                     </div>
                 <?php endif; ?>

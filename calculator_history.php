@@ -17,44 +17,89 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_SESSION['calculator_history_
     unset($_SESSION['calculator_history_flash']);
 }
 
+// Kľúče = calculator_key, pod ktorým kalkulačky ukladajú výsledok (calculatorSaveResult).
 const CALC_LABELS = [
-    'egfr_ckd_epi_2021'   => 'eGFR (CKD-EPI 2021)',
+    'egfr_ckd_epi_2021'        => 'eGFR (CKD-EPI 2021)',
     'egfr_ckd_epi_cr_cys_2021' => 'eGFR (CKD-EPI kr-cys 2021)',
-    'egfr_ekfc'           => 'eGFR (EKFC)',
-    'kdigo_risk'          => 'KDIGO G/A riziko',
-    'kfre'                => 'KFRE – Kidney Failure Risk',
-    'ckd_pc_grams_2022'   => 'CKD-PC (Grams 2022)',
-    'prevent_aha_2024'    => 'PREVENT (AHA 2024)',
-    'igan_risk'           => 'IgAN riziko',
-    'adpkd_mayo'          => 'Mayo ADPKD',
-    'aki_fenafeurea'      => 'AKI – FENa/FEUrea',
-    'cockcroft_gault'     => 'Cockcroft-Gault',
-    'corrected_calcium'   => 'Korigovaný vápnik',
-    'sodium_disorders'    => 'Poruchy sodíka',
-    'anion_gap'           => 'Aniónová medzera',
-    'egfr_slope'          => 'eGFR Slope',
-    'ktv_urr'             => 'Kt/V a URR',
-    'uacr'                => 'UACR',
+    'egfr_ekfc'                => 'eGFR (EKFC)',
+    'egfr_slope'               => 'Sklon eGFR',
+    'cg_crcl'                  => 'Cockcroft-Gault',
+    'crcl_24h_measured'        => 'Klírens kreatinínu (24 h zber)',
+    'uacr_kdigo'               => 'UACR',
+    'kdigo_ga_risk'            => 'KDIGO G/A riziko',
+    'kfre_4v_tangri'           => 'KFRE (Tangri)',
+    'ckdpc_grams_2022'         => 'CKD-PC (Grams 2022)',
+    'ckm_stage'                => 'Štádium CKM',
+    'prevent_aha_2024'         => 'PREVENT (AHA 2024)',
+    'igan'                     => 'IgAN riziko',
+    'adpkd'                    => 'Mayo ADPKD',
+    'aki_fena_feurea'          => 'AKI: FENa/FEurea',
+    'ca_corrected'             => 'Korigovaný vápnik',
+    'na_water_disorders'       => 'Poruchy sodíka a vody',
+    'free_water_clearance'     => 'Klírens voľnej vody',
+    'acidbase_ag'              => 'Acidobázická rovnováha',
+    'hd_ktv'                   => 'Kt/V a URR',
+    'npcr_pna'                 => 'nPCR',
+    'access_recirc'            => 'Recirkulácia v cievnom prístupe',
+    'crrt_dose'                => 'Dávka CRRT',
+    'furst_ratio'              => 'Furstov pomer',
+    'tls_cairo'                => 'TLS (Cairo-Bishop)',
+    'gupta_cisplatin'          => 'Gupta CP-AKI',
+    'mehran_ci_aki'            => 'Mehranovo skóre',
+    'kdri_kdpi'                => 'KDRI/KDPI',
+    'mgrs_class'               => 'MGRS',
+    'mgus_risk'                => 'Riziko MGUS (Mayo)',
+    'plasmic_score'            => 'PLASMIC skóre',
 ];
 
 const CALC_URLS = [
-    'egfr_ckd_epi_2021'   => 'calculator_egfr.php',
+    'egfr_ckd_epi_2021'        => 'calculator_egfr.php',
     'egfr_ckd_epi_cr_cys_2021' => 'calculator_egfr_cys.php',
-    'egfr_ekfc'           => 'calculator_ekfc.php',
-    'kdigo_risk'          => 'calculator_kdigo_risk.php',
-    'kfre'                => 'calculator_kfre.php',
-    'ckd_pc_grams_2022'   => 'calculator_ckdpc.php',
-    'prevent_aha_2024'    => 'calculator_prevent.php',
-    'igan_risk'           => 'calculator_igan.php',
-    'adpkd_mayo'          => 'calculator_adpkd.php',
-    'aki_fenafeurea'      => 'calculator_aki.php',
-    'cockcroft_gault'     => 'calculator_cg.php',
-    'corrected_calcium'   => 'calculator_ca.php',
-    'sodium_disorders'    => 'calculator_na.php',
-    'anion_gap'           => 'calculator_acidbase.php',
-    'egfr_slope'          => 'calculator_egfr_slope.php',
-    'ktv_urr'             => 'calculator_ktv.php',
-    'uacr'                => 'calculator_uacr.php',
+    'egfr_ekfc'                => 'calculator_ekfc.php',
+    'egfr_slope'               => 'calculator_egfr_slope.php',
+    'cg_crcl'                  => 'calculator_cg.php',
+    'crcl_24h_measured'        => 'calculator_crcl_24h.php',
+    'uacr_kdigo'               => 'calculator_uacr.php',
+    'kdigo_ga_risk'            => 'calculator_kdigo_risk.php',
+    'kfre_4v_tangri'           => 'calculator_kfre.php',
+    'ckdpc_grams_2022'         => 'calculator_ckdpc.php',
+    'ckm_stage'                => 'calculator_ckm.php',
+    'prevent_aha_2024'         => 'calculator_prevent.php',
+    'igan'                     => 'calculator_igan.php',
+    'adpkd'                    => 'calculator_adpkd.php',
+    'aki_fena_feurea'          => 'calculator_aki.php',
+    'ca_corrected'             => 'calculator_ca.php',
+    'na_water_disorders'       => 'calculator_na.php',
+    'free_water_clearance'     => 'calculator_free_water.php',
+    'acidbase_ag'              => 'calculator_acidbase.php',
+    'hd_ktv'                   => 'calculator_ktv.php',
+    'npcr_pna'                 => 'calculator_npcr.php',
+    'access_recirc'            => 'calculator_recirculation.php',
+    'crrt_dose'                => 'calculator_crrt.php',
+    'furst_ratio'              => 'calculator_furst.php',
+    'tls_cairo'                => 'calculator_tls.php',
+    'gupta_cisplatin'          => 'calculator_gupta.php',
+    'mehran_ci_aki'            => 'calculator_mehran.php',
+    'kdri_kdpi'                => 'calculator_kdpi.php',
+    'mgrs_class'               => 'calculator_mgrs.php',
+    'mgus_risk'                => 'calculator_mgus.php',
+    'plasmic_score'            => 'calculator_plasmic.php',
+];
+
+// Staršie kľúče z odkazov ?calc=…, ktoré sa nezhodovali s uloženým calculator_key.
+const CALC_KEY_ALIASES = [
+    'cockcroft_gault'      => 'cg_crcl',
+    'corrected_calcium'    => 'ca_corrected',
+    'sodium_disorders'     => 'na_water_disorders',
+    'anion_gap'            => 'acidbase_ag',
+    'ktv_urr'              => 'hd_ktv',
+    'uacr'                 => 'uacr_kdigo',
+    'kdigo_risk'           => 'kdigo_ga_risk',
+    'kfre'                 => 'kfre_4v_tangri',
+    'ckd_pc_grams_2022'    => 'ckdpc_grams_2022',
+    'igan_risk'            => 'igan',
+    'adpkd_mayo'           => 'adpkd',
+    'aki_fenafeurea'       => 'aki_fena_feurea',
 ];
 
 /**
@@ -139,6 +184,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $historyAction !== '') {
 $allResults  = [];
 $grouped     = [];   // [ patientKey => [ 'heading'=>string, 'rows'=>[], 'egfrTrend'=>[] ] ]
 $filterKey   = requestScalarString($_GET, 'calc', '');
+$filterKey   = CALC_KEY_ALIASES[$filterKey] ?? $filterKey;
 $filterPat   = requestScalarString($_GET, 'patient', '');
 $compareIds  = array_filter(array_map('intval', explode(',', requestScalarString($_GET, 'compare', ''))));
 $compareRows = [];
@@ -257,7 +303,7 @@ $totalCount = array_sum(array_column($statsByCalc, 'count'));
       <h3>Porovnanie vybraných výsledkov</h3>
       <div class="calc-compare-grid">
         <?php foreach ($compareRows as $cr):
-          $rp = $cr['result_payload']; $inp = $cr['input_payload']; $key = $cr['calculator_key'] ?? '';
+          $rp = $cr['result_payload']; $inp = $cr['input_payload']; $calcType = $cr['calculator_key'] ?? '';
         ?>
         <div class="calc-compare-card">
           <div class="calc-compare-card__header">
@@ -266,16 +312,16 @@ $totalCount = array_sum(array_column($statsByCalc, 'count'));
           </div>
           <div class="calc-compare-card__patient"><?= htmlspecialchars(calculatorBuildPatientDisplay($cr)) ?></div>
           <div class="calc-compare-card__result">
-            <?php if ($key === 'egfr_ckd_epi_2021'):
+            <?php if ($calcType === 'egfr_ckd_epi_2021'):
               $cat = $rp['g_category'] ?? '';
               echo '<div class="calc-result-badge ' . egfrRiskClass($cat) . '">';
               echo htmlspecialchars(number_format((float)($rp['egfr']??0),1,',',' ')) . ' ml/min';
               echo '<span>' . htmlspecialchars($cat) . '</span></div>';
-            elseif ($key === 'kfre'):
+            elseif ($calcType === 'kfre_4v_tangri'):
               $r5 = (float)($rp['risk_5yr']??0);
               echo '<div class="calc-result-badge ' . kfreRiskClass($r5) . '">5r: '
                  . htmlspecialchars(number_format($r5,1,',',' ')) . '%</div>';
-            elseif ($key === 'prevent_aha_2024'):
+            elseif ($calcType === 'prevent_aha_2024'):
               $a10 = (float)($rp['ascvd_10yr']??0);
               $aCls = $a10 < 3 ? 'risk-low' : ($a10 < 5 ? 'risk-moderate' : ($a10 < 10 ? 'risk-high' : 'risk-very-high'));
               echo '<div class="calc-result-badge ' . $aCls . '">ASCVD 10r: '
@@ -394,32 +440,32 @@ $totalCount = array_sum(array_column($statsByCalc, 'count'));
           <tbody>
           <?php foreach ($patRows as $row):
             $rp     = $row['result_payload'];
-            $key    = $row['calculator_key'];
-            $url    = CALC_URLS[$key] ?? null;
+            $calcType    = $row['calculator_key'];
+            $url    = CALC_URLS[$calcType] ?? null;
             $riskCls = '';
             $resultText = '';
-            if ($key === 'egfr_ckd_epi_2021') {
+            if ($calcType === 'egfr_ckd_epi_2021') {
                 $egfr = (float)($rp['egfr'] ?? 0); $cat = (string)($rp['g_category'] ?? '');
                 $resultText = number_format($egfr,1,',',' ') . ' ml/min (' . $cat . ')';
                 $riskCls = egfrRiskClass($cat);
-            } elseif ($key === 'kfre') {
+            } elseif ($calcType === 'kfre_4v_tangri') {
                 $r5 = (float)($rp['risk_5yr'] ?? 0);
                 $resultText = '5r: ' . number_format($r5,1,',',' ') . '%';
                 $riskCls = kfreRiskClass($r5);
-            } elseif ($key === 'ckd_pc_grams_2022') {
+            } elseif ($calcType === 'ckdpc_grams_2022') {
                 $r3 = (float)($rp['risk_3yr'] ?? 0);
                 $resultText = '3r: ' . number_format($r3,1,',',' ') . '%';
                 $riskCls = $r3 < 5 ? 'risk-low' : ($r3 < 15 ? 'risk-moderate' : 'risk-high');
-            } elseif ($key === 'prevent_aha_2024') {
+            } elseif ($calcType === 'prevent_aha_2024') {
                 $a10 = (float)($rp['ascvd_10yr'] ?? 0);
                 $resultText = 'ASCVD 10r: ' . number_format($a10,1,',',' ') . '%';
                 $riskCls = $a10 < 3 ? 'risk-low' : ($a10 < 5 ? 'risk-moderate' : ($a10 < 10 ? 'risk-high' : 'risk-very-high'));
-            } elseif ($key === 'cockcroft_gault') {
+            } elseif ($calcType === 'cg_crcl') {
                 $resultText = number_format((float)($rp['crcl'] ?? 0),1,',',' ') . ' ml/min';
-            } elseif ($key === 'uacr') {
-                $resultText = number_format((float)($rp['uacr_mg_g'] ?? 0),1,',',' ') . ' mg/g';
-            } elseif ($key === 'kdigo_risk') {
-                $resultText = (string)($rp['risk_label'] ?? $rp['combined_risk'] ?? '—');
+            } elseif ($calcType === 'uacr_kdigo') {
+                $resultText = number_format((float)($rp['mg_g'] ?? $rp['uacr_mg_g'] ?? 0),1,',',' ') . ' mg/g';
+            } elseif ($calcType === 'kdigo_ga_risk') {
+                $resultText = trim((string)($rp['g_category'] ?? '') . (string)($rp['a_category'] ?? '') . ': ' . (string)($rp['risk'] ?? '—'));
             } else {
                 foreach ($rp as $ck => $cv) {
                     if (is_numeric($cv)) { $resultText = htmlspecialchars($ck) . ': ' . number_format((float)$cv,2,',',' '); break; }
@@ -434,7 +480,7 @@ $totalCount = array_sum(array_column($statsByCalc, 'count'));
                 <small class="d-block saved-meta">ulo.: <?= htmlspecialchars(formatUserDateTime((string) ($row['created_at'] ?? ''), 'd.m.Y H:i')) ?></small>
               <?php endif; ?>
             </td>
-            <td><?= htmlspecialchars($row['calculator_label'] ?? CALC_LABELS[$key] ?? $key) ?></td>
+            <td><?= htmlspecialchars($row['calculator_label'] ?? CALC_LABELS[$calcType] ?? $calcType) ?></td>
             <td><?php if ($riskCls): ?>
                 <span class="calc-result-badge <?= htmlspecialchars($riskCls) ?>"><?= htmlspecialchars($resultText) ?></span>
               <?php else: ?>

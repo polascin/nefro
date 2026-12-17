@@ -43,8 +43,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $urineVolume = calculatorParsePositiveFloat($form["urine_volume_ml"]);
         if ($urineVolume === null) {
             $errors[] = "Objem moču musí byť kladné číslo (mL).";
-        } elseif ($urineVolume < 100.0 || $urineVolume > 15000.0) {
-            $errors[] = "Objem moču mimo očakávaného rozsahu (100 až 15 000 mL).";
+        } elseif ($urineVolume < 10.0 || $urineVolume > 15000.0) {
+            $errors[] = "Objem moču mimo očakávaného rozsahu (10 až 15 000 mL).";
         }
 
         $collectionHours = calculatorParsePositiveFloat($form["collection_hours"]);
@@ -64,8 +64,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             if ($pOsm === null || $uOsm === null) {
                 $errors[] = "Pre klasický klírens zadajte osmolalitu plazmy aj moču.";
             } else {
-                if ($pOsm < 250.0 || $pOsm > 350.0) {
-                    $errors[] = "Osmolalita plazmy mimo rozsahu (250 až 350 mosm/kg).";
+                if ($pOsm < 200.0 || $pOsm > 400.0) {
+                    $errors[] = "Osmolalita plazmy mimo rozsahu (200 až 400 mosm/kg).";
                 }
                 if ($uOsm < 30.0 || $uOsm > 1400.0) {
                     $errors[] = "Osmolalita moču mimo rozsahu (30 až 1400 mosm/kg).";
@@ -85,8 +85,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             if ($pNa === null || $uNa === null || $uK === null) {
                 $errors[] = "Pre elektrolytový klírens zadajte plazmatický Na, močový Na aj močový K.";
             } else {
-                if ($pNa < 110.0 || $pNa > 175.0) {
-                    $errors[] = "Plazmatický sodík mimo rozsahu (110 až 175 mmol/l).";
+                if ($pNa < 95.0 || $pNa > 185.0) {
+                    $errors[] = "Plazmatický sodík mimo rozsahu (95 až 185 mmol/l).";
                 }
                 if ($uNa < 1.0 || $uNa > 300.0) {
                     $errors[] = "Močový sodík mimo rozsahu (1 až 300 mmol/l).";
@@ -255,7 +255,7 @@ if (isLoggedIn()) {
                     EFWC <strong>&lt; 0</strong> = retencia voľnej vody (sodík má tendenciu klesať, napr. SIADH).
                 </div>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorce: klírens voľnej vody</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ V = \frac{V_{moč}}{t}, \quad C_{osm} = \frac{U_{osm} \times V}{P_{osm}}, \quad C_{H_2O} = V - C_{osm} \]</div>
@@ -284,7 +284,6 @@ if (isLoggedIn()) {
 
                 <form method="POST" action="calculator_free_water.php">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generateCsrfToken()) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Zber moču</h3>
@@ -336,6 +335,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>

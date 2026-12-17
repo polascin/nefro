@@ -256,7 +256,7 @@ if (isLoggedIn()) {
                     zberu moču</em>; neúplný zber meraný klírens podhodnotí.
                 </div>
 
-                <details open class="calc-formula-box">
+                <details class="calc-formula-box">
                     <summary>Vzorec: meraný klírens kreatinínu</summary>
                     <div class="calc-formula-content">
                         <div class="calc-formula-line">\[ \text{CrCl} \,[\text{mL/min}] = \frac{U_{cr} \times V_{moč}}{P_{cr} \times t} \]</div>
@@ -297,7 +297,6 @@ if (isLoggedIn()) {
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(
                         generateCsrfToken(),
                     ) ?>">
-                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
 
                     <div class="form-section">
                         <h3>Povinné vstupy na výpočet</h3>
@@ -348,6 +347,7 @@ if (isLoggedIn()) {
                         </div>
                     </div>
 
+                    <?php include __DIR__ . '/calculator_patient_fields.php'; ?>
                     <div class="form-actions">
                         <button type="submit" name="action" value="calculate" class="btn-primary">Vypočítať</button>
                         <button type="submit" name="action" value="save" class="btn-secondary">Vypočítať a uložiť</button>

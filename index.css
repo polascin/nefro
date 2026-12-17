@@ -3422,6 +3422,63 @@ input:disabled + .slider:before {
     min-width: 0;
 }
 
+/* Voliteľná identifikácia pacienta v kalkulačkách: zbalená pod klinickými vstupmi */
+.calc-patient-section {
+    padding-bottom: 0;
+    margin-bottom: 1.5rem;
+}
+
+.calc-patient-section > summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.6rem 0;
+    font-weight: 600;
+    color: var(--primary-color);
+    user-select: none;
+}
+
+.calc-patient-section > summary::-webkit-details-marker {
+    display: none;
+}
+
+.calc-patient-section > summary::before {
+    content: "▶";
+    font-size: 0.65rem;
+    transition: transform 0.15s;
+    display: inline-block;
+}
+
+.calc-patient-section[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+.calc-patient-section__hint {
+    font-weight: 400;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.calc-patient-section[open] > .form-grid {
+    padding: 0.5rem 0 1.5rem;
+}
+
+.calculator-result-block {
+    scroll-margin-top: 1rem;
+}
+
+.calculator-result-block:focus {
+    outline: none;
+}
+
+.calculator-result-block:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
 .calc-formula-line {
     --formula-scale: 1;
     font-size: 1.05rem;

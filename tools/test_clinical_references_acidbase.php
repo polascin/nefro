@@ -63,7 +63,7 @@ acidbaseRefApprox(
 // ─── Hyperchloremická (normálna AG) acidóza ───
 // Na 140, Cl 120, HCO₃ 16 → AG 4; Δ = (4 − 12) / 8 = −1,0 → < 0,4
 $nagma = calculatorAnionGapAnalysis(140.0, 120.0, 16.0, 40.0);
-acidbaseRefTest($nagma['ag'] === 4.0 && $nagma['delta_ratio'] === -1.0, 'NAGMA: AG 4, Δ −1,0.');
+acidbaseRefTest($nagma['ag'] === 4.0 && $nagma['delta_ratio'] === null, 'NAGMA: AG 4, Δ/Δ sa pri nezvýšenej AG nehodnotí.');
 acidbaseRefTest(
     str_starts_with($nagma['interpretation'], 'Hyperchloremická'),
     'Interpretácia NAGMA.',
@@ -99,10 +99,17 @@ acidbaseRefTest(
 $near = calculatorAnionGapAnalysis(140.0, 104.0, 24.4, 40.0);
 acidbaseRefTest($near['delta_ratio'] === null, 'Pri |ΔHCO₃| ≤ 0,5 nie je Δ/Δ.');
 acidbaseRefTest(
-    str_contains($near['interpretation'], 'príliš blízko nule'),
-    'Hláška pri nulovom ΔHCO₃.',
+    str_contains($near['interpretation'], 'nehodnotí'),
+    'HCO₃ 24,4 pri AG 11,6: Δ/Δ sa nehodnotí.',
 );
+$tiny = calculatorAnionGapAnalysis(140.0, 102.0, 23.6, 40.0);
+acidbaseRefTest($tiny['delta_ratio'] === null && str_contains($tiny['interpretation'], 'príliš blízko nule'), 'Zvýšená AG, ΔHCO₃ 0,4: príliš blízko nule.');
 $edge = calculatorAnionGapAnalysis(140.0, 104.0, 23.4, 40.0);
+// Metabolická alkalóza (HCO₃ 32) ani normálna AG nesmú dostať Δ/Δ interpretáciu acidózy.
+$alkNoDelta = calculatorAnionGapAnalysis(140.0, 95.0, 32.0, 40.0);
+acidbaseRefTest($alkNoDelta['delta_ratio'] === null && !str_contains($alkNoDelta['interpretation'], 'Hyperchloremická'), 'Pri HCO₃ ≥ 24 sa Δ/Δ nehodnotí.');
+$normal = calculatorAnionGapAnalysis(140.0, 106.0, 23.0, 40.0);
+acidbaseRefTest($normal['delta_ratio'] === null && str_contains($normal['interpretation'], 'nehodnotí'), 'Pri AG 11 (nezvýšená) sa Δ/Δ nehodnotí.');
 acidbaseRefTest($edge['delta_ratio'] !== null, 'Pri |ΔHCO₃| > 0,5 sa Δ/Δ počíta.');
 
 // ─── Wintersova kompenzácia (PMID 6016545) ───

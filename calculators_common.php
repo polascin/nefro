@@ -268,12 +268,22 @@ function calculatorValidateExaminationDate(string $date, array &$errors): void
  * Odvodí vek pacienta z dátumu narodenia alebo rodného čísla.
  * Preferuje dátum narodenia; fallback na rodné číslo.
  *
+ * Vek sa počíta k dátumu vyšetrenia (ak je platný), inak k dnešku: pri spätnom
+ * zadaní výsledku by vek k dnešku nadhodnotil vek a skreslil eGFR či riziko.
+ *
  * @param array<string, string> $patient  Výstup calculatorPatientDataFromRequest()
+ * @param string|null $referenceDate  Dátum vyšetrenia Y-m-d
  * @return int|null  Vek v rokoch, alebo null ak sa nedá odvodiť
  */
-function calculatorAgeFromPatient(array $patient): ?int
+function calculatorAgeFromPatient(array $patient, ?string $referenceDate = null): ?int
 {
     $today = new \DateTime('today');
+    if ($referenceDate !== null && $referenceDate !== '') {
+        $ref = \DateTime::createFromFormat('!Y-m-d', $referenceDate);
+        if ($ref && $ref->format('Y-m-d') === $referenceDate && $ref <= $today) {
+            $today = $ref;
+        }
+    }
 
     if ($patient['birth_date'] !== '') {
         $dt = \DateTime::createFromFormat('Y-m-d', $patient['birth_date']);
@@ -553,7 +563,7 @@ function tlsRiskLabel(bool $ctls, bool $ltls): string
 }
 
 // Absolútne prahy Cairo–Bishop (SI jednotky).
-const TLS_URIC_ACID = 476.0;   // µmol/L (8 mg/dL)
+const TLS_URIC_ACID = 475.8;   // µmol/L (8 mg/dL · 59,48 = 475,84)
 const TLS_POTASSIUM = 6.0;     // mmol/L
 const TLS_PHOS_ADULT = 1.45;   // mmol/L (4,5 mg/dL) — dospelí
 const TLS_PHOS_CHILD = 2.1;    // mmol/L (6,5 mg/dL) — deti
@@ -1402,6 +1412,60 @@ function calculatorCorrectedCalcium(float $calciumMmolL, float $albuminGL): floa
     return $calciumMmolL + 0.02 * (40.0 - $albuminGL);
 }
 
+/**
+ * Albumín zadaný v g/L. Hodnota pod 10 je v g/L klinicky nemožná a takmer vždy
+ * ide o g/dL (napr. 3,5), preto ju prepočíta ×10 a pridá upozornenie.
+ * Mimo 10 až 60 g/L (po prepočte) vráti null a doplní chybu.
+ *
+ * @param list<string> $errors
+ * @param list<string> $notes
+ */
+function calculatorAlbuminGLFromInput(string $raw, array &$errors, array &$notes, string $label = 'S-albumín'): ?float
+{
+    $value = calculatorParsePositiveFloat($raw);
+    if ($value === null) {
+        $errors[] = 'Zadajte platnú hodnotu: ' . $label . ' (g/L).';
+        return null;
+    }
+    if ($value < 10.0) {
+        $notes[] = $label . ' ' . number_format($value, 1, ',', '') . ' sme vyhodnotili ako g/dL a prepočítali na '
+            . number_format($value * 10.0, 0, ',', '') . ' g/L.';
+        $value *= 10.0;
+    }
+    if ($value < 10.0 || $value > 60.0) {
+        $errors[] = $label . ' je mimo zmysluplného rozsahu 10 až 60 g/L.';
+        return null;
+    }
+    return $value;
+}
+
+/**
+ * Celkový vápnik zadaný v mmol/L. Hodnoty 5 až 20 zodpovedajú mg/dL (napr. 8,8),
+ * prepočíta ich ×0,2495 a pridá upozornenie. Mimo 0,5 až 5 mmol/L vráti null.
+ *
+ * @param list<string> $errors
+ * @param list<string> $notes
+ */
+function calculatorCalciumMmolLFromInput(string $raw, array &$errors, array &$notes): ?float
+{
+    $value = calculatorParsePositiveFloat($raw);
+    if ($value === null) {
+        $errors[] = 'Zadajte platnú hodnotu celkového vápnika (mmol/L).';
+        return null;
+    }
+    if ($value >= 5.0 && $value <= 20.0) {
+        $converted = $value * 0.2495;
+        $notes[] = 'Vápnik ' . number_format($value, 1, ',', '') . ' sme vyhodnotili ako mg/dL a prepočítali na '
+            . number_format($converted, 2, ',', '') . ' mmol/L.';
+        $value = $converted;
+    }
+    if ($value < 0.5 || $value > 5.0) {
+        $errors[] = 'Celkový vápnik je mimo zmysluplného rozsahu 0,5 až 5 mmol/L.';
+        return null;
+    }
+    return $value;
+}
+
 /** Referenčná AG (mmol/L) pre ΔAG vo výpočte Δ/Δ pomeru. */
 const ACIDBASE_NORMAL_AG = 12.0;
 /** Referenčný HCO₃ (mmol/L) pre ΔHCO₃. */
@@ -1412,6 +1476,8 @@ const ACIDBASE_NORMAL_ALBUMIN_GL = 40.0;
 const ACIDBASE_ALBUMIN_CORR_PER_GL = 0.25;
 /** Minimálna |ΔHCO₃| pre spoľahlivý Δ/Δ pomer. */
 const ACIDBASE_DELTA_HCO3_MIN = 0.5;
+/** HCO₃ (mmol/L), pod ktorým sa pri nezvýšenej AG hlási hyperchloremická acidóza. */
+const ACIDBASE_NAGMA_HCO3_MAX = 22.0;
 
 /**
  * Aniónová medzera, korekcia na albumín a Δ/Δ pomer.
@@ -1447,7 +1513,15 @@ function calculatorAnionGapAnalysis(
     $deltaRatio = null;
     $interpretation = '';
 
-    if (abs($deltaHco3) > ACIDBASE_DELTA_HCO3_MIN) {
+    // Δ/Δ pomer je definovaný len pri metabolickej acidóze so zvýšenou AG
+    // (Rastegar 2007); mimo nej by pásma dávali zavádzajúce závery.
+    if ($deltaGap <= 0.0) {
+        $interpretation = $hco3 < ACIDBASE_NAGMA_HCO3_MAX
+            ? 'Hyperchloremická (normálna AG) metabolická acidóza; Δ/Δ pomer sa pri nezvýšenej AG nehodnotí.'
+            : 'AG nie je zvýšená; Δ/Δ pomer sa nehodnotí.';
+    } elseif ($deltaHco3 <= 0.0) {
+        $interpretation = 'Zvýšená AG bez poklesu HCO₃ (HCO₃ ≥ 24 mmol/L): možná high-AG acidóza so súbežnou metabolickou alkalózou; Δ/Δ pomer sa nehodnotí.';
+    } elseif ($deltaHco3 > ACIDBASE_DELTA_HCO3_MIN) {
         $deltaRatio = $deltaGap / $deltaHco3;
         $interpretation = calculatorAnionGapDeltaInterpretation($deltaRatio);
     } else {
@@ -1711,7 +1785,8 @@ function calculatorAdrogueMadias(float $infusateNa, float $infusateK, float $ser
  */
 function calculatorSodiumGlucoseCorrection(float $serumNa, float $glucoseMgDl, float $coefficient): float
 {
-    return $serumNa + $coefficient * ($glucoseMgDl - 100.0) / 100.0;
+    // Korekcia sa týka len hyperglykémie; pri glykémii ≤ 100 mg/dL sa S-Na nemení.
+    return $serumNa + $coefficient * max(0.0, $glucoseMgDl - 100.0) / 100.0;
 }
 
 /** mg/dL → µmol/L. */
@@ -2113,8 +2188,12 @@ function calculatorUacrMgG(float $albuminMgL, float $creatinineMmolL): float
  *
  * @return array{stage: string, desc: string}
  */
-function calculatorUacrACategory(float $uacrMgMmol): array
+function calculatorUacrACategory(float $uacrMgMmol, string $unit = 'mg_mmol'): array
 {
+    if ($unit === 'mg_g') {
+        // Prahy KDIGO v mg/g (30/300) prevedené na ekvivalent porovnania s pásmami nižšie.
+        $uacrMgMmol = $uacrMgMmol < 30.0 ? 0.0 : ($uacrMgMmol <= 300.0 ? 3.0 : 31.0);
+    }
     if ($uacrMgMmol < 3.0) {
         return [
             'stage' => 'A1',
