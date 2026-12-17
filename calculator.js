@@ -426,11 +426,33 @@ document.addEventListener('DOMContentLoaded', function () {
     // Po výpočte presuň pohľad na výsledok, aby ho používateľ nemusel hľadať pod formulárom.
     var calcResult = document.querySelector('.calculator-result-block');
     if (calcResult && !document.querySelector('.alert-error')) {
+        // Upozornenia o prepočte vstupu (napr. g/dL → g/L) patria k výsledku, nie nad formulár.
+        var resultHeading = calcResult.querySelector('h3');
+        document.querySelectorAll('.calc-input-note').forEach(function (note) {
+            if (resultHeading) {
+                resultHeading.insertAdjacentElement('afterend', note);
+            } else {
+                calcResult.insertBefore(note, calcResult.firstChild);
+            }
+        });
+
+        // Výška lepkavej navigácie, ktorá by inak výsledok prekryla.
+        var stickyOffset = 0;
+        document.querySelectorAll('nav, header').forEach(function (bar) {
+            var pos = window.getComputedStyle(bar).position;
+            if (pos === 'sticky' || pos === 'fixed') {
+                stickyOffset = Math.max(stickyOffset, bar.getBoundingClientRect().height);
+            }
+        });
+
         var rect = calcResult.getBoundingClientRect();
-        if (rect.top > window.innerHeight * 0.6 || rect.top < 0) {
+        if (rect.top > window.innerHeight * 0.6 || rect.top < stickyOffset) {
             if (!calcResult.hasAttribute('tabindex')) calcResult.setAttribute('tabindex', '-1');
             var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            calcResult.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+            window.scrollTo({
+                top: Math.max(0, window.pageYOffset + rect.top - stickyOffset - 16),
+                behavior: reduceMotion ? 'auto' : 'smooth'
+            });
             try { calcResult.focus({ preventScroll: true }); } catch (e) { calcResult.focus(); }
         }
     }

@@ -167,7 +167,7 @@ if (isLoggedIn()) {
                 </details>
 
                 <?php foreach ($inputNotes as $inputNote): ?>
-                    <div class="alert alert-info" role="status"><p><?= htmlspecialchars($inputNote) ?></p></div>
+                    <div class="alert alert-info calc-input-note" role="status"><p><?= htmlspecialchars($inputNote) ?></p></div>
                 <?php endforeach; ?>
 
                 <?php foreach ($messages as $message): ?>
