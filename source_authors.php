@@ -1094,5 +1094,9 @@ function getSourceArticleAuthors(): array {
         'avakopan-minimalne-kortikoidy-anca-vaskulitida' => ['Azm Ul Hussain', 'Catherine King', 'Jed Ashman', 'Joseph Sturman', 'Helen De Takats', 'Nadya Wall', 'Charlotte Talbot', 'Adam Cunningham', 'Paul Moss', 'Kashif Eqbal', 'Lisha McClelland', 'Anjali Crawshaw', 'Benjamin Rhodes', 'Julie Wessels', 'Lorraine Harper', 'Dimitrios Chanouzas'],
         // Kidney Int Rep 2026, doi 10.1016/j.ekir.2026.107132, PMID 43022100; autori overení v PubMed 2026-12-10.
         'iga-nefropatia-dlhodobe-riziko-zlyhania-obliciek-kanada' => ['Sinead Stoneman', 'Jialin Han', 'Jonathan Barratt', 'Richard Lafayette', 'Mohammad Atiquzzaman', 'Fei Tan Liu', 'Maziar Riazy', 'Sean J Barbour'],
+        // J Vasc Access 2026, doi 10.1177/11297298261512584, PMID 43199805; autori overení v PubMed a Crossref 2026-12-18.
+        'vasq-externa-opora-distalna-radiocefalicka-fistula' => ['Gaspar Mestres', 'Daniel Gil-Sala', 'Victoria Gamé', 'Xavier Yugueros', 'Valentin Lozano', 'Eduard Casajuana', 'Carla L. Blanco Amil', 'Néstor Fontseré'],
+        // Transplantation 2026, doi 10.1097/TP.0000000000005989, PMID 43204763; autori overení v PubMed a Crossref 2026-12-18.
+        'hypotermicka-strojova-perfuzia-holandsko-dcd-dbd' => ['Alexander F. M. Schaapherder', 'Wieneke M. Michels', 'Ian P. J. Alwayn', 'Jan H. N. Lindeman'],
     ];
 }
