@@ -1099,5 +1099,9 @@ function getSourceArticleAuthors(): array {
         'vasq-externa-opora-distalna-radiocefalicka-fistula' => ['Gaspar Mestres', 'Daniel Gil-Sala', 'Victoria Gamé', 'Xavier Yugueros', 'Valentin Lozano', 'Eduard Casajuana', 'Carla L. Blanco Amil', 'Néstor Fontseré'],
         // Transplantation 2026, doi 10.1097/TP.0000000000005989, PMID 43204763; autori overení v PubMed a Crossref 2026-12-18.
         'hypotermicka-strojova-perfuzia-holandsko-dcd-dbd' => ['Alexander F. M. Schaapherder', 'Wieneke M. Michels', 'Ian P. J. Alwayn', 'Jan H. N. Lindeman'],
+        // Nephrol Dial Transplant 2026, doi 10.1093/ndt/gfag285, PMID 43210252; autori overení v PubMed a Crossref 2026-12-18.
+        'transplantacia-oblicky-prijemcovia-nad-70-rokov-mortalita' => ['Anna Buxeda', 'Jordi Comas', 'Ignacio Cidraque', 'Almudena Juez', 'Betty Chamoun', 'Carla Burballa', 'Edoardo Melilli', 'Francesc Moreso', 'Fritz Diekmann', 'Anna Vila', 'Carme Facundo', 'Emma Arcos', 'Jaume Tort', 'Marta Crespo', 'Dolores Redondo-Pachón', 'María José Pérez-Sáez'],
+        // J Nephrol 2026, doi 10.1093/joneph/aajag310, PMID 43209170; autori overení v PubMed a Crossref 2026-12-18.
+        'diabeticka-choroba-obliciek-bez-makroalbuminurie-metaanalyza' => ['Xiaoyan Zhu', 'Yu Ma', 'Liuye Quan', 'Wei Dai', 'Qinghua Zhang', 'Qiongdan Hu', 'Yan Zeng'],
     ];
 }
