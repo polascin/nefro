@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Auto-doplniť vek z dát. narodenia / RČ, ak pole ostalo prázdne
         if ($form['age_years'] === '') {
-            $derived = calculatorAgeFromPatient($patient);
+            $derived = calculatorAgeFromPatient($patient, $form['examination_date']);
             if ($derived !== null) {
                 $form['age_years'] = (string) $derived;
             }
