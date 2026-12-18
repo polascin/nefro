@@ -1107,5 +1107,7 @@ function getSourceArticleAuthors(): array {
         'hemoperfuzia-mco-membrana-kardiovaskularne-prihody' => ['Ji Ma', 'Fawen Cao'],
         // Nephrol Dial Transplant 2026, doi 10.1093/ndt/gfag279, PMID 43183103; autori overení v PubMed a Crossref 2026-12-18.
         'mikroplasty-polysulfon-krv-hemodialyza-pilotna-studia' => ['Ru-Yu Tan', 'Xiao-Xi Zhang', 'Shan Zhou', 'Li-Li Huang', 'Qin-Ying She', 'Min-Hong Liu', 'Li-Juan Li', 'Yun-Ci Ma', 'Chao Zhang', 'Xiao-Ying Zhu', 'Yi-Wen Zhong', 'Hui-Xin Bi'],
+        // Research Square 2026 (preprint), doi 10.21203/rs.3.rs-10940239/v1; autori overení v Crossref a PDF 2026-12-18.
+        'heparin-bolus-kontinualne-priprava-okruhu-hemodialyza-preprint' => ['Amene Rastegarpour', 'Fateme Monjazebi', 'Fariba Borhani', 'Malihe Nasiri', 'Vahid Zamanzadeh'],
     ];
 }
