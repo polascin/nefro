@@ -1103,5 +1103,9 @@ function getSourceArticleAuthors(): array {
         'transplantacia-oblicky-prijemcovia-nad-70-rokov-mortalita' => ['Anna Buxeda', 'Jordi Comas', 'Ignacio Cidraque', 'Almudena Juez', 'Betty Chamoun', 'Carla Burballa', 'Edoardo Melilli', 'Francesc Moreso', 'Fritz Diekmann', 'Anna Vila', 'Carme Facundo', 'Emma Arcos', 'Jaume Tort', 'Marta Crespo', 'Dolores Redondo-Pachón', 'María José Pérez-Sáez'],
         // J Nephrol 2026, doi 10.1093/joneph/aajag310, PMID 43209170; autori overení v PubMed a Crossref 2026-12-18.
         'diabeticka-choroba-obliciek-bez-makroalbuminurie-metaanalyza' => ['Xiaoyan Zhu', 'Yu Ma', 'Liuye Quan', 'Wei Dai', 'Qinghua Zhang', 'Qiongdan Hu', 'Yan Zeng'],
+        // J Nephrol 2026, doi 10.1093/joneph/aajag314, PMID 43209180; autori overení v PubMed a Crossref 2026-12-18.
+        'hemoperfuzia-mco-membrana-kardiovaskularne-prihody' => ['Ji Ma', 'Fawen Cao'],
+        // Nephrol Dial Transplant 2026, doi 10.1093/ndt/gfag279, PMID 43183103; autori overení v PubMed a Crossref 2026-12-18.
+        'mikroplasty-polysulfon-krv-hemodialyza-pilotna-studia' => ['Ru-Yu Tan', 'Xiao-Xi Zhang', 'Shan Zhou', 'Li-Li Huang', 'Qin-Ying She', 'Min-Hong Liu', 'Li-Juan Li', 'Yun-Ci Ma', 'Chao Zhang', 'Xiao-Ying Zhu', 'Yi-Wen Zhong', 'Hui-Xin Bi'],
     ];
 }
