@@ -73,4 +73,40 @@ $caPage = (string) file_get_contents($root . '/calculator_ca.php');
 trendCaRefTest(str_contains($caPage, 'calculatorCorrectedCalcium('), 'calculator_ca.php musí volať calculatorCorrectedCalcium.');
 trendCaRefTest(!str_contains($caPage, '0.02 * (40'), 'calculator_ca.php nesmie mať vlastnú kópiu vzorca.');
 
+// Jednotky vstupu: g/dL a mg/dL sa prepočítajú len mimo pásma, ktoré je v SI ešte vierohodné.
+$albErrors = [];
+$albNotes = [];
+trendCaRefApprox(8.0, calculatorAlbuminGLFromInput('8', $albErrors, $albNotes), 1e-9, 'Albumín 8 g/L');
+trendCaRefTest($albErrors === [] && $albNotes === [], 'Albumín 8 g/L sa neprepočítava a nezamieta.');
+$albErrors = [];
+$albNotes = [];
+trendCaRefApprox(35.0, calculatorAlbuminGLFromInput('3,5', $albErrors, $albNotes), 1e-9, 'Albumín 3,5 g/dL');
+trendCaRefTest($albErrors === [] && count($albNotes) === 1, 'Albumín 3,5 g/dL má upozornenie o prepočte.');
+$albErrors = [];
+$albNotes = [];
+trendCaRefTest(calculatorAlbuminGLFromInput('70', $albErrors, $albNotes) === null && $albErrors !== [], 'Albumín 70 g/L je mimo rozsahu.');
+
+$caErrors = [];
+$caNotes = [];
+trendCaRefApprox(5.2, calculatorCalciumMmolLFromInput('5,2', $caErrors, $caNotes), 1e-9, 'Vápnik 5,2 mmol/L');
+trendCaRefTest($caErrors === [] && $caNotes === [], 'Vápnik 5,2 mmol/L sa neukazuje ako hypokalciémia.');
+$caErrors = [];
+$caNotes = [];
+trendCaRefApprox(calciumMgDlToMmolL(10.0), calculatorCalciumMmolLFromInput('10', $caErrors, $caNotes), 1e-9, 'Vápnik 10 mg/dL');
+trendCaRefTest($caErrors === [] && count($caNotes) === 1, 'Vápnik 10 mg/dL má upozornenie o prepočte.');
+$caErrors = [];
+$caNotes = [];
+trendCaRefTest(calculatorCalciumMmolLFromInput('25', $caErrors, $caNotes) === null && $caNotes === [] && $caErrors !== [], 'Vápnik 25 je mimo rozsahu bez tichého prepočtu.');
+
+$birth = (new DateTimeImmutable('today'))->modify('-40 years')->format('Y-m-d');
+$exam = (new DateTimeImmutable('today'))->modify('-10 years')->format('Y-m-d');
+$patient = ['birth_date' => $birth, 'birth_number' => ''];
+trendCaRefTest(calculatorAgeFromPatient($patient) === 40, 'Vek k dnešku je 40 rokov.');
+trendCaRefTest(calculatorAgeFromPatient($patient, $exam) === 30, 'Vek k dátumu vyšetrenia spred 10 rokov je 30 rokov.');
+$preventPage = (string) file_get_contents($root . '/calculator_prevent.php');
+trendCaRefTest(
+    str_contains($preventPage, "calculatorAgeFromPatient(\$patient, \$form['examination_date'])"),
+    'PREVENT počíta doplnený vek k dátumu vyšetrenia.',
+);
+
 echo "Clinical references (sklon eGFR, korigovaný vápnik): $checks PASS\n";

@@ -202,7 +202,7 @@ function validateBirthNumber(string $raw): array {
 
     // Overenie dátumu
     $dateStr = sprintf('%04d-%02d-%02d', $year, $mmReal, $dd);
-    $dt = DateTime::createFromFormat('Y-m-d', $dateStr);
+    $dt = DateTime::createFromFormat('!Y-m-d', $dateStr);
     if (!$dt || $dt->format('Y-m-d') !== $dateStr) {
         return ["Rodné číslo obsahuje neplatný dátum ($dateStr)."];
     }
@@ -286,7 +286,9 @@ function calculatorAgeFromPatient(array $patient, ?string $referenceDate = null)
     }
 
     if ($patient['birth_date'] !== '') {
-        $dt = \DateTime::createFromFormat('Y-m-d', $patient['birth_date']);
+        // Vykričník vynuluje čas. Bez neho sa doplní aktuálny čas a v deň narodenín
+        // vyjde vek o rok nižší, lebo referenčný dátum je polnoc.
+        $dt = \DateTime::createFromFormat('!Y-m-d', $patient['birth_date']);
         if ($dt && $dt->format('Y-m-d') === $patient['birth_date']) {
             $diff = $today->diff($dt);
             return ($diff->invert === 1) ? (int) $diff->y : null;
@@ -319,7 +321,7 @@ function calculatorAgeFromPatient(array $patient, ?string $referenceDate = null)
             ? 1900 + $yy
             : ((2000 + $yy <= $currentYear) ? 2000 + $yy : 1900 + $yy);
         $dateStr = sprintf('%04d-%02d-%02d', $year, $mm, $dd);
-        $dt = \DateTime::createFromFormat('Y-m-d', $dateStr);
+        $dt = \DateTime::createFromFormat('!Y-m-d', $dateStr);
         if (!$dt || $dt->format('Y-m-d') !== $dateStr) {
             return null;
         }
@@ -1350,9 +1352,10 @@ function calculatorCorrectedCalcium(float $calciumMmolL, float $albuminGL): floa
 }
 
 /**
- * Albumín zadaný v g/L. Hodnota pod 10 je v g/L klinicky nemožná a takmer vždy
- * ide o g/dL (napr. 3,5), preto ju prepočíta ×10 a pridá upozornenie.
- * Mimo 10 až 60 g/L (po prepočte) vráti null a doplní chybu.
+ * Albumín zadaný v g/L. Hodnota pod 6 je v označenej jednotke takmer vždy zápis
+ * v g/dL (bežné 3,5 až 5,5), preto ju prepočíta ×10 a pridá upozornenie.
+ * Od 6 g/L sa berie doslovne: ťažká hypoalbuminémia (napr. 8 g/L) sa nesmie
+ * prepočítať na 80 g/L a zamietnuť. Mimo 6 až 60 g/L vráti null a doplní chybu.
  *
  * @param list<string> $errors
  * @param list<string> $notes
@@ -1364,21 +1367,28 @@ function calculatorAlbuminGLFromInput(string $raw, array &$errors, array &$notes
         $errors[] = 'Zadajte platnú hodnotu: ' . $label . ' (g/L).';
         return null;
     }
-    if ($value < 10.0) {
+    if ($value < 6.0) {
+        $converted = massConcGdlToGl($value);
+        if ($converted < 6.0 || $converted > 60.0) {
+            $errors[] = $label . ' je mimo zmysluplného rozsahu 6 až 60 g/L.';
+            return null;
+        }
         $notes[] = $label . ' ' . number_format($value, 1, ',', '') . ' sme vyhodnotili ako g/dL a prepočítali na '
-            . number_format($value * 10.0, 0, ',', '') . ' g/L.';
-        $value *= 10.0;
-    }
-    if ($value < 10.0 || $value > 60.0) {
-        $errors[] = $label . ' je mimo zmysluplného rozsahu 10 až 60 g/L.';
+            . number_format($converted, 0, ',', '') . ' g/L.';
+        $value = $converted;
+    } elseif ($value > 60.0) {
+        $errors[] = $label . ' je mimo zmysluplného rozsahu 6 až 60 g/L.';
         return null;
     }
     return $value;
 }
 
 /**
- * Celkový vápnik zadaný v mmol/L. Hodnoty 5 až 20 zodpovedajú mg/dL (napr. 8,8),
- * prepočíta ich ×0,2495 a pridá upozornenie. Mimo 0,5 až 5 mmol/L vráti null.
+ * Celkový vápnik zadaný v mmol/L. Hodnota nad 6 mmol/L sa v tejto kalkulačke
+ * neberie ako celkový vápnik v označenej jednotke; pásmo nad 6 až 20 je typický
+ * zápis v mg/dL (napr. 8,8) a prepočíta sa. Hodnoty 0,5 až 6 mmol/L ostávajú
+ * bez prepočtu, aby sa ťažká hyperkalciémia neukázala ako hypokalciémia.
+ * Mimo výsledného rozsahu 0,5 až 6 mmol/L vráti null.
  *
  * @param list<string> $errors
  * @param list<string> $notes
@@ -1390,14 +1400,17 @@ function calculatorCalciumMmolLFromInput(string $raw, array &$errors, array &$no
         $errors[] = 'Zadajte platnú hodnotu celkového vápnika (mmol/L).';
         return null;
     }
-    if ($value >= 5.0 && $value <= 20.0) {
-        $converted = $value * 0.2495;
+    if ($value > 6.0 && $value <= 20.0) {
+        $converted = calciumMgDlToMmolL($value);
+        if ($converted < 0.5 || $converted > 6.0) {
+            $errors[] = 'Celkový vápnik je mimo zmysluplného rozsahu 0,5 až 6 mmol/L.';
+            return null;
+        }
         $notes[] = 'Vápnik ' . number_format($value, 1, ',', '') . ' sme vyhodnotili ako mg/dL a prepočítali na '
             . number_format($converted, 2, ',', '') . ' mmol/L.';
         $value = $converted;
-    }
-    if ($value < 0.5 || $value > 5.0) {
-        $errors[] = 'Celkový vápnik je mimo zmysluplného rozsahu 0,5 až 5 mmol/L.';
+    } elseif ($value < 0.5 || $value > 6.0) {
+        $errors[] = 'Celkový vápnik je mimo zmysluplného rozsahu 0,5 až 6 mmol/L.';
         return null;
     }
     return $value;
