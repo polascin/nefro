@@ -55,6 +55,13 @@ if (!function_exists('siteChangelogEntries')) {
     {
         return [
             [
+                'date' => '2026-12-18 02:37',
+                'category' => 'calculators',
+                'title' => 'Vápnik a albumín: prepočet jednotiek nezmení závažnú odchýlku',
+                'description' => 'Korigovaný vápnik a acidobázická kalkulačka prepočítajú mg/dL alebo g/dL len mimo vierohodného pásma SI, takže vápnik 5,2 mmol/L ostane hyperkalciémiou a albumín 8 g/L sa nezamietne. Doplnený vek v PREVENT sa počíta k dátumu vyšetrenia a v deň narodenín sa už nezníži o rok.',
+                'url' => '/calculator_ca.php',
+            ],
+            [
                 'date' => '2026-12-17 19:55',
                 'category' => 'calculators',
                 'title' => 'IgAN Prediction Tool: výpočet dočasne stiahnutý',
