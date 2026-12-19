@@ -10,7 +10,7 @@ $slug = 'farmakologicka-liecba-obezity-pokrocile-ckd-dialyza';
 $title = 'Farmakologická liečba obezity pri pokročilej CKD a pri dialýze: indikácie a bezpečnosť';
 $excerpt = 'Prehľad európskych súhrnov charakteristických vlastností liekov na reguláciu hmotnosti pri pokročilej CKD a pri dialýze. Rozlišuje neodporúčané použitie, kontraindikáciu a obmedzené klinické údaje.';
 $content = <<<'HTML'
-<p><strong>Oprava z 19. decembra 2026:</strong> Pôvodný text naznačoval opatrné nasadenie liraglutidu alebo nižšie dávkovanie semaglutidu na liečbu obezity pri dialýze. Tieto odporúčania sme odstránili a spresnili informácie podľa európskych súhrnov charakteristických vlastností liekov (SPC). Upravili sme aj hodnotenie bezpečnosti orlistatu.</p>
+<p><strong>Oprava z 19. decembra 2026:</strong> Pôvodný text naznačoval opatrné nasadenie liraglutidu alebo nižšie dávkovanie semaglutidu na liečbu obezity pri dialýze. Tieto odporúčania sme odstránili a spresnili informácie podľa európskych súhrnov charakteristických vlastností liekov (SPC). Spresnili sme aj kontraindikáciu fixnej kombinácie naltrexón/bupropión a obmedzenia údajov o orlistate.</p>
 
 <figure><a href="img/farmakologicka-liecba-obezity-pokrocile-ckd-dialyza.webp" rel="noopener noreferrer" target="_blank"><img src="img/farmakologicka-liecba-obezity-pokrocile-ckd-dialyza.webp" alt="Injekčné pero pri dialyzačnom filtri a odmeraný prúd svetla prechádzajúci k oslabenej obličke" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Ilustračná scéna: injekčné pero a dialyzačný filter.</figcaption></figure>
 
@@ -39,7 +39,7 @@ $content = <<<'HTML'
 <li>Pri úvahách o znižovaní hmotnosti hodnotiť aj výživový stav, svalovú hmotu, zmeny objemu tekutín a toleranciu liečby. Pokles hmotnosti sám osebe nehovorí, či pacient stráca tuk, svaly alebo tekutinu.</li>
 </ul>
 <hr>
-<p><em><strong>Východiskový článok:</strong> Pooja Budhiraja, Babak J. Orandi. American Journal of Kidney Diseases (2026). <a href="https://www.ajkd.org/article/S0272-6386(26)00825-5/fulltext">Publikácia</a>. Regulačné informácie v tejto oprave vychádzajú z európskych SPC pre jednotlivé lieky, uvedených pri príslušných tvrdeniach.</em></p>
+<p><em><strong>Východiskový článok:</strong> Pooja Budhiraja, Babak J. Orandi. Obesity Management in End-Stage Kidney Disease: Pathways to Improve Kidney Transplant Access. Am J Kidney Dis. 2026;88(1):154–165. <a href="https://doi.org/10.1053/j.ajkd.2025.11.019">DOI</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/41905619/">PubMed</a>. Regulačné informácie v tejto oprave vychádzajú z európskych SPC pre jednotlivé lieky, uvedených pri príslušných tvrdeniach.</em></p>
 HTML;
 
 if (in_array('--check-content', $argv, true)) {
