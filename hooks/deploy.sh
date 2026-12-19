@@ -142,8 +142,9 @@ setup_sftp() {
 		SFTP_HOST=${NEFRO_SFTP_HOST:-"shell.r1.websupport.sk"}
 		SFTP_USER=${NEFRO_SFTP_USER:-"uid58858"}
 		SFTP_TARGET="${SFTP_USER}@${SFTP_HOST}"
-		SFTP_OPTIONS+=(-P "${NEFRO_SFTP_PORT:-26650}")
-		SSH_OPTIONS+=(-p "${NEFRO_SFTP_PORT:-26650}")
+		SFTP_OPTIONS+=(-P "${NEFRO_SFTP_PORT:-26650}" -4)
+		SSH_OPTIONS+=(-p "${NEFRO_SFTP_PORT:-26650}" -4)
+		# WebSupport AAAA spojenie nadviaže, ale výmena bannera často vyprší.
 		SFTP_KEY=${NEFRO_SFTP_KEY:-"$HOME/.ssh/nefro_deploy"}
 		if [[ ! -f $SFTP_KEY ]]; then
 			# Pri --remote-commit musí na stdout ísť výlučne SHA, inak by volajúci
@@ -165,6 +166,28 @@ setup_sftp() {
 	fi
 }
 
+# WebSupport SFTP občas spojenie hneď zatvorí (exit 255, text Connection closed).
+# Opakuje sa iba tento prípad. Úspešný put pri opakovaní prepíše tie isté súbory.
+sftp_batch() {
+	local batch=$1
+	local attempt output rc
+	for attempt in 1 2 3 4; do
+		if output=$("$SFTP_BIN" "${SFTP_OPTIONS[@]}" -b "$batch" "$SFTP_TARGET" 2>&1); then
+			printf '%s' "$output"
+			return 0
+		fi
+		rc=$?
+		if ((attempt < 4)) && [[ $output == *'Connection closed'* ]]; then
+			echo "[deploy] SFTP spojenie sa zatvorilo, pokus ${attempt}/4." >&2
+			sleep "$attempt"
+			continue
+		fi
+		printf '%s\n' "$output" >&2
+		return "$rc"
+	done
+	return 1
+}
+
 # Vypíše DEPLOY_COMMIT z produkčného deploy_info.php a skončí. Pri neúspechu
 # končí nenulovo, aby si volajúci mohol zvoliť vlastný fallback.
 if ((REMOTE_COMMIT_ONLY)); then
@@ -181,7 +204,7 @@ if ((REMOTE_COMMIT_ONLY)); then
 			"$(sftp_local_path "$RC_INFO")"
 		printf 'quit\n'
 	} >"$RC_BATCH"
-	if ! "$SFTP_BIN" "${SFTP_OPTIONS[@]}" -b "$RC_BATCH" "$SFTP_TARGET" >/dev/null 2>&1; then
+	if ! sftp_batch "$RC_BATCH" >/dev/null; then
 		echo "[deploy] Nepodarilo sa načítať vzdialený deploy_info.php." >&2
 		exit 1
 	fi
@@ -385,11 +408,7 @@ printf 'put "%s" "%s"\n' "$local_info" "$remote_info" >>"$BATCH_FILE"
 printf 'quit\n' >>"$BATCH_FILE"
 
 echo "[deploy] Uploading cez SSH profil $SFTP_TARGET..."
-SFTP_OUTPUT=$(
-	"$SFTP_BIN" "${SFTP_OPTIONS[@]}" \
-		-b "$BATCH_FILE" \
-		"$SFTP_TARGET" 2>&1
-)
+SFTP_OUTPUT=$(sftp_batch "$BATCH_FILE")
 RC=$?
 
 while IFS= read -r line; do
