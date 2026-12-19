@@ -6,9 +6,14 @@ if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
 }
-$slug = 'farmakologicka-liecba-obezity-pokrocile-ckd-dialyza';
-$title = 'Farmakologická liečba obezity pri pokročilej CKD a pri dialýze: indikácie a bezpečnosť';
-$excerpt = 'Prehľad európskych súhrnov charakteristických vlastností liekov na reguláciu hmotnosti pri pokročilej CKD a pri dialýze. Rozlišuje neodporúčané použitie, kontraindikáciu a obmedzené klinické údaje.';
+$metadata = [
+    'slug' => 'farmakologicka-liecba-obezity-pokrocile-ckd-dialyza',
+    'title' => 'Farmakologická liečba obezity pri pokročilej CKD a pri dialýze: indikácie a bezpečnosť',
+    'excerpt' => 'Prehľad európskych súhrnov charakteristických vlastností liekov na reguláciu hmotnosti pri pokročilej CKD a pri dialýze. Rozlišuje neodporúčané použitie, kontraindikáciu a obmedzené klinické údaje.',
+];
+$slug = $metadata['slug'];
+$title = $metadata['title'];
+$excerpt = $metadata['excerpt'];
 $content = <<<'HTML'
 <p><strong>Oprava z 19. decembra 2026:</strong> Pôvodný text naznačoval opatrné nasadenie liraglutidu alebo nižšie dávkovanie semaglutidu na liečbu obezity pri dialýze. Tieto odporúčania sme odstránili a spresnili informácie podľa európskych súhrnov charakteristických vlastností liekov (SPC). Spresnili sme aj kontraindikáciu fixnej kombinácie naltrexón/bupropión a obmedzenia údajov o orlistate.</p>
 
@@ -42,11 +47,16 @@ $content = <<<'HTML'
 <p><em><strong>Východiskový článok:</strong> Pooja Budhiraja, Babak J. Orandi. Obesity Management in End-Stage Kidney Disease: Pathways to Improve Kidney Transplant Access. Am J Kidney Dis. 2026;88(1):154–165. <a href="https://doi.org/10.1053/j.ajkd.2025.11.019">DOI</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/41905619/">PubMed</a>. Regulačné informácie v tejto oprave vychádzajú z európskych SPC pre jednotlivé lieky, uvedených pri príslušných tvrdeniach.</em></p>
 HTML;
 
-if (in_array('--check-content', $argv, true)) {
+if (in_array('--check-content', $argv ?? [], true)) {
     echo $content, PHP_EOL;
     exit;
 }
 require_once __DIR__ . '/db_config.php';
+/** @var PDO|null $pdo */
+if (!($pdo ?? null) instanceof PDO) {
+    fwrite(STDERR, "Pripojenie k databáze nie je dostupné.\n");
+    exit(1);
+}
 require_once __DIR__ . '/pdf_generator.php';
 
 $select = $pdo->prepare('SELECT * FROM articles WHERE slug = :slug AND is_published = 1');
