@@ -277,6 +277,10 @@ ServerSignature Off
 <Files "article_illustration.php">
     Require all denied
 </Files>
+<Files "add_farmakologicka-liecba-obezity-pokrocile-ckd-dialyza_article.php">
+    Require all denied
+</Files>
+
 <Files "add_zakaleny-roztok-pri-domacej-peritonealnej-dialyze_article.php">
     Require all denied
 </Files>
