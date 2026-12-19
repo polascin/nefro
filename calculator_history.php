@@ -326,6 +326,8 @@ $totalCount = array_sum(array_column($statsByCalc, 'count'));
               $aCls = $a10 < 3 ? 'risk-low' : ($a10 < 5 ? 'risk-moderate' : ($a10 < 10 ? 'risk-high' : 'risk-very-high'));
               echo '<div class="calc-result-badge ' . $aCls . '">ASCVD 10r: '
                  . htmlspecialchars(number_format($a10,1,',',' ')) . '%</div>';
+            elseif ($calcType === 'igan'):
+              echo htmlspecialchars('neoverený model, nepoužívať');
             else:
               foreach ($rp as $ck => $cv) {
                   if (is_numeric($cv)) {

@@ -55,6 +55,13 @@ if (!function_exists('siteChangelogEntries')) {
     {
         return [
             [
+                'date' => '2026-12-19 12:10',
+                'category' => 'calculators',
+                'title' => 'IgAN: stiahnuté číslo sa nezobrazí ani pri tlači uloženého výsledku',
+                'description' => 'Uložené výsledky stiahnutého IgAN modelu ostávajú v histórii, ale tlač aj porovnanie už nevypíšu neoverené percento rizika. Namiesto čísla je upozornenie a odkaz na oficiálny nástroj.',
+                'url' => '/calculator_history.php',
+            ],
+            [
                 'date' => '2026-12-18 02:37',
                 'category' => 'calculators',
                 'title' => 'Vápnik a albumín: prepočet jednotiek nezmení závažnú odchýlku',
