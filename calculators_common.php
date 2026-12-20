@@ -2480,7 +2480,10 @@ function calculatorFetchSavedResultById(PDO $pdo, int $resultId, int $userId): ?
 
 const CALCULATOR_COMPARE_LIMIT = 10;
 
-/** @return list<int> */
+/**
+ * @param array<string, mixed> $query
+ * @return list<int>
+ */
 function calculatorComparisonIds(array $query): array
 {
     $ids = [];
