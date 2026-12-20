@@ -2478,6 +2478,29 @@ function calculatorFetchSavedResultById(PDO $pdo, int $resultId, int $userId): ?
     return $row;
 }
 
+const CALCULATOR_COMPARE_LIMIT = 10;
+
+/**
+ * @param array<string, mixed> $query
+ * @return list<int>
+ */
+function calculatorComparisonIds(array $query): array
+{
+    $ids = [];
+    foreach (requestStringList($query, 'compare') as $value) {
+        foreach (explode(',', $value) as $token) {
+            $id = filter_var(trim($token), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            if ($id !== false) {
+                $ids[$id] = $id;
+                if (count($ids) > CALCULATOR_COMPARE_LIMIT) {
+                    throw new LengthException('Naraz možno porovnať najviac ' . CALCULATOR_COMPARE_LIMIT . ' výsledkov.');
+                }
+            }
+        }
+    }
+    return array_values($ids);
+}
+
 function calculatorDeleteSavedResult(PDO $pdo, int $resultId, int $userId): bool
 {
     $stmt = $pdo->prepare('DELETE FROM calculator_results WHERE id = :id AND user_id = :user_id');

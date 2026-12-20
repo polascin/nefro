@@ -186,7 +186,12 @@ $grouped     = [];   // [ patientKey => [ 'heading'=>string, 'rows'=>[], 'egfrTr
 $filterKey   = requestScalarString($_GET, 'calc', '');
 $filterKey   = CALC_KEY_ALIASES[$filterKey] ?? $filterKey;
 $filterPat   = requestScalarString($_GET, 'patient', '');
-$compareIds  = array_filter(array_map('intval', explode(',', requestScalarString($_GET, 'compare', ''))));
+try {
+    $compareIds = calculatorComparisonIds($_GET);
+} catch (LengthException $e) {
+    $compareIds = [];
+    $errors[] = $e->getMessage();
+}
 $compareRows = [];
 
 if (isLoggedIn()) {
@@ -326,10 +331,12 @@ $totalCount = array_sum(array_column($statsByCalc, 'count'));
               $aCls = $a10 < 3 ? 'risk-low' : ($a10 < 5 ? 'risk-moderate' : ($a10 < 10 ? 'risk-high' : 'risk-very-high'));
               echo '<div class="calc-result-badge ' . $aCls . '">ASCVD 10r: '
                  . htmlspecialchars(number_format($a10,1,',',' ')) . '%</div>';
+            elseif ($calcType === 'igan'):
+              echo htmlspecialchars('neoverený model, nepoužívať');
             else:
               foreach ($rp as $ck => $cv) {
                   if (is_numeric($cv)) {
-                      echo '<span>' . htmlspecialchars($ck) . ': ' . htmlspecialchars(number_format((float)$cv,2,',',' ')) . '</span>';
+                      echo '<span>' . htmlspecialchars((string) $ck) . ': ' . htmlspecialchars(number_format((float)$cv,2,',',' ')) . '</span>';
                       break;
                   }
               }
@@ -337,8 +344,8 @@ $totalCount = array_sum(array_column($statsByCalc, 'count'));
           </div>
           <?php foreach ($inp as $ik => $iv): ?>
             <div class="calc-compare-card__row">
-              <span class="calc-compare-card__key"><?= htmlspecialchars($ik) ?></span>
-              <span class="calc-compare-card__val"><?= htmlspecialchars((string)$iv) ?></span>
+              <span class="calc-compare-card__key"><?= htmlspecialchars((string) $ik) ?></span>
+              <span class="calc-compare-card__val"><?= htmlspecialchars(is_array($iv) ? (string) json_encode($iv, JSON_UNESCAPED_UNICODE) : (string) $iv) ?></span>
             </div>
           <?php endforeach; ?>
         </div>
@@ -360,7 +367,7 @@ $totalCount = array_sum(array_column($statsByCalc, 'count'));
       <?php if ($filterPat): ?><input type="hidden" name="patient" value="<?= htmlspecialchars($filterPat) ?>"><?php endif; ?>
 
       <div class="calc-history-toolbar-global">
-        <button type="submit" name="compare" id="compare-btn" class="btn-secondary d-none">Porovnať vybrané</button>
+        <button type="submit" id="compare-btn" class="btn-secondary">Porovnať vybrané</button>
       </div>
 
       <?php $patIdx = 0; foreach ($grouped as $pkey => $pg):
@@ -471,7 +478,7 @@ $totalCount = array_sum(array_column($statsByCalc, 'count'));
                 $resultText = trim((string)($rp['g_category'] ?? '') . (string)($rp['a_category'] ?? '') . ': ' . (string)($rp['risk'] ?? '—'));
             } else {
                 foreach ($rp as $ck => $cv) {
-                    if (is_numeric($cv)) { $resultText = htmlspecialchars($ck) . ': ' . number_format((float)$cv,2,',',' '); break; }
+                    if (is_numeric($cv)) { $resultText = (string) $ck . ': ' . number_format((float)$cv,2,',',' '); break; }
                 }
             }
           ?>
@@ -515,10 +522,11 @@ $totalCount = array_sum(array_column($statsByCalc, 'count'));
         var btn    = document.getElementById('compare-btn');
         var form   = document.getElementById('compare-form');
         if (!checks.length || !btn || !form) return;
+        btn.hidden = true;
         checks.forEach(function(cb) {
           cb.addEventListener('change', function() {
             var sel = document.querySelectorAll('.compare-check:checked');
-            btn.style.display = sel.length >= 2 ? '' : 'none';
+            btn.hidden = sel.length < 2;
             btn.textContent = 'Porovnať vybrané (' + sel.length + ')';
           });
         });
