@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /** Oprava existujúceho článku a jeho PDF. Nikdy nevkladá nový článok ani avízo. */
@@ -44,7 +45,7 @@ $content = <<<'HTML'
 <li>Pri úvahách o znižovaní hmotnosti hodnotiť aj výživový stav, svalovú hmotu, zmeny objemu tekutín a toleranciu liečby. Pokles hmotnosti sám osebe nehovorí, či pacient stráca tuk, svaly alebo tekutinu.</li>
 </ul>
 <hr>
-<p><em><strong>Východiskový článok:</strong> Pooja Budhiraja, Babak J. Orandi. Obesity Management in End-Stage Kidney Disease: Pathways to Improve Kidney Transplant Access. Am J Kidney Dis. 2026;88(1):154–165. <a href="https://doi.org/10.1053/j.ajkd.2025.11.019">DOI</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/41905619/">PubMed</a>. Regulačné informácie v tejto oprave vychádzajú z európskych SPC pre jednotlivé lieky, uvedených pri príslušných tvrdeniach.</em></p>
+<p><em><strong>Východiskový článok:</strong> Pooja Budhiraja, Babak J. Orandi. Obesity Management in End-Stage Kidney Disease: Pathways to Improve Kidney Transplant Access. Am J Kidney Dis. 2026;88(1):154-165. <a href="https://doi.org/10.1053/j.ajkd.2025.11.019">DOI</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/41905619/">PubMed</a>. Regulačné informácie v tejto oprave vychádzajú z európskych SPC pre jednotlivé lieky, uvedených pri príslušných tvrdeniach.</em></p>
 HTML;
 
 if (in_array('--check-content', $argv ?? [], true)) {
