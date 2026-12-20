@@ -25,6 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'vycvik-peritonealna-dialyza-audiovizualne-pomocky' => ['Lucile Moisan', 'Clémence Béchade', 'Annabel Boyer', 'Thierry Lobbedez', 'Sonia Guillouët'],
         'ultrazvuk-fistuly-prvy-den' => ['Michael Allon', 'Nora Fino', 'Guo Wei', 'Hannah Northrup', 'Yan-Ting Shiu'],
         'bakterialna-pneumonia-pri-hemodialyze' => ['Kenta Nakayama', 'Futoshi Kawaura', 'Takuya Kishi', 'Tomohiro Imamura', 'Kohei Yamanouchi', 'Ayako Matsuo', 'Naoko Aragane', 'Akira Kitajima', 'Kazuma Fujimoto', 'Ayako Takamori', 'Koichiro Takahashi'],
         'sympatikus-a-kognicia-pri-ckd' => ['Naseem Bazargan'],
