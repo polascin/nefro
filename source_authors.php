@@ -25,6 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'kinetika-il-6-ha380-pri-sepse' => ['Xinyue Ma', 'Haichao Zhang', 'Guangting Cong', 'Yunlong Wang', 'Huiwen Sun', 'Jingjing Liang', 'Yuhang Wang', 'Wei Yang'],
         'vycvik-peritonealna-dialyza-audiovizualne-pomocky' => ['Lucile Moisan', 'Clémence Béchade', 'Annabel Boyer', 'Thierry Lobbedez', 'Sonia Guillouët'],
         'ultrazvuk-fistuly-prvy-den' => ['Michael Allon', 'Nora Fino', 'Guo Wei', 'Hannah Northrup', 'Yan-Ting Shiu'],
         'bakterialna-pneumonia-pri-hemodialyze' => ['Kenta Nakayama', 'Futoshi Kawaura', 'Takuya Kishi', 'Tomohiro Imamura', 'Kohei Yamanouchi', 'Ayako Matsuo', 'Naoko Aragane', 'Akira Kitajima', 'Kazuma Fujimoto', 'Ayako Takamori', 'Koichiro Takahashi'],
