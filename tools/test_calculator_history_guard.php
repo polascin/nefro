@@ -24,6 +24,16 @@ function historyGuardTest(bool $condition, string $label): void
 $_SESSION['user_id'] = 7;
 $_SESSION['_last_activity'] = time();
 
+historyGuardTest(calculatorComparisonIds(['compare' => '3,1,3,0,-1,2x']) === [3, 1], 'Poradie a jedinečnosť ID.');
+historyGuardTest(calculatorComparisonIds(['compare' => ['3', '1']]) === [3, 1], 'Porovnanie bez JavaScriptu.');
+historyGuardTest(count(calculatorComparisonIds(['compare' => range(1, 10)])) === 10, 'Desať výsledkov je povolených.');
+try {
+    calculatorComparisonIds(['compare' => range(1, 11)]);
+    historyGuardTest(false, 'Nadlimitný výber musí byť odmietnutý.');
+} catch (LengthException $e) {
+    historyGuardTest(true, 'Nadlimitný výber sa odmietol.');
+}
+
 $pdo = new PDO('sqlite::memory:');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec(

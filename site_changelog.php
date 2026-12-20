@@ -55,6 +55,13 @@ if (!function_exists('siteChangelogEntries')) {
     {
         return [
             [
+                'date' => '2026-12-20 11:42',
+                'category' => 'calculators',
+                'title' => 'Porovnanie uložených výpočtov aj bez JavaScriptu',
+                'description' => 'V histórii môžete naraz porovnať až desať rôznych výsledkov. Opakovaný výber toho istého výsledku sa započíta len raz.',
+                'url' => '/calculator_history.php',
+            ],
+            [
                 'date' => '2026-12-18 02:37',
                 'category' => 'calculators',
                 'title' => 'Vápnik a albumín: prepočet jednotiek nezmení závažnú odchýlku',

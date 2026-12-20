@@ -28,7 +28,7 @@ if ($isPost) {
     if (!checkFormRateLimit($pdo, 'content_report', getClientIpAddress(), 5, 3600)) {
         $errors[] = 'Bolo odoslaných priveľa oznámení. Skúste to neskôr.';
     }
-    if ($contentUrl === '' || filter_var($contentUrl, FILTER_VALIDATE_URL) === false) {
+    if (!requestIsWebUrl($contentUrl)) {
         $errors[] = 'Uveďte platnú URL adresu oznámeného obsahu.';
     }
     if (!$contactExemption && ($reporterName === '' || $reporterEmail === '')) {
@@ -37,7 +37,7 @@ if ($isPost) {
     if (mb_strlen($reporterName) > 255) {
         $errors[] = 'Meno oznamovateľa je príliš dlhé.';
     }
-    if ($reporterEmail !== '' && filter_var($reporterEmail, FILTER_VALIDATE_EMAIL) === false) {
+    if ($reporterEmail !== '' && (strlen($reporterEmail) > 254 || filter_var($reporterEmail, FILTER_VALIDATE_EMAIL) === false)) {
         $errors[] = 'E-mailová adresa nemá platný formát.';
     }
     if (mb_strlen($legalBasis) < 10 || mb_strlen($legalBasis) > 1000) {

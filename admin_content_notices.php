@@ -124,7 +124,14 @@ include 'admin_menu.php';
   <?php foreach ($notices as $notice): $id = (int) $notice['id']; ?>
     <article class="form-card">
       <h2>Oznámenie č. <?= $id ?> · <?= htmlspecialchars((string) $notice['status']) ?></h2>
-      <p><a href="<?= htmlspecialchars((string) $notice['content_url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars((string) $notice['content_url']) ?></a></p>
+      <?php $noticeUrl = (string) $notice['content_url']; ?>
+      <p>
+        <?php if (requestIsWebUrl($noticeUrl)): ?>
+          <a href="<?= htmlspecialchars($noticeUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars($noticeUrl) ?></a>
+        <?php else: ?>
+          <?= htmlspecialchars($noticeUrl) ?>
+        <?php endif; ?>
+      </p>
       <p><strong>Právny dôvod:</strong> <?= nl2br(htmlspecialchars((string) $notice['legal_basis'])) ?></p>
       <p><strong>Vysvetlenie:</strong> <?= nl2br(htmlspecialchars((string) $notice['explanation'])) ?></p>
       <p><strong>Oznamovateľ:</strong> <?= htmlspecialchars((string) ($notice['reporter_name'] ?? 'neuvedený')) ?> · <?= htmlspecialchars((string) ($notice['reporter_email'] ?? 'bez kontaktu')) ?></p>

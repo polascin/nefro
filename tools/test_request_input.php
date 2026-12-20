@@ -18,6 +18,11 @@ function requestInputTest(bool $ok, string $message): void
     }
 }
 
+requestInputTest(requestIsWebUrl('HTTPS://example.org/a?x=1&y=2'), 'Platná adresa HTTPS.');
+requestInputTest(!requestIsWebUrl('file:///example'), 'Lokálny súbor nie je webová adresa.');
+requestInputTest(!requestIsWebUrl('ftp://example.org/test'), 'Oznamovať možno len HTTP a HTTPS.');
+requestInputTest(!requestIsWebUrl('https://example.org/' . str_repeat('a', 2048)), 'Príliš dlhá adresa.');
+
 requestInputTest(requestIsScalarInput('ok'), 'Reťazec je skalár.');
 requestInputTest(requestIsScalarInput(1), 'Int je skalár.');
 requestInputTest(requestIsScalarInput(null), 'Null je povolený vstup (chýbajúci).');
