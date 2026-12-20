@@ -1109,5 +1109,21 @@ function getSourceArticleAuthors(): array {
         'mikroplasty-polysulfon-krv-hemodialyza-pilotna-studia' => ['Ru-Yu Tan', 'Xiao-Xi Zhang', 'Shan Zhou', 'Li-Li Huang', 'Qin-Ying She', 'Min-Hong Liu', 'Li-Juan Li', 'Yun-Ci Ma', 'Chao Zhang', 'Xiao-Ying Zhu', 'Yi-Wen Zhong', 'Hui-Xin Bi'],
         // Research Square 2026 (preprint), doi 10.21203/rs.3.rs-10940239/v1; autori overení v Crossref a PDF 2026-12-18.
         'heparin-bolus-kontinualne-priprava-okruhu-hemodialyza-preprint' => ['Amene Rastegarpour', 'Fateme Monjazebi', 'Fariba Borhani', 'Malihe Nasiri', 'Vahid Zamanzadeh'],
+        // Am J Kidney Dis 2027, doi 10.1053/j.ajkd.2026.06.019, PMID 42965558; autori overení v PubMed/Crossref 2026-12-20.
+        'kolchicin-perioperacne-akutne-poskodenie-obliciek-cop-af' => ['Amit X. Garg', 'Meaghan S. Cuerden', 'Jessica M. Sontrop', 'Michael Ke Wang', 'P. J. Devereaux', 'Juan P. Cata', 'Matthew T. V. Chan', 'Edith Fleischmann', 'Ascensión Martín Grande', 'Giovanni Landoni', 'Donna E. Maziak', 'Sean R. McLean', 'Chirag R. Parikh', 'Ekaterine Popova', 'Cara Reimer', 'Juan Carlos Trujillo Reyes', 'Pavel Roshanov', 'Daniel I. Sessler', 'Sadeesh Srinathan', 'Anna Gonzalez Tallada', 'David Conen'],
+        // Am J Kidney Dis 2027, doi 10.1053/j.ajkd.2026.06.027, PMID 42913995 (bez spolupracovníkov CRIC); autori overení v PubMed/Crossref 2026-12-20.
+        'depresivne-symptomy-periferne-arteriove-ochorenie-ckd-cric' => ['Mohammad Nizamuddin', 'Celestin Missikpode', 'Hsiang-Yu Chen', 'James P. Lash', 'Grace Wang', 'Michael J. Fischer'],
+        // Am J Kidney Dis 2027, doi 10.1053/j.ajkd.2026.06.026, PMID 42901297; autori overení v PubMed/Crossref 2026-12-20.
+        'upcr-uacr-jednorazova-vzorka-moc-akutne-poskodenie-obliciek' => ['Banpot Suwatronnakorn', 'Aschariya Wipattanakitcharoen', 'Thunyatorn Wuttiputhanun', 'Asada Leelahavanichkul', 'Natavudh Townamchai', 'Yingyos Avihingsanon', 'Suwasin Udomkarnjananun'],
+        // Am J Kidney Dis 2027, doi 10.1053/j.ajkd.2026.06.031, PMID 42933785; autori overení v PubMed/Crossref 2026-12-20.
+        'egfr-zavedenie-katetra-peritonealna-dialyza-skore-komplikacie' => ['Arti Dhoot', 'Robert R. Quinn', 'Alix Clarke', 'Sean Armstrong', 'Rachel Burdick', 'Arsh K. Jain', 'Sarbjit Vanita Jassal', 'Peter T. Kennealey', 'Scott Liebman', 'Brendan B. McCormick', 'Bogdan Momciu', 'Robert P. Pauly', 'Jeffrey Perl', 'Troy J. Plumb', 'James Pirkle', 'Rebecca Seshasai', 'Ankur Shah', 'Shuchita Sharma', 'Jenny I. Shen', 'Karthik Tennankore', 'Karen C.Y. To', 'Matthew J. Oliver'],
+        // Am J Kidney Dis 2027, doi 10.1053/j.ajkd.2026.06.033, PMID 42971273; autori overení v PubMed/Crossref 2026-12-20.
+        'albuminuria-uacr-vodidlo-liecby-ckd-prehlad-ajkd' => ['Ishfaq Rashid', 'Hiddo J. L. Heerspink', 'Lesley A. Inker'],
+        // Am J Kidney Dis 2027, doi 10.1053/j.ajkd.2026.06.032, PMID 42966593; autori overení v PubMed/Crossref 2026-12-20.
+        'krehkost-ckd-post-hoc-analyzy-sglt2-finerenon' => ['Changyuan Yang', 'Da Chen', 'Lynne Chepulis', 'Devika Nair', 'Priya Vart'],
+        // Front Immunol 2026, doi 10.3389/fimmu.2026.1918644, PMID 42718519; autori overení v PubMed/Crossref 2026-12-20.
+        'feritin-aki-asociovane-so-sepsou-retrospektivna-studia' => ['Pengyi An', 'Gong Gu', 'Zhuang Ge', 'Yingying Dong', 'Feili Liu', 'Xuhan Liu', 'Chuwei Yang'],
+        // ACR Convergence 2026, abstrakt 2862, Arthritis Rheumatol 2026;78(suppl 9); autori overení v texte abstraktu 2026-12-20.
+        'lupus-zlyhanie-obliciek-optimalny-zaciatok-nahrady-funkcie-usrds' => ['Nejma Wais', 'Maria Dall\'Era', 'Patti Katz', 'Jinoos Yazdany', 'Laura Plantinga'],
     ];
 }
