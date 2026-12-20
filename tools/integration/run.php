@@ -176,6 +176,18 @@ integrationHttp('/calculator_history.php', ['action' => 'delete', 'result_id' =>
 integrationCheck(calculatorFetchSavedResultById($pdo, $resultId, $ids['owner']) !== null, 'other account HTTP deletion cannot change owner result');
 $page = integrationHttp('/calculator_history.php');
 integrationCheck(str_contains($page['body'], 'INTEGRATION_OWNER_ONLY'), 'owner sees saved result over HTTP');
+calculatorSaveResult($pdo, $ids['owner'], 'igan', 'Synthetic IgAN', ['first_name' => 'SYNTHETIC_IGAN_ONLY'], [], ['risk5yr' => 73.81]);
+$iganId = (int) $pdo->lastInsertId();
+$iganPrint = integrationHttp('/calculator_result_print.php?result_id=' . $iganId);
+integrationCheck($iganPrint['status'] === 200 && str_contains($iganPrint['body'], 'SYNTHETIC_IGAN_ONLY') && str_contains($iganPrint['body'], 'qxcalc.app.link/igarisk') && !str_contains($iganPrint['body'], '73.81') && !str_contains($iganPrint['body'], '73,81'), 'IgAN print shows withdrawal instead of saved score');
+$mixedCompare = integrationHttp('/calculator_history.php?compare=' . $iganId . ',' . $resultId);
+integrationCheck($mixedCompare['status'] === 200 && str_contains($mixedCompare['body'], 'Porovnanie vybran') && str_contains($mixedCompare['body'], 'neoverený model, nepoužívať') && !str_contains($mixedCompare['body'], '73,81') && !str_contains($mixedCompare['body'], '73.81') && str_contains($mixedCompare['body'], '90,0 ml/min'), 'mixed comparison suppresses only the IgAN score');
+$egfrPrint = integrationHttp('/calculator_result_print.php?result_id=' . $resultId);
+integrationCheck($egfrPrint['status'] === 200 && str_contains($egfrPrint['body'], 'INTEGRATION_OWNER_ONLY') && str_contains($egfrPrint['body'], '<span>90</span>'), 'ordinary print still shows the eGFR result');
+$otherPrint = integrationHttp('/calculator_result_print.php?result_id=' . $iganId, null, [], 'other');
+integrationCheck(!str_contains($otherPrint['body'], 'SYNTHETIC_IGAN_ONLY') && !str_contains($otherPrint['body'], '73.81'), 'other user cannot print the saved IgAN result');
+integrationCheck((float) (calculatorFetchSavedResultById($pdo, $iganId, $ids['owner'])['result_payload']['risk5yr'] ?? 0) === 73.81, 'IgAN withdrawal leaves stored payload untouched');
+
 $anonymous = integrationHttp('/calculator_history.php', null, [], 'anonymous');
 integrationCheck(!str_contains($anonymous['body'], 'INTEGRATION_OWNER_ONLY'), 'anonymous HTTP does not disclose result');
 $deleted = integrationHttp('/calculator_history.php', ['action' => 'delete', 'result_id' => $resultId, 'csrf_token' => integrationCsrf($page['body'])]);

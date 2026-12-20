@@ -204,6 +204,8 @@ clinicalRefTest(
 // Stránka odkazuje na oficiálny nástroj; neoverený model sa nesmie vrátiť bez overeného zdroja.
 $iganCommonSource = (string) file_get_contents(dirname(__DIR__) . '/calculators_common.php');
 $iganPageSource = (string) file_get_contents(dirname(__DIR__) . '/calculator_igan.php');
+$iganPrintSource = (string) file_get_contents(dirname(__DIR__) . '/calculator_result_print.php');
+$iganHistorySource = (string) file_get_contents(dirname(__DIR__) . '/calculator_history.php');
 clinicalRefTest(
     !function_exists('iganRisk')
         && !str_contains($iganCommonSource, '0.55198')
@@ -211,6 +213,18 @@ clinicalRefTest(
         && !str_contains($iganPageSource, '<form')
         && str_contains($iganPageSource, 'qxcalc.app.link/igarisk'),
     'IgAN: neoverený výpočet je stiahnutý, stránka odkazuje na oficiálny nástroj',
+);
+clinicalRefTest(
+    str_contains($iganHistorySource, "\$calcType === 'igan'")
+        && substr_count($iganHistorySource, "\$calcType === 'igan'") >= 2
+        && str_contains($iganHistorySource, 'neoverený model, nepoužívať'),
+    'IgAN: história ani porovnanie nezobrazujú uložené číslo',
+);
+clinicalRefTest(
+    str_contains($iganPrintSource, "(\$resultRow['calculator_key'] ?? '') === 'igan'")
+        && str_contains($iganPrintSource, 'Uložené číslo vzniklo neovereným modelom')
+        && str_contains($iganPrintSource, 'qxcalc.app.link/igarisk'),
+    'IgAN: tlačový výpis nezobrazí uložené číslo ako klinický výsledok',
 );
 
 // ─── EKFC Q plateau a polynóm ───

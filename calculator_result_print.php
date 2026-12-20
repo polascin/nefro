@@ -285,7 +285,14 @@ function formatResultKey(string $key): string {
                     <!-- Výsledky kalkulačky -->
                     <div class="admin-notice-print-user">
                         <h3>Výsledok výpočtu</h3>
-                        <?php if (empty($resultPayload)): ?>
+                        <?php if (($resultRow['calculator_key'] ?? '') === 'igan'): ?>
+                            <p class="info-box-yellow">
+                                <strong>Výpočet je stiahnutý.</strong>
+                                Uložené číslo vzniklo neovereným modelom a na tomto výpise sa nezobrazuje.
+                                Na klinické rozhodnutia ho nepoužívajte; oficiálny nástroj je
+                                <a href="https://qxcalc.app.link/igarisk" rel="noopener noreferrer">International IgAN Prediction Tool (QxMD)</a>.
+                            </p>
+                        <?php elseif (empty($resultPayload)): ?>
                             <p>Výsledok nie je dostupný.</p>
                         <?php else: ?>
                             <?php foreach ($resultPayload as $key => $value): ?>
