@@ -1138,5 +1138,17 @@ function getSourceArticleAuthors(): array {
         'sezonnost-peritonitidy-peritonealna-dialyza' => ['Greta Ghizzardi', 'Arianna Magon', 'Linda Saccomani', 'Filippo Mangione', 'Pier Mario Perrone', 'Silvana Castaldi', 'Silvia Belloni', 'Gianluca Conte', 'Cristina Arrigoni', 'Rosario Caruso'],
         // J Nephrol 2026, doi 10.1093/joneph/aajag311, PMID 43209199; autori overení v PubMed 2026-12-21.
         'hypertenzia-hemodialyza-vyber-antihypertenziv' => ['Paolo Lido', 'Aldo Franculli', 'Andrea Dello Strologo', 'Pasquale Saporito', 'Vincenzo Barbera', 'Paola Peverini', 'Luca Di Lullo'],
+        // J Nephrol 2026, doi 10.1093/joneph/aajag316, PMID 43220026; autori overení v PubMed 2026-12-21.
+        'iv-zelezo-ckd-bez-dialyzy-sietova-metaanalyza' => ['João Pedro Vieira de Melo', 'Eduardo França Magalhães', 'Luan Portugal Villas Boas', 'José A. Moura-Neto'],
+        // Transplant Direct 2027;13(1):e2030, doi 10.1097/TXD.0000000000002030, PMID 43215036; autori overení v PubMed 2026-12-21.
+        'zivi-darcovia-oblicky-kontrolovana-hypertenzia-donor' => ['Neil Boudville', 'Jennifer B. Arnold', 'Meaghan S. Cuerden', 'Jessica M. Sontrop', 'Christine Dipchand', 'Liane S. Feldman', 'John S. Gill', 'Martin Karpinski', 'Scott Klarenbach', 'Greg Knoll', 'Charmaine E. Lok', 'Matthew Miller', 'Mauricio Monroy-Cuadros', 'Christopher Nguan', 'G. V. Ramesh Prasad', 'Leroy Storsley', 'Amit X. Garg'],
+        // Ther Drug Monit 2026, doi 10.1097/FTD.0000000000001574, PMID 43220074; autori overení v PubMed 2026-12-21.
+        'genericky-takrolimus-bioekvivalencia-transplantacia-obliciek' => ['Markus Hovd', 'Ludvig Husby Aftret', 'Andreas Ellingsen', 'Ida Robertsen', 'Nils Tore Vethe', 'Kristian Heldal', 'Karsten Midtvedt', 'Anders Åsberg'],
+        // Med Teach 2026, doi 10.1080/0142159X.2026.2775498, PMID 43220063; autori overení v PubMed 2026-12-21.
+        'generativna-ai-spatna-vazba-nacvik-zrucnosti-medicinske-vzdelavanie' => ['Marcelo Lima Gonzaga', 'Marcos Kubrusly', 'Juliana Silva Arruda', 'Neusa Goya', 'Diego Bastos Porto', 'Damile Pinheiro Machado', 'Isadora Néri Viana', 'Ana Beatriz Teófilo Macedo Dos Santos', 'David M Harris', 'Hermano Alexandre Lima Rocha'],
+        // Hemodial Int 2026, doi 10.1111/hdi.70157, PMID 43198607; autori overení v PubMed 2026-12-21.
+        'variabilita-fosfatemie-hemodialyza-prognoza' => ['Kiryu Yoshida', 'Tomohiro Saito', 'Masahide Mizobuchi', 'Toshiaki Takezaki', 'Hirohito Sugawara', 'Tadashi Kato', 'Masahiro Yamamoto', 'Noriyuki Kato', 'Hidetoshi Ito', 'Fumihiko Koiwa', 'Hirokazu Honda'],
+        // Clin Kidney J 2026;19(12):sfag412, doi 10.1093/ckj/sfag412, PMID 43201527; autori overení v PubMed 2026-12-21.
+        'katastroficky-antifosfolipidovy-syndrom-postihnutie-obliciek' => ['Lucas Jacobs', 'Johann Morelle', 'Savino Sciascia', 'Dario Roccatello', 'Safak Mirioglu', 'Andreas Kronbichler', 'Ignasi Rodriguez Pintó', 'Ricard Cervera', 'Maxime Taghavi'],
     ];
 }
