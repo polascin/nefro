@@ -1128,5 +1128,15 @@ function getSourceArticleAuthors(): array {
         'feritin-aki-asociovane-so-sepsou-retrospektivna-studia' => ['Pengyi An', 'Gong Gu', 'Zhuang Ge', 'Yingying Dong', 'Feili Liu', 'Xuhan Liu', 'Chuwei Yang'],
         // ACR Convergence 2026, abstrakt 2862, Arthritis Rheumatol 2026;78(suppl 9); autori overení v texte abstraktu 2026-12-20.
         'lupus-zlyhanie-obliciek-optimalny-zaciatok-nahrady-funkcie-usrds' => ['Nejma Wais', 'Maria Dall\'Era', 'Patti Katz', 'Jinoos Yazdany', 'Laura Plantinga'],
+        // JAMA Intern Med 2026, doi 10.1001/jamainternmed.2026.6614, PMID 43185201; autori overení v PubMed 2026-12-21.
+        'hyperkaliemia-salbutamol-inzulin-urgentny-prijem' => ['Emmanuel Montassier', 'Pierre-Clément Thiebaud', 'Delphine Douillet', 'Quentin Delannoy', 'Morgane Pere', 'Leslie Meresse-Prost', 'Tahar Chouihed', 'Damien Viglino', 'Meïssa Kare', 'Nicolas Marjanovic', 'Nicolas Peschanski', 'Said Laribi', 'Xavier Eyer', 'Julie Contenti', 'Dorian Teissandier', 'Patrick Rossignol', 'Matthieu Legrand'],
+        // BMC Nephrol 2026, doi 10.1186/s12882-026-05394-y, PMID 43199910; autori overení v PubMed 2026-12-21.
+        'antikoagulacia-vte-pokrocila-ckd-ukka' => ['Kathrine Parker', 'Albert Power', 'Kate Bramham', 'Satarupa Choudhuri', 'Lauren Hall', 'Ed Jenkinson', 'Nicola Lewis', 'Gregory Y. H. Lip', 'Lara Roberts', 'Huw Roswell', 'Hannah Stacey', 'Katherine Stirling', 'Jecko Thachil', 'Jung Yin Tsang', 'Donna Lewis'],
+        // Kidney Int 2026, doi 10.1016/j.kint.2026.09.035, PMID 43205836; autori overení v PubMed 2026-12-21.
+        'sekundarna-hyperparatyreoza-kortikalna-kost-ciel-pth' => ['Hirotaka Komaba'],
+        // J Nephrol 2026, doi 10.1093/joneph/aajag307, PMID 43190328; autori overení v PubMed 2026-12-21.
+        'sezonnost-peritonitidy-peritonealna-dialyza' => ['Greta Ghizzardi', 'Arianna Magon', 'Linda Saccomani', 'Filippo Mangione', 'Pier Mario Perrone', 'Silvana Castaldi', 'Silvia Belloni', 'Gianluca Conte', 'Cristina Arrigoni', 'Rosario Caruso'],
+        // J Nephrol 2026, doi 10.1093/joneph/aajag311, PMID 43209199; autori overení v PubMed 2026-12-21.
+        'hypertenzia-hemodialyza-vyber-antihypertenziv' => ['Paolo Lido', 'Aldo Franculli', 'Andrea Dello Strologo', 'Pasquale Saporito', 'Vincenzo Barbera', 'Paola Peverini', 'Luca Di Lullo'],
     ];
 }
