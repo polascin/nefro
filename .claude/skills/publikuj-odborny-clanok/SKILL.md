@@ -366,6 +366,12 @@ Keď požiada, platia tieto body:
    Threads nie je pripojený žiadny MCP konektor. Pred odkazom na konektor vždy over
    namespace (`GetDynamicTools`); zoznam sa medzi session mení.
 
+   **Odkaz na Facebooku vlož vždy naraz, nikdy ho nepíš po znakoch.** Facebook si pri písaní sťahuje náhľad každého medzistavu adresy (`/article.p`, `slug=sed` a podobne). Dňa 22. 12. 2026 to bolo až 536 požiadaviek za minútu, čo vyčerpalo limit hostingu, a server potom vracal chybu 429 Facebooku aj ostatným návštevníkom. Limit vynucuje OpenResty pred Apachom, v PHP ani v `.htaccess` sa zmeniť nedá.
+
+   - Nepoužívaj akciu `type` na text s odkazom. Zameraj textové pole a celý odkaz s medzerou na konci vlož cez `document.execCommand('insertText', false, url + ' ')` alebo zo schránky. Overené 22. 12. 2026: 13 požiadaviek, všetky 200, náhľad vznikol aj s obrázkom.
+   - Rovnako postupuj na Threads (preventívne, samostatne to merané nebolo).
+   - Ak náhľad napriek tomu hlási 429, počkaj niekoľko minút a odkaz vlož znova raz, neopakuj ho v slučke.
+
    **Keď používateľ social výslovne vyžiadal a MCP chýba:**
    1. Vždy priprav balík (SK+EN + X≤280, ilustrácie 16:10 na Disku
       `G:\Môj disk\polascin.net obálky blogu\`, texty ako Google Doc alebo
