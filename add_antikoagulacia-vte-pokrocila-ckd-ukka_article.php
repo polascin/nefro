@@ -143,9 +143,9 @@ $articles[] = [
 <p>Britské odporúčanie preto opiera svoj návrh najmä o konsenzus expertov a o jednocentrovú analýzu pacientov liečených dalteparínom, v ktorej bola minimálna anti-Xa aktivita vyššia u pacientov s krvácaním a medián času do kumulácie (minimálna hodnota nad 0,25 IU/ml) bol 19 dní [1]. Hranica 0,3 IU/ml je však pracovná hodnota z konsenzu, nie validovaný cieľ. Pre DOAC UKKA rutinné meranie hladín neodporúča, okrem situácií s osobitným dôvodom, napríklad pri interakcii (2C) [1].</p>
 
 <h2>Kde sa britské odporúčanie rozchádza so slovenským SPC</h2>
-<p>DOAC, fondaparinux (Arixtra) a niektoré enoxaparíny, napríklad Inhixa, sú v Európskej únii registrované centrálne, takže ich SPC v znení EMA platí aj na Slovensku. Pri národne registrovaných LMWH treba vychádzať z SPC konkrétneho prípravku. Pri ich porovnaní s návrhmi UKKA treba rozlišovať tri situácie: súlad s SPC, použitie, ktoré SPC „neodporúča“ (mimo registrácie), a použitie, ktoré SPC výslovne kontraindikuje.</p>
-<div class="table-responsive" role="region" aria-label="Porovnanie návrhov UKKA s SPC EMA" tabindex="0"><table>
-<caption>Návrhy UKKA pri pokročilej CKD v porovnaní s SPC v znení EMA</caption>
+<p>DOAC, fondaparinux (Arixtra) a niektoré enoxaparíny, napríklad Inhixa, sú v Európskej únii registrované centrálne, takže ich SPC v znení EMA platí aj na Slovensku. Pri národne registrovaných LMWH treba vychádzať zo SPC konkrétneho prípravku. Pri ich porovnaní s návrhmi UKKA treba rozlišovať tri situácie: súlad so SPC, použitie, ktoré SPC „neodporúča“ (mimo registrácie), a použitie, ktoré SPC výslovne kontraindikuje.</p>
+<div class="table-responsive" role="region" aria-label="Porovnanie návrhov UKKA so SPC EMA" tabindex="0"><table>
+<caption>Návrhy UKKA pri pokročilej CKD v porovnaní so SPC v znení EMA</caption>
 <thead><tr><th scope="col">Liečivo a situácia</th><th scope="col">Návrh UKKA [1]</th><th scope="col">SPC EMA</th><th scope="col">Vzťah k SPC</th></tr></thead>
 <tbody>
 <tr><th scope="row">Apixaban, liečba VTE, CrCl 15 až 29 ml/min</th><td>10 mg 2× denne 7 dní, potom 5 mg 2× denne (2B)</td><td>použiť s opatrnosťou, dávka bez úpravy [6]</td><td>v súlade</td></tr>
@@ -173,7 +173,7 @@ $articles[] = [
 <p>Zoznam výskumných priorít, ktorý autori pripojili, je zároveň zoznamom otvorených otázok: účinnosť a bezpečnosť apixabanu a rivaroxabanu v štádiách G4 a G5, na dialýze a po transplantácii, optimálne dávky LMWH a UFH vrátane obéznych pacientov, nízke dávky DOAC na sekundárnu prevenciu a vplyv riadenia dávky podľa anti-Xa na klinické výsledky [1].</p>
 
 <h2>Záver</h2>
-<p>Odporúčanie UKKA prináša prvé ucelené pravidlá antikoagulácie pri VTE v pokročilej CKD. Jeho najpevnejšou časťou je dávkovanie podľa Cockcroftovho-Gaultovho klírensu, väčšina ostatných návrhov má charakter odborného konsenzu. Pre slovenskú prax je kľúčové rozlíšiť, či je návrh v súlade s SPC, mimo registrácie, alebo v rozpore s kontraindikáciou. Do výsledkov randomizovaných štúdií rozhoduje individuálne posúdenie rizika trombózy a krvácania a dohoda s pacientom.</p>
+<p>Odporúčanie UKKA prináša prvé ucelené pravidlá antikoagulácie pri VTE v pokročilej CKD. Jeho najpevnejšou časťou je dávkovanie podľa Cockcroftovho-Gaultovho klírensu, väčšina ostatných návrhov má charakter odborného konsenzu. Pre slovenskú prax je kľúčové rozlíšiť, či je návrh v súlade so SPC, mimo registrácie, alebo v rozpore s kontraindikáciou. Do výsledkov randomizovaných štúdií rozhoduje individuálne posúdenie rizika trombózy a krvácania a dohoda s pacientom.</p>
 
 <h2>Zdroje</h2>
 <ol>
