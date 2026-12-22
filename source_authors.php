@@ -1160,5 +1160,9 @@ function getSourceArticleAuthors(): array {
         'kratke-videa-pamat-pozornost-edukacia-pacientov-ckd' => ['Paolo Spriano'],
         // Medscape 6. 8. 2026; byline overený 2026-12-22.
         'klimatizacia-letne-prechladnutie-virusy-horucava-dialyza' => ['Juan Antequera Martín-Portugués'],
+        // Medscape 24. 11. 2026, rozhovor; byline overený 2026-12-22.
+        'vcasny-zachyt-ici-aki-inhibitory-kontrolnych-bodov' => ['Keith Mulvihill', 'Apar Kishor Ganti'],
+        // Medscape MDAngle 3. 12. 2026; byline overený 2026-12-22.
+        'hladiny-hydroxychlorochinu-mykofenolatu-lupusova-nefritida-acr-2026' => ['Shivani Garg'],
     ];
 }
