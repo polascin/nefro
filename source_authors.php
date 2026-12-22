@@ -1150,5 +1150,15 @@ function getSourceArticleAuthors(): array {
         'variabilita-fosfatemie-hemodialyza-prognoza' => ['Kiryu Yoshida', 'Tomohiro Saito', 'Masahide Mizobuchi', 'Toshiaki Takezaki', 'Hirohito Sugawara', 'Tadashi Kato', 'Masahiro Yamamoto', 'Noriyuki Kato', 'Hidetoshi Ito', 'Fumihiko Koiwa', 'Hirokazu Honda'],
         // Clin Kidney J 2026;19(12):sfag412, doi 10.1093/ckj/sfag412, PMID 43201527; autori overení v PubMed 2026-12-21.
         'katastroficky-antifosfolipidovy-syndrom-postihnutie-obliciek' => ['Lucas Jacobs', 'Johann Morelle', 'Savino Sciascia', 'Dario Roccatello', 'Safak Mirioglu', 'Andreas Kronbichler', 'Ignasi Rodriguez Pintó', 'Ricard Cervera', 'Maxime Taghavi'],
+        // Kidney Med 2026, doi 10.1016/j.xkme.2026.101613; autori overení v Crossref 2026-12-22.
+        'sedenie-pohybova-aktivita-mortalita-ckd-rein' => ['Raphaël Bentegeac', 'Abdou Omorou', 'Natalia Alencar De Pinho', 'Elodie Speyer', 'Marie Metzger', 'Luc Frimat', 'Denis Fouque', 'Maurice Laville', 'Ziad A. Massy', 'Philippe Amouyel', 'Bénédicte Stengel', 'Aghiles Hamroun'],
+        // Medscape 10. 4. 2025; byline overený 2026-12-22.
+        'metylenova-modra-oblicky-davkovanie-riziko-serotoninovy-syndrom' => ['Michael van den Heuvel'],
+        // Medscape 4. 9. 2025, rozhovor; byline overený 2026-12-22.
+        'energeticke-napoje-kava-suicidalita-oblicky-krvny-tlak' => ['Veronique Duqueroy', 'Guillaume Davido'],
+        // Medscape 29. 7. 2026; byline overený 2026-12-22.
+        'kratke-videa-pamat-pozornost-edukacia-pacientov-ckd' => ['Paolo Spriano'],
+        // Medscape 6. 8. 2026; byline overený 2026-12-22.
+        'klimatizacia-letne-prechladnutie-virusy-horucava-dialyza' => ['Juan Antequera Martín-Portugués'],
     ];
 }
