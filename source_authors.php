@@ -25,6 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'prchave-latky-v-dychu-hemodialyza' => ['Xi Yang', 'Bo Zhang', 'Jiarong Ding', 'Tao Huang', 'Xiurong Ju', 'Lingyan Wu', 'Fangren Shi', 'Ping Liu', 'Meihua Guo', 'Jingfang Chen', 'Xiaoyang Tao'],
         'priznaky-po-zacati-hemodialyzy-reset-dialysis' => ['David Collister', 'Rocio Ayala Romero', 'Micheli Bevilacqua', 'Philip Britz-McKibbin', 'Remi Goupil', 'Gregory L. Hundemer', 'Gwen Herrington', 'Shun Fu Lee', 'Adeera Levin', 'Annie-Claire Nadeau-Fredette', 'Guillaume Pare', 'Eugene P. Rhee', 'Rob R. Quinn', 'Samuel A. Silver', 'Rita S. Suri', 'Navdeep Tangri', 'Christie Sathianathan', 'Karthik Tennankore', 'Ann Young', 'Michael Walsh'],
         'kinetika-il-6-ha380-pri-sepse' => ['Xinyue Ma', 'Haichao Zhang', 'Guangting Cong', 'Yunlong Wang', 'Huiwen Sun', 'Jingjing Liang', 'Yuhang Wang', 'Wei Yang'],
         'vycvik-peritonealna-dialyza-audiovizualne-pomocky' => ['Lucile Moisan', 'Clémence Béchade', 'Annabel Boyer', 'Thierry Lobbedez', 'Sonia Guillouët'],
