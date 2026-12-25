@@ -1167,5 +1167,7 @@ function getSourceArticleAuthors(): array {
         'vcasny-zachyt-ici-aki-inhibitory-kontrolnych-bodov' => ['Keith Mulvihill', 'Apar Kishor Ganti'],
         // Medscape MDAngle 3. 12. 2026; byline overený 2026-12-22.
         'hladiny-hydroxychlorochinu-mykofenolatu-lupusova-nefritida-acr-2026' => ['Shivani Garg'],
+        // Medscape, december 2026, komentár; byline overený 2026-12-25.
+        'standardy-ada-2027-diabetes-ckd-krvny-tlak-nefrologia' => ['Anne L. Peters'],
     ];
 }
