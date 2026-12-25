@@ -105,7 +105,7 @@ $articles[] = [
 <p>Dôkazy pritom nie sú jednoznačné. Španielska štúdia s 207&nbsp;pacientmi zaznamenala pri pravidelnom meraní prietoku nižší výskyt trombóz (0,025 oproti 0,086 na pacienta a rok) a lepšiu sekundárnu priechodnosť (HR 0,49; 95&nbsp;% IS 0,26 až 0,93). Primárna priechodnosť sa nezmenila [6]. Cochranov prehľad našiel pri fistulách menej trombóz po preventívnej korekcii, autori však dôkazy nepovažovali za postačujúce na riadenie praxe a upozornili na nárast počtu výkonov [12].</p>
 <p>Rozumný postup preto spája nález s klinickým obrazom: predĺženým krvácaním po dialýze, ťažkou kanyláciou, zmenou víru, vzostupom venózneho tlaku, poklesom prietoku alebo dialyzačnej dávky.</p>
 <h2>Hypotetický príklad</h2>
-<p>Pacientka s dvojročnou rádiocefalickou fistulou má pri kontrole prietok 420&nbsp;ml/min. Je to nad hranicou zo štúdie, pred tromi mesiacmi však mala na rovnakom prístroji 780&nbsp;ml/min. Dialyzačná sestra zároveň upozorňuje na slabší vír a ťažšiu kanyláciu.</p>
+<p>Pacientka s dvojročnou radiocefalickou fistulou má pri kontrole prietok 420&nbsp;ml/min. Je to nad hranicou zo štúdie, pred tromi mesiacmi však mala na rovnakom prístroji 780&nbsp;ml/min. Dialyzačná sestra zároveň upozorňuje na slabší vír a ťažšiu kanyláciu.</p>
 <p>Jednorazová hodnota by podľa prahu 367&nbsp;ml/min pôsobila uspokojivo. Pokles takmer o polovicu spolu s klinickým nálezom je však dôvodom na podrobné duplexné vyšetrenie bez odkladu. Pacient s dlhodobo stabilným prietokom 350&nbsp;ml/min, bezproblémovou kanyláciou a dostatočnou dialyzačnou dávkou naopak výkon potrebovať nemusí. Príklad je vymyslený a ukazuje, prečo prahová hodnota nenahrádza sledovanie v čase.</p>
 <h2>Čo by presvedčilo</h2>
 <ol>

@@ -98,7 +98,7 @@ $articles[] = [
 </ul>
 <p>S týmito údajmi možno po roku odpovedať na otázku, na ktorú táto analýza odpovedať nemohla. Zoznam je naším návrhom, nie súčasťou publikácie.</p>
 <h2>Hypotetický príklad</h2>
-<p>Pacient s rádiocefalickou fistulou má tretiu stenózu toho istého úseku za 14&nbsp;mesiacov. Prvé dva výkony vysokotlakovým balónom boli technicky úspešné, reziduálna stenóza nepresiahla 30&nbsp;%. Teraz stúpol venózny tlak a predlžuje sa krvácanie po dialýze.</p>
+<p>Pacient s radiocefalickou fistulou má tretiu stenózu toho istého úseku za 14&nbsp;mesiacov. Prvé dva výkony vysokotlakovým balónom boli technicky úspešné, reziduálna stenóza nepresiahla 30&nbsp;%. Teraz stúpol venózny tlak a predlžuje sa krvácanie po dialýze.</p>
 <p>Indikácia na výkon je zrejmá. Údaje z čínskej kohorty by zvádzali k rezaciemu balónu. Predchádzajúce výkony však nezlyhali pre odolnosť steny, ale pre recidívu po úspešnej dilatácii, a práve pre túto situáciu randomizovaný dôkaz chýba. Rovnocennými možnosťami sú balón s liekom alebo chirurgická revízia. Rozhodnutie má vychádzať z dĺžky intervalu medzi výkonmi, z polohy stenózy a z toho, aké ďalšie cievne prístupy pacientovi zostávajú. Príklad je vymyslený.</p>
 <h2>Obmedzenia</h2>
 <ul>
