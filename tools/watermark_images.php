@@ -125,7 +125,8 @@ const FONT_CANDIDATES = [
     '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
     '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf',
     '/usr/share/fonts/truetype/ubuntu/Ubuntu-R.ttf',
-    'assets/katex/0.16.11/fonts/KaTeX_SansSerif-Regular.ttf', // bundled fallback
+    '/System/Library/Fonts/Supplemental/Arial.ttf', // macOS
+    'assets/katex/0.18.11/fonts/KaTeX_SansSerif-Regular.ttf', // bundled fallback
 ];
 
 $root = dirname(__DIR__);
