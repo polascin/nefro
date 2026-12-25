@@ -1169,5 +1169,21 @@ function getSourceArticleAuthors(): array {
         'hladiny-hydroxychlorochinu-mykofenolatu-lupusova-nefritida-acr-2026' => ['Shivani Garg'],
         // Medscape, december 2026, komentár; byline overený 2026-12-25.
         'standardy-ada-2027-diabetes-ckd-krvny-tlak-nefrologia' => ['Anne L. Peters'],
+        // Clin J Am Soc Nephrol 2026, doi 10.2215/CJN.0000001280, PMID 43237248; autori overení v PubMed 2026-12-25.
+        'hrs-5965-inhibitor-faktora-b-iga-nefropatia-faza-2' => ['Jicheng Lv', 'Yan Zha', 'Shuxin Liu', 'Dongwen Zheng', 'Xiaowei Li', 'Rui Yan', 'Zengyan Li', 'Yinan Li', 'Deguang Wang', 'Hong Wang', 'Jiangang Wang', 'Hong Jiang', 'Deqiong Xie', 'Yu Xie', 'Yanning Zhang', 'Jie Li', 'Jing Yang', 'Lin Yang', 'Huaying Pei', 'Yanfang Zou', 'Kaiyun Zhang', 'Chang Shu', 'Rong Huang', 'Liuchao Zhang', 'Hong Zhang'],
+        // J Am Soc Nephrol 2026, doi 10.1681/ASN.0000001376, PMID 43237257; autori overení v PubMed 2026-12-25.
+        'alportov-syndrom-proteinuria-genotyp-zlyhanie-obliciek-radar' => ['Katie Wong', 'David Pitcher', 'Sherry Masoud', 'Konstantinos Tzoumkas', 'Angela Branson', 'Thomas Oates', 'Susie Gear', 'Hannah Russell', 'Klaus Francke', 'Elif Inan-Eroglu', 'Khaled Abdelgawwad', 'Shiguang Liu', 'Pronabesh Dasmahaptra', 'Julie Lin', 'Alex Mercer', 'Bruce Hendry', 'Rachel Lennon', 'A Neil Turner', 'Daniel P Gale'],
+        // J Immunother Cancer 2026;14(12):e016432, doi 10.1136/jitc-2026-016432, PMID 43240940; autori overení v PubMed 2026-12-25.
+        'imunoterapia-nadorov-progresia-ckd-bez-akutneho-poskodenia' => ['Kavita Mistry', 'Tianqi Ouyang', 'David Synnott', 'Joyita Bharati', 'Sherley Mejia', 'Daiana Moreno', 'Andrew Cao', 'Anna Kirkpatrick', 'Shruti Gupta', 'Api Chewcharat', 'Leyre Zubiri', 'Kerry L Reynolds', 'Dennis G Moledina', 'Meghan Sise'],
+        // J Ren Nutr 2026, doi 10.1053/j.jrn.2026.12.004, PMID 43240656; autori overení v PubMed 2026-12-25.
+        'bicyklovanie-pocas-hemodialyzy-depresia-uzkost-spanok' => ['Mohamed Mamdouh Elsayed', 'Marwa Mohamed Hassan', 'Heba Essam Abou El Wafa', 'Raghda Ashraf Ali AboTawila', 'Iman Ezzat Elgohary'],
+        // Ann Vasc Surg 2026, doi 10.1016/j.avsg.2026.12.102, PMID 43234306; autori overení v PubMed 2026-12-25.
+        'rezaci-vysokotlakovy-balon-recidiva-stenozy-fistuly' => ['Guifei Deng', 'Hong Li', 'Chao Huang', 'Mei Wu', 'Xiao Yi Xie', 'Li Tang', 'Cong Wang'],
+        // J Ultrasound Med 2026, doi 10.1002/jum.70593, PMID 43213276; autori overení v PubMed 2026-12-25.
+        'vektorove-zobrazenie-prietoku-v-flow-stenoza-fistuly' => ['Chen Yingshan', 'Ma Fengyan', 'Ma Haonan', 'Lin Liujing', 'Yu Zhiyuan', 'Wang Jinhong'],
+        // Nefrologia (Engl Ed) 2026:501709, doi 10.1016/j.nefroe.2026.501709, PMID 43234637; autori overení v PubMed 2026-12-25.
+        'ahus-transplantacia-oblicky-katalansky-konsenzus' => ['Ignacio Revuela', 'Gema Ariceta', 'Carla Burballa', 'Christian Cordoba', 'Álvaro Madrid', 'Anna Manonelles', 'Anna Vila', 'Francesc Moreso'],
+        // Transplantation 2026, doi 10.1097/TP.0000000000005948, PMID 43239798; autori overení v PubMed 2026-12-25.
+        'best-fluids-vyvazeny-krystaloid-naklady-transplantacia' => ['Winnie Chen', 'Martin Howell', 'Kirsten Howard', 'David W Johnson', 'Carmel Hawley', 'Magid Fahim', 'Elaine M Pascoe', 'Charani Kiriwandeniya', 'Laura E Hickey', 'Liza Vergara', 'Pushparaj Velayudham', 'Andreea Zaharia', 'Hayley Candler', 'Julie Varghese', 'Donna Reidlinger', 'Steven J Chadban', 'Michael G Collins'],
     ];
 }
