@@ -114,6 +114,94 @@ backupTest($code === 1 && str_contains($err, 'zámok'), 'Concurrent backup must 
 flock($lock, LOCK_UN);
 fclose($lock);
 
+// Súbory zhodné s gitom idú do zoznamu, zvyšok do taru. Skript beží v kópii projektu.
+$copy = $root . '/kopia';
+$exec = static function (array $command, ?array $env = null) use ($root): array {
+    $log = tmpfile();
+    $process = proc_open($command, [0 => ['null'], 1 => $log, 2 => $log], $pipes, $root, $env);
+    $code = proc_close($process);
+    rewind($log);
+    return [$code, (string) stream_get_contents($log)];
+};
+[$gitCode] = $exec(['git', '--version']);
+if ($gitCode !== 0) {
+    echo "Backup snapshot: git nie je dostupný, kontroly --git-dir NOT_RUN\n";
+} else {
+    foreach (['pdf/.tmp', 'img/prazdny', 'private/backups'] as $directory) {
+        mkdir($copy . '/' . $directory, 0777, true);
+    }
+    copy($projectRoot . '/backup_snapshot.php', $copy . '/backup_snapshot.php');
+    file_put_contents($copy . '/pdf/zhodný súbor.pdf', "rovnaký\r\nobsah");
+    file_put_contents($copy . '/pdf/zmena.pdf', 'aaaa');
+    file_put_contents($copy . '/pdf/dlzka.pdf', 'a');
+    file_put_contents($copy . '/pdf/zmazany.pdf', 'x');
+    $git = static function (string ...$arguments) use ($exec, $copy): void {
+        [$code, $out] = $exec(array_merge(['git', '-C', $copy, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'core.autocrlf=false', '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null'], $arguments));
+        backupTest($code === 0, 'git ' . $arguments[0] . ': ' . $out);
+    };
+    $git('init', '-q', '-b', 'main');
+    $git('add', 'pdf');
+    $git('commit', '-q', '-m', 'test');
+    unlink($copy . '/pdf/zmazany.pdf');
+    file_put_contents($copy . '/pdf/zmena.pdf', 'bbbb'); // rovnaká dĺžka, iný obsah
+    file_put_contents($copy . '/pdf/dlzka.pdf', 'aa');
+    file_put_contents($copy . '/pdf/-mimo gitu.pdf', 'nový');
+    file_put_contents($copy . '/pdf/.tmp/docasny', 'x');
+
+    $source = backupGitBlobs($copy . '/.git', 'main', ['pdf', 'img']);
+    $split = backupSplitFiles($copy, ['pdf', 'img'], $source['blobs']);
+    sort($split['archive']);
+    backupTest($split['archive'] === ['img', 'img/prazdny', 'pdf', 'pdf/-mimo gitu.pdf', 'pdf/dlzka.pdf', 'pdf/zmena.pdf'], 'Do archívu patrí všetko, čo nie je zhodné s gitom: ' . json_encode($split['archive']));
+    backupTest(count($split['git']) === 1 && str_ends_with($split['git'][0], "\tpdf/zhodný súbor.pdf"), 'V zozname gitu je iba zhodný súbor.');
+
+    $snapshot = static function (string $gitDir, ?array $env = null) use ($exec, $copy): array {
+        foreach (glob($copy . '/private/backups/2*Z') ?: [] as $old) {
+            backupRemoveDirectory($old);
+        }
+        $prior = $copy . '/private/backups/20200101T000000Z';
+        mkdir($prior);
+        file_put_contents($prior . '/manifest.json', '{"result":"complete"}');
+        [$code, $out] = $exec([PHP_BINARY, $copy . '/backup_snapshot.php', '--skip-db', '--paths=pdf,img', '--git-dir=' . str_replace('\\', '/', $gitDir)], $env);
+        backupTest(is_file($prior . '/manifest.json'), 'Neúspešný beh nesmie zmazať predchádzajúcu zálohu.');
+        $created = array_values(array_diff(glob($copy . '/private/backups/2*Z') ?: [], [$prior]));
+        return [$code, $out, $created[0] ?? null];
+    };
+    $listTar = static function (string $dir) use ($exec, $root): array {
+        $target = $root . '/rozbalene-' . bin2hex(random_bytes(4));
+        mkdir($target);
+        [$code, $out] = $exec(['tar', '-xf', $dir . '/files.tar', '-C', $target]);
+        backupTest($code === 0, 'Archív sa musí rozbaliť: ' . $out);
+        return backupSplitFiles($target, ['pdf', 'img'], [])['archive'];
+    };
+    [, $out, $dir] = $snapshot($copy . '/.git');
+    $manifest = json_decode((string) file_get_contents($dir . '/manifest.json'), true);
+    $names = $listTar($dir);
+    sort($names);
+    backupTest($names === $split['archive'], 'Obsah taru zodpovedá rozdeleniu: ' . json_encode($names));
+    backupTest($manifest['git']['commit'] === $source['commit'] && $manifest['git']['count'] === 1, 'Manifest uvádza commit a počet: ' . $out);
+    backupTest(isset($manifest['sha256']['git-files.tsv']) && !is_file($dir . '/.tar-files'), 'Zoznam gitu má súčet a pomocný súbor je odstránený.');
+
+    [, $out, $dir] = $snapshot($copy . '/neexistuje.git');
+    $manifest = json_decode((string) file_get_contents($dir . '/manifest.json'), true);
+    backupTest(!isset($manifest['git']) && !is_file($dir . '/git-files.tsv') && preg_grep('~^pdf/zhodn~', $listTar($dir)) !== [], 'Bez gitu vzniká plný archív: ' . $out);
+
+    if (DIRECTORY_SEPARATOR === '/') {
+        // Náhradný tar: chyba archivácie a zlyhanie zápisu manifestu ako pri vyčerpanej kvóte.
+        mkdir($root . '/bin');
+        $env = array_merge(getenv(), ['PATH' => $root . '/bin:' . getenv('PATH')]);
+        $fakeTar = static function (string $body) use ($root): void {
+            file_put_contents($root . '/bin/tar', "#!/bin/sh\necho x > \"\$2\"\n" . $body . "\n");
+            chmod($root . '/bin/tar', 0755);
+        };
+        $fakeTar('exit 2');
+        [$code, $out, $dir] = $snapshot($copy . '/.git', $env);
+        backupTest($code === 1 && $dir !== null && !is_file($dir . '/files.tar'), 'Nedokončený tar nesmie zostať na disku: ' . $out);
+        $fakeTar('mkdir "$(dirname "$2")/manifest.json"');
+        [$code, $out, $dir] = $snapshot($copy . '/.git', $env);
+        backupTest($code === 1 && $dir === null && str_contains($out, 'RESULT: failed'), 'Pri zlyhaní zápisu sa rozrobený snapshot odstráni: ' . $out);
+    }
+}
+
 backupRemoveDirectory($root);
 backupTest(!is_dir($root), 'Upratanie dočasného koreňa.');
 

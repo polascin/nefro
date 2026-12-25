@@ -70,8 +70,9 @@ NEFRO_ROOT=/data/8/6/868f981d-e598-4e71-b7f5-246f2e180cef/polascin.net/sub/nefro
 # ── Záloha ────────────────────────────────────────────────────────────────────
 # Časovo konzistentná snapshot (SQL dump + adresáry mimo gitu) v
 # private/backups/<UTC>/. Denné o 03:40, po zálohe poskytovateľa.
+# Súbory zhodné s gitom sa neduplikujú (--git-dir), na obnovu treba aj repozitár.
 # Obnova a overenie podľa tools/restore/README.md.
-40 3 * * * cd $NEFRO_ROOT && $NEFRO_PHP backup_snapshot.php >> $NEFRO_ROOT/private/logs/backup_snapshot.log 2>&1
+40 3 * * * cd $NEFRO_ROOT && $NEFRO_PHP backup_snapshot.php --git-dir=$HOME/git/nefro.git >> $NEFRO_ROOT/private/logs/backup_snapshot.log 2>&1
 
 # ── Prevádzková kontrola ─────────────────────────────────────────────────────
 # Kontroluje fronty, cron log, deploy marker a verejné stránky. Pri výsledku

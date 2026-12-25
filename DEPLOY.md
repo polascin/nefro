@@ -32,13 +32,16 @@ pri výsledku FAIL. Záznamy bez osobných údajov sa pripájajú do
 `private/logs/ops_health.log`. Odporúčaný cron: denne po behu workerov.
 
 Aplikačnú zálohu s transakčným snapshotom DB vytvára `php backup_snapshot.php`:
-SQL dump v jednej transakcii s konzistentným snapshotom a tar adresárov mimo
-gitu (`pdf`, `img`, `uploads`, `private/publications`) v tom istom behu,
+SQL dump v jednej transakcii s konzistentným snapshotom a tar adresárov `pdf`,
+`img`, `uploads` a `private/publications` v tom istom behu,
 s manifestom, počtami riadkov a SHA-256. DB a súbory vznikajú postupne;
 spoločná konzistencia sa musí overiť pri obnove. Prázdna, vynechaná alebo
 chybná časť znamená neúplnú zálohu a nesmie spustiť retenciu. Snapshoty sú v `private/backups/`,
-predvolená retencia sú dva kompletné snapshoty (jeden snapshot zaberá približne
-1,7 GB). Odporúčaný cron: denne po zálohe poskytovateľa. Obnova a overenie
+predvolená retencia sú dva kompletné snapshoty; počas behu treba miesto na tretí.
+S `--git-dir=$HOME/git/nefro.git` sa neukladajú súbory, ktorých obsah je zhodný
+s vetvou `main` v tomto repozitári: 25. 12. 2026 to bolo 2,0 GB z 2,8 GB, takže
+snapshot má približne 0,8 GB. Obnova takého snapshotu vyžaduje aj repozitár
+s commitom z manifestu. Odporúčaný cron: denne po zálohe poskytovateľa. Obnova a overenie
 podľa `tools/restore/README.md`. Zápis cron úloh na serveri je produkčný zásah,
 ktorý vyžaduje samostatné rozhodnutie vlastníka.
 

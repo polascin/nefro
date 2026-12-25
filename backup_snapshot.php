@@ -11,6 +11,9 @@ declare(strict_types=1);
  *      (tabuľky, pohľady, triggery, procedúry, udalosti),
  *   2. tar archív súborových adresárov, ktoré nie sú v gite (pdf, img, uploads,
  *      private/publications) — po dumpe; spoločný časový bod vyžaduje zastavenie všetkých zápisov,
+ *      S --git-dir sa súbory, ktorých obsah je zhodný s commitom v gite, do taru
+ *      nedávajú; ich zoznam s hashmi je v git-files.tsv a obnova ich berie z gitu
+ *      (tools/restore/assemble.py). Bez dostupného gitu vznikne plný archív,
  *   3. manifest s počtami riadkov a SHA-256 všetkých výstupov,
  * a odstráni staršie snapshoty nad limit retencie.
  *
@@ -21,13 +24,15 @@ declare(strict_types=1);
  *
  * Použitie:
  *   php backup_snapshot.php [--dest=private/backups] [--paths=pdf,img,uploads,private/publications]
+ *                           [--git-dir=/cesta/nefro.git] [--git-ref=main]
  *                           [--keep=2] [--skip-db] [--skip-files] [--dry-run]
  *
  * Príklad cron jobu (denne o 03:40, po zálohe poskytovateľa):
  *   40 3 * * * /usr/bin/php /path/to/nefro/backup_snapshot.php >> /path/to/nefro/private/backup_snapshot_cron.log 2>&1
  *
  * Návratový kód 0 = snapshot kompletný, 1 = chyba (neúplný snapshot sa označí
- * v manifeste a nepočíta sa do retencie ako platný).
+ * v manifeste a nepočíta sa do retencie ako platný). Pri neočakávanej chybe, napríklad
+ * po vyčerpaní kvóty, sa rozrobený snapshot odstráni, aby neblokoval zápisy webu.
  */
 
 if (php_sapi_name() !== 'cli') {
@@ -120,6 +125,110 @@ function backupTarCommand(string $root, array $paths, string $archive): array
     }
     $command = ['tar', '--exclude=*/.tmp', '--exclude=*/.tmp/*', '-cf', $archive, '-C', $root];
     return ['command' => array_merge($command, $included), 'included' => $included, 'skipped' => $skipped];
+}
+
+/**
+ * Spustí git bez shellu a vráti stdout; pri chybe vyhodí výnimku.
+ *
+ * @param list<string> $arguments
+ */
+function backupGit(string $gitDir, array $arguments, string $input = ''): string
+{
+    // Vstup ide zo súboru, aby sa veľký stdin a stdout navzájom nezablokovali.
+    $stdin = tmpfile();
+    if ($stdin === false || fwrite($stdin, $input) !== strlen($input) || !rewind($stdin)) {
+        throw new RuntimeException('Vstup pre git sa nedá pripraviť.');
+    }
+    $process = proc_open(array_merge(['git', '--git-dir=' . $gitDir], $arguments), [0 => $stdin, 1 => ['pipe', 'w'], 2 => ['null']], $pipes);
+    if (!is_resource($process)) {
+        throw new RuntimeException('git sa nedá spustiť.');
+    }
+    $output = (string) stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+    $code = proc_close($process);
+    fclose($stdin);
+    if ($code !== 0) {
+        throw new RuntimeException('git ' . $arguments[0] . ' skončil kódom ' . $code . '.');
+    }
+    return $output;
+}
+
+/**
+ * Bežné súbory commitu, ktorých objekty v repozitári naozaj existujú.
+ *
+ * @param list<string> $paths
+ * @return array{commit: string, blobs: array<string, array{oid: string, size: int}>}
+ */
+function backupGitBlobs(string $gitDir, string $ref, array $paths): array
+{
+    $commit = trim(backupGit($gitDir, ['rev-parse', '--verify', '--quiet', '--end-of-options', $ref . '^{commit}']));
+    if (preg_match('/^[0-9a-f]{40}$/D', $commit) !== 1) {
+        throw new RuntimeException('Repozitár nevrátil commit SHA-1.');
+    }
+    $candidates = [];
+    foreach (explode("\0", backupGit($gitDir, array_merge(['ls-tree', '-r', '-z', '--full-tree', $commit, '--'], $paths))) as $entry) {
+        // Cesty s riadiacimi znakmi ostanú v tare, zoznam je riadkový.
+        if (preg_match('~^100(?:644|755) blob ([0-9a-f]{40})\t([^\x00-\x1f\x7f]+)$~D', $entry, $m) === 1) {
+            $candidates[$m[2]] = $m[1];
+        }
+    }
+    $sizes = [];
+    $oids = array_values(array_unique($candidates));
+    if ($oids !== []) {
+        foreach (explode("\n", backupGit($gitDir, ['cat-file', '--batch-check'], implode("\n", $oids) . "\n")) as $line) {
+            if (preg_match('/^([0-9a-f]{40}) blob (\d+)$/D', $line, $m) === 1) {
+                $sizes[$m[1]] = (int) $m[2];
+            }
+        }
+    }
+    $blobs = [];
+    foreach ($candidates as $path => $oid) {
+        if (isset($sizes[$oid])) {
+            $blobs[(string) $path] = ['oid' => $oid, 'size' => $sizes[$oid]];
+        }
+    }
+    return ['commit' => $commit, 'blobs' => $blobs];
+}
+
+function backupBlobId(string $file, int $size): string
+{
+    $context = hash_init('sha1');
+    hash_update($context, 'blob ' . $size . "\0");
+    return hash_update_file($context, $file) ? hash_final($context) : '';
+}
+
+/**
+ * Rozdelí súbory na tie, ktoré treba archivovať, a tie, ktorých obsah je v gite.
+ * Rozhoduje hash obsahu, nie názov ani čas zmeny.
+ *
+ * @param list<string> $paths
+ * @param array<string, array{oid: string, size: int}> $blobs
+ * @return array{archive: list<string>, git: list<string>, git_bytes: int}
+ */
+function backupSplitFiles(string $root, array $paths, array $blobs): array
+{
+    $archive = [];
+    $git = [];
+    $gitBytes = 0;
+    foreach ($paths as $path) {
+        $archive[] = $path;
+        $iterator = new RecursiveIteratorIterator(new RecursiveCallbackFilterIterator(
+            new RecursiveDirectoryIterator($root . '/' . $path, FilesystemIterator::SKIP_DOTS | FilesystemIterator::UNIX_PATHS),
+            static fn (SplFileInfo $item): bool => $item->getFilename() !== '.tmp'
+        ), RecursiveIteratorIterator::SELF_FIRST);
+        foreach ($iterator as $item) {
+            $file = $item->getPathname();
+            $relative = substr($file, strlen($root) + 1);
+            $blob = $item->isFile() && !$item->isLink() ? ($blobs[$relative] ?? null) : null;
+            if ($blob !== null && $item->getSize() === $blob['size'] && backupBlobId($file, $blob['size']) === $blob['oid']) {
+                $git[] = sprintf("%s\t%d\t%04o\t%d\t%s", $blob['oid'], $blob['size'], $item->getPerms() & 0777, $item->getMTime(), $relative);
+                $gitBytes += $blob['size'];
+            } else {
+                $archive[] = $relative;
+            }
+        }
+    }
+    return ['archive' => $archive, 'git' => $git, 'git_bytes' => $gitBytes];
 }
 
 /**
@@ -284,6 +393,8 @@ function backupSnapshotMain(array $argv): int
     $dest = $root . '/private/backups';
     $paths = BACKUP_SNAPSHOT_DEFAULT_PATHS;
     $keep = 2;
+    $gitDir = '';
+    $gitRef = 'main';
     $skipDb = false;
     $skipFiles = false;
     $dryRun = false;
@@ -295,6 +406,10 @@ function backupSnapshotMain(array $argv): int
             $paths = array_values(array_filter(array_map('trim', explode(',', $m[1]))));
         } elseif (preg_match('/^--keep=(\d{1,3})$/', $arg, $m) === 1) {
             $keep = max(1, (int) $m[1]);
+        } elseif (preg_match('~^--git-dir=([A-Za-z0-9_./:\\\\-]+)$~D', $arg, $m) === 1) {
+            $gitDir = $m[1];
+        } elseif (preg_match('~^--git-ref=([A-Za-z0-9_][A-Za-z0-9_./-]*)$~D', $arg, $m) === 1) {
+            $gitRef = $m[1];
         } elseif ($arg === '--skip-db') {
             $skipDb = true;
         } elseif ($arg === '--skip-files') {
@@ -385,6 +500,26 @@ function backupSnapshotMain(array $argv): int
             }
         }
 
+        if (!$skipFiles && $tar['included'] !== [] && $gitDir !== '') {
+            try {
+                $source = backupGitBlobs($gitDir, $gitRef, $tar['included']);
+                $split = backupSplitFiles($root, $tar['included'], $source['blobs']);
+                $list = $split['git'] === [] ? '' : implode("\n", $split['git']) . "\n";
+                if (file_put_contents($dir . '/git-files.tsv', $list) !== strlen($list)
+                    || file_put_contents($dir . '/.tar-files', implode("\0", $split['archive']) . "\0") === false) {
+                    throw new RuntimeException('Zoznam súborov sa nedá zapísať.');
+                }
+                $tar['command'] = ['tar', '-cf', $dir . '/files.tar', '-C', $root, '--no-recursion', '--null', '-T', $dir . '/.tar-files'];
+                $manifest['git'] = ['commit' => $source['commit'], 'file' => 'git-files.tsv', 'count' => count($split['git']), 'bytes' => $split['git_bytes']];
+                echo sprintf("Git: %d súborov, %d B je v commite %s\n", count($split['git']), $split['git_bytes'], $source['commit']);
+            } catch (\Throwable $e) {
+                // Radšej väčšia záloha než žiadna.
+                @unlink($dir . '/git-files.tsv');
+                $manifest['warnings'][] = 'Git nedostupný, archív je plný: ' . $e->getMessage();
+                fwrite(STDERR, 'Git nedostupný, vytvára sa plný archív: ' . $e->getMessage() . "\n");
+            }
+        }
+
         if (!$skipFiles && $tar['included'] !== []) {
             $process = proc_open($tar['command'], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, $root);
             if (!is_resource($process)) {
@@ -399,6 +534,7 @@ function backupSnapshotMain(array $argv): int
                 $code = proc_close($process);
                 if ($code !== 0 || !is_file($dir . '/files.tar')) {
                     $failed = true;
+                    @unlink($dir . '/files.tar');
                     $manifest['warnings'][] = 'tar skončil kódom ' . $code . ': ' . trim(preg_replace('/\s+/', ' ', $stderr) ?? '');
                     fwrite(STDERR, "tar zlyhal (kód {$code}).\n");
                 } else {
@@ -410,7 +546,8 @@ function backupSnapshotMain(array $argv): int
             $manifest['warnings'][] = 'Žiadny z požadovaných adresárov neexistuje; súborová časť vynechaná.';
         }
 
-        foreach (['db.sql.gz', 'files.tar'] as $file) {
+        @unlink($dir . '/.tar-files');
+        foreach (['db.sql.gz', 'files.tar', 'git-files.tsv'] as $file) {
             if (is_file($dir . '/' . $file)) {
                 $manifest['sha256'][$file] = hash_file('sha256', $dir . '/' . $file);
             }
@@ -434,6 +571,14 @@ function backupSnapshotMain(array $argv): int
         }
         echo 'RESULT: ', $manifest['result'], "\n";
         return $failed ? 1 : 0;
+    } catch (\Throwable $e) {
+        // Rozrobený snapshot by po vyčerpaní kvóty blokoval zápisy celého webu.
+        if (is_dir($dir)) {
+            backupRemoveDirectory($dir);
+        }
+        fwrite(STDERR, 'Záloha zlyhala, rozrobený snapshot je odstránený: ' . $e->getMessage() . "\n");
+        echo "RESULT: failed\n";
+        return 1;
     } finally {
         flock($lock, LOCK_UN);
         fclose($lock);

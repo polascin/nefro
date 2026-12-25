@@ -546,13 +546,31 @@ Zistený nesúlad medzi zálohou DB poskytovateľa (03:21) a súborovou zálohou
 z predchádzajúceho dňa rieši skript `backup_snapshot.php` v koreni projektu.
 V jednom behu vytvorí SQL dump v jednej transakcii s konzistentným snapshotom
 (tabuľky, pohľady, triggery, procedúry, udalosti) a hneď potom tar archív
-adresárov mimo gitu (`pdf`, `img`, `uploads`, `private/publications`).
+adresárov (`pdf`, `img`, `uploads`, `private/publications`).
 Výstup v `private/backups/<UTC-čas>/` obsahuje `db.sql.gz`, `files.tar`,
 `manifest.json` s počtami riadkov a `SHA256SUMS`. Neúplný snapshot má v
 manifeste `result: incomplete` a retencia ho odstráni prednostne.
+Ak beh zlyhá neočakávane, napríklad po vyčerpaní kvóty, rozrobený snapshot
+sa odstráni hneď a predchádzajúce zostanú.
+
+S `--git-dir` obsahuje `files.tar` iba súbory, ktoré nie sú obsahovo zhodné
+s commitom v gite. Zhodné súbory sú v `git-files.tsv` (hash, veľkosť, práva,
+čas zmeny, cesta), commit je v `manifest.json`. Úplný strom do nového adresára
+zloží `assemble.py`; stačí mu ktorýkoľvek klon s daným commitom:
+
+```bash
+python tools/restore/assemble.py --snapshot private/backups/<UTC> \
+  --git-dir /cesta/k/nefro.git --dest /cesta/k/novemu-adresaru
+```
+
+Nástroj overí `SHA256SUMS` aj hash každého objektu z gitu; chýbajúci alebo
+poškodený objekt obnovu zastaví. Výsledný adresár je súborový vstup pre `run.py`.
+Pred prepisom histórie alebo odstránením commitov z gitu treba urobiť novú
+zálohu, staršie snapshoty by sa inak nemuseli dať obnoviť. Kontrola nástroja:
+`python tools/restore/assemble_test.py`.
 
 Obnova prebieha podľa tohto návodu: `run.py` prijme `db.sql.gz` ako SQL
-archív a rozbalený `files.tar` ako súborový vstup (nástroj prijíma adresár alebo ZIP). DB a súbory sa zachytávajú postupne. Samotný spoločný beh nezaručuje
+archív a rozbalený `files.tar` (pri zálohe s `--git-dir` výstup `assemble.py`) ako súborový vstup (nástroj prijíma adresár alebo ZIP). DB a súbory sa zachytávajú postupne. Samotný spoločný beh nezaručuje
 spoločný časový bod pri súbežných zmenách. Konzistenciu referencií PDF
 a obrázkov treba overiť po obnove; úplná obnova vyžaduje tiež zdrojový kód,
 konfiguráciu a šifrovacie kľúče zo samostatného chráneného úložiska. Skript je overený izolovanými regresiami
