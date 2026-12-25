@@ -145,11 +145,13 @@ $articles[] = [
   </table>
 </div>
 
-<p>K 27. augustu 2026 zostávali lorundrostat, vicadrostat a dexfadrostat skúšanými, neschválenými liekmi. FDA prijal žiadosť o registráciu lorundrostatu a určil cieľový termín rozhodnutia na 22. decembra 2026. Z uvedených štyroch molekúl bolo potvrdené regulačné schválenie iba pre baxdrostat v USA. <a href="#odborny-zdroj-7">[7]</a> <a href="#odborny-zdroj-9">[9]</a> <a href="#odborny-zdroj-10">[10]</a> <a href="#odborny-zdroj-11">[11]</a> <a href="#odborny-zdroj-12">[12]</a></p>
+<p>Z uvedených štyroch molekúl sú v USA schválené dve: baxdrostat od mája 2026 a lorundrostat od decembra 2026. Vicadrostat a dexfadrostat boli pri overení 27. augusta 2026 skúšanými, neschválenými liekmi. <a href="#odborny-zdroj-7">[7]</a> <a href="#odborny-zdroj-9">[9]</a> <a href="#odborny-zdroj-10">[10]</a> <a href="#odborny-zdroj-11">[11]</a> <a href="#odborny-zdroj-12">[12]</a></p>
 
 <p>V randomizovanej štúdii BaxHTN bolo liečených 794 účastníkov s nekontrolovanou alebo rezistentnou hypertenziou. Koncentrácia draslíka nad 6,0&nbsp;mmol/l sa vyskytla u 2,3 % účastníkov pri baxdrostate v dávke 1&nbsp;mg, u 3,0 % pri dávke 2&nbsp;mg a u 0,4 % pri placebe. Tieto údaje sa týkajú konkrétneho skúšania a prahu, nie celkovej frekvencie hyperkaliémie v klinickej praxi. <a href="#odborny-zdroj-6">[6]</a></p>
 
 <p>Americký Úrad pre kontrolu potravín a liečiv (FDA) schválil 15. mája 2026 baxdrostat pod názvom BAXFENDY na prídavnú liečbu dospelých s hypertenziou, ktorá nie je dostatočne kontrolovaná inými liekmi. V americkej informácii o lieku sa vyžaduje sledovanie koncentrácií draslíka a sodíka. Bezpečnosť a účinnosť pri začatí liečby u pacientov s eGFR pod 45&nbsp;ml/min/1,73&nbsp;m² neboli stanovené. Dokument zároveň výslovne uvádza, že neexistujú kontrolované štúdie preukazujúce zníženie kardiovaskulárnych príhod s BAXFENDY. Americké schválenie samo osebe neznamená registráciu ani dostupnosť v Európskej únii alebo na Slovensku; aktuálny stav treba overiť v príslušnej liekovej informácii. <a href="#odborny-zdroj-7">[7]</a></p>
+
+<p>Lorundrostat schválil FDA v decembri 2026 pod názvom LOHYPTO, rozhodnutie oznámil výrobca 21. decembra 2026. Indikácia je podobná: hypertenzia dospelých nedostatočne kontrolovaná inými liekmi, v kombinácii s nimi. Odporúčaná dávka je 50&nbsp;mg raz denne, pri eGFR od 30 do menej ako 60&nbsp;ml/min/1,73&nbsp;m² sa začína dávkou 25&nbsp;mg. Pri eGFR pod 30&nbsp;ml/min/1,73&nbsp;m² bezpečnosť a účinnosť neboli stanovené. Pred liečbou a počas nej treba kontrolovať draslík a sodík. Ani pri tomto lieku neexistuje kontrolovaná štúdia preukazujúca zníženie kardiovaskulárnych príhod. <a href="#odborny-zdroj-12">[12]</a> Podrobný rozbor vrátane údajov pri CKD prináša článok <a href="article.php?slug=lorundrostat-lohypto-schvalenie-fda-hypertenzia-ckd">Lorundrostat schválený v USA: účinný na krvný tlak, bez dôkazu ochrany obličiek</a>.</p>
 
 <h2>CKD: účinok na krvný tlak a zvýšené bezpečnostné nároky</h2>
 
@@ -186,6 +188,7 @@ $articles[] = [
 <h2>Súvisiace články</h2>
 
 <ul>
+  <li><a href="article.php?slug=lorundrostat-lohypto-schvalenie-fda-hypertenzia-ckd">Lorundrostat schválený v USA: účinný na krvný tlak, bez dôkazu ochrany obličiek</a></li>
   <li><a href="article.php?slug=nove-odporucania-hypertenzia-meranie-rozhodnutia">Nové odporúčania pre hypertenziu: od správneho merania ku klinickým rozhodnutiam</a></li>
   <li><a href="article.php?slug=renalna-denervacia-rezistentna-hypertenzia">Renálna denervácia pri rezistentnej hypertenzii</a></li>
   <li><a href="article.php?slug=kombinacna-liecba-ckd-styri-piliere-hranice-dokazov">Kombinačná liečba CKD: štyri piliere a hranice dôkazov</a></li>
@@ -217,9 +220,9 @@ $articles[] = [
 
 <p id="odborny-zdroj-11"><small><em><strong>11. Dexfadrostat pri primárnom aldosteronizme:</strong> Mulatero P, Wuerzner G, Groessl M, et al. Safety and efficacy of once-daily dexfadrostat phosphate in patients with primary aldosteronism: a randomised, parallel group, multicentre, phase 2 trial. <em>EClinicalMedicine.</em> 2024;71:102576. doi: <a href="https://doi.org/10.1016/j.eclinm.2024.102576" target="_blank" rel="noopener noreferrer">10.1016/j.eclinm.2024.102576</a>. PMID 38618204, PMCID PMC11015343. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11015343/" target="_blank" rel="noopener noreferrer">Plný text</a>.</em></small></p>
 
-<p id="odborny-zdroj-12"><small><em><strong>12. Regulačný stav lorundrostatu:</strong> Mineralys Therapeutics, Inc. Quarterly Report on Form 10-Q for the quarter ended June 30, 2026. U.S. Securities and Exchange Commission. FDA prijal žiadosť o registráciu; cieľový termín rozhodnutia je 22. decembra 2026. <a href="https://www.sec.gov/Archives/edgar/data/1933414/000193341426000114/mlys-20260630.htm" target="_blank" rel="noopener noreferrer">SEC filing</a>.</em></small></p>
+<p id="odborny-zdroj-12"><small><em><strong>12. Regulačný zdroj pre lorundrostat:</strong> Mineralys Therapeutics, Inc. LOHYPTO (lorundrostat) tablets, prescribing information. Schválené FDA, december 2026. <a href="https://mineralystx.com/wp-content/uploads/2026/12/Final-Lohypto-PI-122026.pdf" target="_blank" rel="noopener noreferrer">Informácia o lieku (PDF)</a>. <a href="https://ir.mineralystx.com/news-events/press-releases/detail/132/fda-approves-mineralys-therapeutics-lohypto" target="_blank" rel="noopener noreferrer">Tlačová správa výrobcu z 21. decembra 2026</a>.</em></small></p>
 
-<p><small><em><strong>Poznámka k dôkazom:</strong> Bibliografické údaje, regulačný status a číselné výsledky boli overené 27. augusta 2026. Číselné údaje o účinku na krvný tlak vyjadrujú rozdiely v zmene oproti placebu, ak nie je uvedené inak. Albuminúria je náhradný ukazovateľ a uvedené štúdie nepreukázali zníženie rizika zlyhania obličiek. Regulačný status a dostupnosť liekov sa môžu meniť.</em></small></p>
+<p><small><em><strong>Poznámka k dôkazom:</strong> Bibliografické údaje, regulačný status a číselné výsledky boli overené 27. augusta 2026, údaje o schválení lorundrostatu 25. decembra 2026. Číselné údaje o účinku na krvný tlak vyjadrujú rozdiely v zmene oproti placebu, ak nie je uvedené inak. Albuminúria je náhradný ukazovateľ a uvedené štúdie nepreukázali zníženie rizika zlyhania obličiek. Regulačný status a dostupnosť liekov sa môžu meniť.</em></small></p>
 
 <p><small><em>Text má odborný informačný charakter a nenahrádza individuálne klinické rozhodovanie ani aktuálnu informáciu o lieku. Diagnostika sekundárnej hypertenzie, úprava liečby a monitorovanie elektrolytov a funkcie obličiek sa musia prispôsobiť konkrétnemu pacientovi, komorbiditám a platným miestnym odporúčaniam.</em></small></p>
 HTML,
