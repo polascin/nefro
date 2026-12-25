@@ -150,7 +150,7 @@ function searchNormalizeSk(string $text): string
 }
 
 /**
- * @return array<string, string>  normalizovaný tvar => pôvodný token
+ * @return array<int|string, string>  normalizovaný tvar => pôvodný token (číselný kľúč PHP mení na int)
  */
 function searchTokenize(string $rawQuery): array
 {
@@ -199,7 +199,7 @@ function searchFtIndexExists(PDO $pdo): bool
 }
 
 /**
- * @param array<string, string> $tokens
+ * @param array<int|string, string> $tokens
  * @return array<string, mixed>
  */
 function doArticleSearch(
@@ -279,7 +279,7 @@ function searchArticles(PDO $pdo, string $rawQuery, int $page, int $perPage): ar
 }
 
 /**
- * @param array<string, string> $tokens
+ * @param array<int|string, string> $tokens
  * @return array<string, mixed>
  */
 function searchViaFullText(
@@ -339,7 +339,7 @@ function searchViaFullText(
 }
 
 /**
- * @param array<string, string> $tokens
+ * @param array<int|string, string> $tokens
  * @return array<string, mixed>
  */
 function searchViaLike(
@@ -361,6 +361,7 @@ function searchViaLike(
     $idx = 0;
 
     foreach ($tokens as $norm => $orig) {
+        $norm = (string) $norm;
         $term = $useNormalized ? $norm : $orig;
         $term = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $term);
         $pattern = '%' . $term . '%';
@@ -427,7 +428,7 @@ function searchViaLike(
 }
 
 /**
- * @param array<string, string> $tokens
+ * @param array<int|string, string> $tokens
  */
 function buildSearchSnippet(
     string $htmlContent,
@@ -449,6 +450,7 @@ function buildSearchSnippet(
     $firstPos = mb_strlen($text, "UTF-8");
 
     foreach ($tokens as $norm => $orig) {
+        $norm = (string) $norm;
         $pos = mb_stripos($text, $orig, 0, "UTF-8");
         if ($pos !== false && $pos < $firstPos) {
             $firstPos = $pos;
@@ -481,12 +483,13 @@ function buildSearchSnippet(
 /**
  * Prijíma čistý text; escapovanie aj zvýraznenie vykoná v jednom priechode.
  *
- * @param array<string, string> $tokens
+ * @param array<int|string, string> $tokens
  */
 function highlightSearchTerms(string $text, array $tokens): string
 {
     $terms = [];
     foreach ($tokens as $norm => $orig) {
+        $norm = (string) $norm;
         foreach ([$orig, $norm] as $term) {
             if (mb_strlen($term, 'UTF-8') >= SEARCH_MIN_LEN) {
                 $terms[$term] = $term;
@@ -515,13 +518,14 @@ function highlightSearchTerms(string $text, array $tokens): string
 
 /**
  * @param array<string, mixed> $row
- * @param array<string, string> $tokens
+ * @param array<int|string, string> $tokens
  * @return list<string>
  */
 function detectMatchFields(array $row, array $tokens): array
 {
     $fields = [];
     foreach ($tokens as $norm => $orig) {
+        $norm = (string) $norm;
         if (
             !in_array("title", $fields, true) &&
             (mb_stripos((string) ($row["title"] ?? ""), $orig) !== false ||

@@ -141,4 +141,25 @@ searchTest(strip_tags($unicode) === 'Obličky', 'Zvýraznenie zachová diakritik
 $snippet = buildSearchSnippet('<p>&lt;img src=x onerror=alert(1)&gt; obličky</p>', searchTokenize('obličky'));
 searchTest(!str_contains($snippet, '<img') && str_contains($snippet, '&lt;img'), 'Snippet nesmie dekódovaním vytvoriť aktívne HTML.');
 
+// PHP mení číselný kľúč "2026" na int; so strict_types na tom vyhľadávanie padalo.
+$numeric = searchTokenize('2026 KDIGO');
+searchTest(array_key_first($numeric) === 2026, 'Test vyžaduje číselný kľúč tokenu.');
+$numericFailures = [];
+foreach ([
+    'detectMatchFields' => static fn (): bool => detectMatchFields(['title' => 'Nefrológia', 'excerpt' => 'Rok 2026', 'content_preview' => ''], $numeric) === ['excerpt'],
+    'buildSearchSnippet' => static fn (): bool => str_contains(buildSearchSnippet('<p>Odporúčania 2026</p>', $numeric), '<mark class="search-hl">2026</mark>'),
+    'highlightSearchTerms' => static fn (): bool => highlightSearchTerms('Rok 2026', $numeric) === 'Rok <mark class="search-hl">2026</mark>',
+    'searchViaLike, originál' => static fn (): bool => searchViaLike($like, [2026 => '2026'], 0, 2, false)['total'] === 0,
+    'searchViaLike, normalizované' => static fn (): bool => searchViaLike($like, [2026 => '2026'], 0, 2, true)['total'] === 0,
+] as $name => $check) {
+    try {
+        if (!$check()) {
+            $numericFailures[] = $name . ': nesprávny výsledok';
+        }
+    } catch (TypeError $e) {
+        $numericFailures[] = $name . ': ' . $e->getMessage();
+    }
+}
+searchTest($numericFailures === [], "Číselný výraz:\n" . implode("\n", $numericFailures));
+
 echo "Search: $checks PASS\n";
