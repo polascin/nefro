@@ -55,6 +55,13 @@ if (!function_exists('siteChangelogEntries')) {
     {
         return [
             [
+                'date' => '2026-12-25 09:42',
+                'category' => 'portal',
+                'title' => 'Vyhľadávanie čísel a rokov',
+                'description' => 'Hľadanie so samostatným číslom, napríklad rokom 2026, sa končilo chybou servera. Už zobrazí výsledky.',
+                'url' => 'search.php',
+            ],
+            [
                 'date' => '2026-12-20 11:42',
                 'category' => 'calculators',
                 'title' => 'Porovnanie uložených výpočtov aj bez JavaScriptu',
