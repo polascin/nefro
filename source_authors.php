@@ -1185,5 +1185,11 @@ function getSourceArticleAuthors(): array {
         'ahus-transplantacia-oblicky-katalansky-konsenzus' => ['Ignacio Revuela', 'Gema Ariceta', 'Carla Burballa', 'Christian Cordoba', 'Álvaro Madrid', 'Anna Manonelles', 'Anna Vila', 'Francesc Moreso'],
         // Transplantation 2026, doi 10.1097/TP.0000000000005948, PMID 43239798; autori overení v PubMed 2026-12-25.
         'best-fluids-vyvazeny-krystaloid-naklady-transplantacia' => ['Winnie Chen', 'Martin Howell', 'Kirsten Howard', 'David W Johnson', 'Carmel Hawley', 'Magid Fahim', 'Elaine M Pascoe', 'Charani Kiriwandeniya', 'Laura E Hickey', 'Liza Vergara', 'Pushparaj Velayudham', 'Andreea Zaharia', 'Hayley Candler', 'Julie Varghese', 'Donna Reidlinger', 'Steven J Chadban', 'Michael G Collins'],
+        // Clin Transplant 2026;40(12):e70787, doi 10.1111/ctr.70787, PMID 43159217; autori overení v PubMed 2026-12-26.
+        'ldl-cholesterol-statiny-po-transplantacii-oblicky-trinetx' => ['Meron Zeleke', 'Nilang Patel', 'Dhiren Kumar', 'Pawan Sinhmar', 'Sindhura Bobba', 'Amber B Paulus', 'Scott Silvey', 'Sriram Sriperumbuduri', 'Gaurav Gupta'],
+        // JAMA Netw Open 2026;9(12):e2648479, doi 10.1001/jamanetworkopen.2026.48479, PMID 43165173; autori overení v PubMed 2026-12-26.
+        'normoalbuminuria-acr-pod-3-ckd-mortalita-svedsky-register' => ['Charikleia Chrysostomou', 'Peter Barany', 'Juan-Jesus Carrero', 'Marie Evans', 'Anne-Laure Faucon'],
+        // Front Immunol 2026;17:2001430, doi 10.3389/fimmu.2026.2001430, PMID 43162619; autori overení v PubMed 2026-12-26.
+        'vzv-bunkova-imunita-elispot-kandidati-transplantacie-oblicky' => ['Seong Hwan Jo', 'Hyeyoung Lee', 'Seo-A Park', 'Hye-Sun Park', 'Byung Ha Chung', 'Sun Cheol Park', 'Young Kyoung You', 'Eun-Jee Oh'],
     ];
 }
