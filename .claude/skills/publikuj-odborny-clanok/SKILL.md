@@ -360,7 +360,7 @@ Keď požiada, platia tieto body:
    `contentMimeType: text/plain` a `textContent`; konektor ho prevedie na Dokument Google.
 
 4. Príspevok aj s obrázkom zverejni na `x.com/polascin`, `facebook.com/lubomir.polascin`,
-   `linkedin.com/in/lubomirpolascin` a `threads.com/@lubomirpolascin`.
+   `linkedin.com/in/lubomirpolascin` a `threads.com/@polascin`.
 
    ⚠️ **Overené opakovane 1., 3. a 8. 11. 2026:** pre X, Facebook, LinkedIn ani
    Threads nie je pripojený žiadny MCP konektor. Pred odkazom na konektor vždy over
