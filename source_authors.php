@@ -25,6 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'comet-aki-mikrobubliny-a-mozgove-mikroembolie' => ['Gabor Erdoes', 'Swen Mühlematter', 'Markus Huber', 'Beatrice Kobel', 'Monika P Stucki', 'Joerg C Schefold', 'Dominik E Uehlinger'],
         'peritonealna-dialyza-hemodialyza-riziko-hospitalizacie' => ['Luis Arellan Bravo', 'Marshory Gabriella Nacion Garcia', 'Joshi Acosta Barriga'],
         'prchave-latky-v-dychu-hemodialyza' => ['Xi Yang', 'Bo Zhang', 'Jiarong Ding', 'Tao Huang', 'Xiurong Ju', 'Lingyan Wu', 'Fangren Shi', 'Ping Liu', 'Meihua Guo', 'Jingfang Chen', 'Xiaoyang Tao'],
         'priznaky-po-zacati-hemodialyzy-reset-dialysis' => ['David Collister', 'Rocio Ayala Romero', 'Micheli Bevilacqua', 'Philip Britz-McKibbin', 'Remi Goupil', 'Gregory L. Hundemer', 'Gwen Herrington', 'Shun Fu Lee', 'Adeera Levin', 'Annie-Claire Nadeau-Fredette', 'Guillaume Pare', 'Eugene P. Rhee', 'Rob R. Quinn', 'Samuel A. Silver', 'Rita S. Suri', 'Navdeep Tangri', 'Christie Sathianathan', 'Karthik Tennankore', 'Ann Young', 'Michael Walsh'],
