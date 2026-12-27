@@ -406,9 +406,9 @@ function backupSnapshotMain(array $argv): int
             $paths = array_values(array_filter(array_map('trim', explode(',', $m[1]))));
         } elseif (preg_match('/^--keep=(\d{1,3})$/', $arg, $m) === 1) {
             $keep = max(1, (int) $m[1]);
-        } elseif (preg_match('~^--git-dir=([A-Za-z0-9_./:\\\\-]+)$~D', $arg, $m) === 1) {
+        } elseif (preg_match('~^--git-dir=([A-Za-z0-9_./:\\\\-]+)$~D', $arg, $m) === 1 && !str_contains($m[1], '..')) {
             $gitDir = $m[1];
-        } elseif (preg_match('~^--git-ref=([A-Za-z0-9_][A-Za-z0-9_./-]*)$~D', $arg, $m) === 1) {
+        } elseif (preg_match('~^--git-ref=([A-Za-z0-9_][A-Za-z0-9_./-]*)$~D', $arg, $m) === 1 && !str_contains($m[1], '..')) {
             $gitRef = $m[1];
         } elseif ($arg === '--skip-db') {
             $skipDb = true;

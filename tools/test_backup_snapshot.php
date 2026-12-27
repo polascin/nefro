@@ -98,6 +98,10 @@ backupTest($code === 0 && str_contains($out, 'Dry run') && str_contains($out, 'v
 backupTest($code === 2, 'Neznámy parameter vracia kód 2.');
 [$code] = $run(['--dest=../mimo', '--dry-run']);
 backupTest($code === 2, 'Cesta s .. sa odmietne.');
+[$code] = $run(['--git-dir=../iny.git', '--dry-run']);
+backupTest($code === 2, 'Git adresár s .. sa odmietne.');
+[$code] = $run(['--git-ref=main/../../iny', '--dry-run']);
+backupTest($code === 2, 'Git referencia s .. sa odmietne.');
 
 // An incomplete invocation must fail and must not prune a previous usable backup.
 $partialDest = $dest . '/partial';
