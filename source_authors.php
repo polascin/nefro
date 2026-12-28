@@ -25,6 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'hemodiafiltracia-giessen-patdesiat-rokov-trvanie-dialyzy' => ['Volker Wizemann', 'Franz Techert', 'Faeq Husain‐Syed', 'Thiago Reis', 'Claudio Ronco'],
         'meditacia-vsimavosti-pocas-hemodialyzy-kvalita-zivota' => ['Hossam Alhawatmeh', 'Anas Shorfat', 'Issa Hweidi', 'Nezam Nusair', 'Sawsan Abuhammad', 'Ibrahim Alasqah'],
         'comet-aki-mikrobubliny-a-mozgove-mikroembolie' => ['Gabor Erdoes', 'Swen Mühlematter', 'Markus Huber', 'Beatrice Kobel', 'Monika P Stucki', 'Joerg C Schefold', 'Dominik E Uehlinger'],
         'peritonealna-dialyza-hemodialyza-riziko-hospitalizacie' => ['Luis Arellan Bravo', 'Marshory Gabriella Nacion Garcia', 'Joshi Acosta Barriga'],
