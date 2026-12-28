@@ -215,6 +215,7 @@ if (PHP_OS_FAMILY === 'Windows' && is_dir($copy . '/.git/objects')) {
         }
     }
 }
+
 backupRemoveDirectory($root);
 backupTest(!is_dir($root), 'Upratanie dočasného koreňa.');
 
