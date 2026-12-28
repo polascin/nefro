@@ -65,7 +65,7 @@ $articles[] = [
     'author'       => 'MUDr. Ľubomír Polaščín',  // autor projektu; pôvodných autorov zdroja pridaj do source_authors.php (slug → mená)
     'published_at' => date('Y-m-d H:i:s'),   // ← dátum + čas zverejnenia (upraviť ak treba)
     'is_top'       => 0,                     // ← 1 ak má byť featured
-    'excerpt'      => 'Metaanalýza desiatich štúdií: do 24 mesiacov po ukončení udržiavacej imunosupresie nastal renálny relaps u 28,8 % pacientov. Noninferiorita voči pokračovaniu liečby sa nepreukázala.',
+    'excerpt'      => 'V dvoch štúdiách s úplným 24-mesačným sledovaním nastal po ukončení udržiavacej imunosupresie renálny relaps u 28,8 % pacientov. Noninferiorita voči pokračovaniu liečby sa nepreukázala.',
     'content'      => <<<'HTML'
 <p>V dvoch štúdiách, ktoré všetkých pacientov sledovali 24 mesiacov, sa lupusová nefritída po plánovanom ukončení udržiavacej imunosupresie vrátila u 28,8 % z nich. Nová metaanalýza zároveň pripomína, že bezpečnosť ukončenia liečby sa v porovnaní s jej pokračovaním zatiaľ nepodarilo potvrdiť. [1]</p>
 <p>Pre pacienta v dlhodobej remisii z toho nevyplýva doživotná imunosupresia. Vyplýva z toho, že o vysadení treba rozhodovať individuálne, neponáhľať sa s ním a po ňom pacienta naďalej sledovať.</p>

@@ -206,6 +206,16 @@ if ($gitCode !== 0) {
     }
 }
 
+// Git marks its loose objects read-only on Windows. Only normalize objects in this disposable fixture before final teardown.
+if (PHP_OS_FAMILY === 'Windows' && is_dir($copy . '/.git/objects')) {
+    $objects = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($copy . '/.git/objects', FilesystemIterator::SKIP_DOTS));
+    foreach ($objects as $object) {
+        if (!$object->isLink() && $object->isFile() && ($object->getPerms() & 0200) === 0 && !chmod($object->getPathname(), 0600)) {
+            throw new RuntimeException('Cannot clear read-only attribute of a temporary Git object.');
+        }
+    }
+}
+
 backupRemoveDirectory($root);
 backupTest(!is_dir($root), 'Upratanie dočasného koreňa.');
 
