@@ -1194,5 +1194,13 @@ function getSourceArticleAuthors(): array {
         'normoalbuminuria-acr-pod-3-ckd-mortalita-svedsky-register' => ['Charikleia Chrysostomou', 'Peter Barany', 'Juan-Jesus Carrero', 'Marie Evans', 'Anne-Laure Faucon'],
         // Front Immunol 2026;17:2001430, doi 10.3389/fimmu.2026.2001430, PMID 43162619; autori overení v PubMed 2026-12-26.
         'vzv-bunkova-imunita-elispot-kandidati-transplantacie-oblicky' => ['Seong Hwan Jo', 'Hyeyoung Lee', 'Seo-A Park', 'Hye-Sun Park', 'Byung Ha Chung', 'Sun Cheol Park', 'Young Kyoung You', 'Eun-Jee Oh'],
+        // Clin J Am Soc Nephrol 2026, doi 10.2215/CJN.0000001293, PMID 43237258; autori overení v PubMed 2026-12-28.
+        'kardiologicka-rehabilitacia-dialyza-mortalita-rein' => ['Stéphane Roueff', 'Alexandre Panico', 'Cécile Couchoud', 'Bénédicte Sautenet', 'Marie Buzzi', 'Marie-Christine Iliou', 'Hélène Lazareth', 'Adrien Flahault'],
+        // J Am Soc Nephrol 2026, doi 10.1681/ASN.0000001373, PMID 43222448; autori overení v PubMed 2026-12-28.
+        'molekularna-diagnostika-biopsia-transplantovanej-oblicky-mmdx' => ['Gaurav Gupta', 'Stephen R Seelam', 'Niveditha S Girimaji', 'Dhiren Kumar', 'Dipankar Bandyopadhyay', 'Aryan Neupane', 'Irfan Moinuddin', 'Amber Paulus', 'Pawan Sinhmar', 'Miklos Z Molnar', 'Divya Raghavan', 'Sanjiv Anand', 'Georg Bohmig', 'Carsten Herz', 'Vasil Peev', 'Philip Halloran', 'Petra Hrubá', 'Ondrej Viklicky', 'Ambreen Azhar'],
+        // J Nephrol 2026, doi 10.1093/joneph/aajag319, PMID 43226075; autori overení v PubMed 2026-12-28.
+        'ukoncenie-udrziavacej-imunosupresie-lupusova-nefritida' => ['Young Ho Lee', 'Gwan Gyu Song'],
+        // J Intern Med 2026, doi 10.1111/joim.70186, PMID 43229753; autori overení v PubMed 2026-12-28.
+        'inhibitory-sglt2-fimoza-muzi-diabetes-2-typu' => ['Christine Ljungberg', 'Peter Bjødstrup Jensen', 'Øystein Karlstad', 'Hanne Løvdal Gulseth', 'Kari Furu', 'Reimar Wernich Thomsen', 'Anton Pottegård'],
     ];
 }
