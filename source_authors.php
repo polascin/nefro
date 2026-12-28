@@ -25,6 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'meditacia-vsimavosti-pocas-hemodialyzy-kvalita-zivota' => ['Hossam Alhawatmeh', 'Anas Shorfat', 'Issa Hweidi', 'Nezam Nusair', 'Sawsan Abuhammad', 'Ibrahim Alasqah'],
         'comet-aki-mikrobubliny-a-mozgove-mikroembolie' => ['Gabor Erdoes', 'Swen Mühlematter', 'Markus Huber', 'Beatrice Kobel', 'Monika P Stucki', 'Joerg C Schefold', 'Dominik E Uehlinger'],
         'peritonealna-dialyza-hemodialyza-riziko-hospitalizacie' => ['Luis Arellan Bravo', 'Marshory Gabriella Nacion Garcia', 'Joshi Acosta Barriga'],
         'prchave-latky-v-dychu-hemodialyza' => ['Xi Yang', 'Bo Zhang', 'Jiarong Ding', 'Tao Huang', 'Xiurong Ju', 'Lingyan Wu', 'Fangren Shi', 'Ping Liu', 'Meihua Guo', 'Jingfang Chen', 'Xiaoyang Tao'],
