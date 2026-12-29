@@ -1206,5 +1206,23 @@ function getSourceArticleAuthors(): array {
         'ukoncenie-udrziavacej-imunosupresie-lupusova-nefritida' => ['Young Ho Lee', 'Gwan Gyu Song'],
         // J Intern Med 2026, doi 10.1111/joim.70186, PMID 43229753; autori overení v PubMed 2026-12-28.
         'inhibitory-sglt2-fimoza-muzi-diabetes-2-typu' => ['Christine Ljungberg', 'Peter Bjødstrup Jensen', 'Øystein Karlstad', 'Hanne Løvdal Gulseth', 'Kari Furu', 'Reimar Wernich Thomsen', 'Anton Pottegård'],
+        // Hemodial Int 2026, doi 10.1111/hdi.70153, PMID 43231031; autori overení v PubMed 2026-12-29.
+        'fosfor-v-strave-dialyza-zdroj-vstrebatelnost-bielkoviny' => ['Adamasco Cupisti'],
+        // J Nephrol 2026, doi 10.1093/joneph/aajag320, PMID 43242305; autori overení v PubMed 2026-12-29.
+        'adpkd-traviace-tazkosti-uzkost-objem-obliciek-pecene' => ['Seyda Gul Ozcan', 'Yagmur Ersoy', 'Nermin Cansu Tekgol', 'Sabri Sirolu', 'Zeynep Atli', 'Ahmet Murt', 'Mevlut Tamer Dincer', 'Sinan Trabulus', 'Nurhan Seyahi'],
+        // J Am Soc Nephrol 2026, doi 10.1681/ASN.0000001375, PMID 43237262; autori overení v PubMed 2026-12-29.
+        'hypokaliemia-polyuria-nkcc2-darpp-32-koncentracia-mocu' => ['Wataru Harada', 'Yujiro Maeoka', 'Ryo Yakushiji', 'Hiroaki Ariyoshi', 'Yuho Adachi', 'Yosuke Osaki', 'Naoki Ishiuchi', 'Kensuke Sasaki', 'James A McCormick', 'Takao Masaki'],
+        // Nephrol Dial Transplant 2026;42(1):160-175, doi 10.1093/ndt/gfag046, PMID 41773954; autori overení v PubMed 2026-12-29.
+        'hemoadsorpcia-s-hemodialyzou-hahd-medzinarodny-konsenzus' => ['Thiago Reis', 'Vincenzo Cantaluppi', 'Marlies Ostermann', 'Alessandra Brendolan', 'Guang-Yan Cai', 'Laurent Juillard', 'Björn Meijers', 'Lynn Gomez', 'Huu Dung Nguyen', 'Gonzalo Ramírez-Guerrero', 'Matteo Floris', 'Rajasekara Chakravarthi', 'Jolanta Małyszko', 'Dimitris Petras', 'Gerasimos Bamihas', 'Xiaoqiang Ding', 'Ghada Ankawi', 'Mario Cozzolino', 'Faeq Husain-Syed', 'Anna Lorenzin', 'Francisco Maduell', 'Hongli Lin', 'Jonny Lau', 'Claudio Ronco'],
+        // Nephrol Dial Transplant 2026;42(1):145-159, doi 10.1093/ndt/gfag098, PMID 42080834; autori overení v PubMed 2026-12-29.
+        'iga-nefropatia-difuzne-stieranie-pedicel-mcd-kortikoidy' => ['Xiaoli Wen', 'Yang Yang', 'Fang Zeng', 'Xinhua He', 'Daijin Ren', 'Gaosi Xu'],
+        // Hemodial Int 2026, doi 10.1111/hdi.70145, PMID 43230850; autori overení v PubMed 2026-12-29.
+        'mozgova-hmla-prijem-tekutin-hemodialyza-albumin' => ['Emre Erkal', 'Sultan Çeçen'],
+        // Hemodial Int 2026, doi 10.1111/hdi.70139, PMID 43230974; autori overení v PubMed 2026-12-29.
+        'skala-klinickej-krehkosti-sila-stisku-ruky-skrining-dialyza' => ['Julia C Klerk-Oude Heuvel', 'Kyra Lamberink', 'Yolande M Vermeeren', 'Arthur D Moes', 'Jeanette Mulderij', 'Paul A Rootjes', 'Tizza P Zomer'],
+        // Hemodial Int 2026, doi 10.1111/hdi.70156, PMID 43231035; autori overení v PubMed 2026-12-29.
+        'hyperonkoticky-albumin-hypoalbuminemia-hemodialyza-hypotenzia' => ['Yoshitaka Furuto', 'Daiki Yoshino', 'Akio Namikawa', 'Dai Sato', 'Yuko Shibuya'],
+        // Medscape, rozhovor zverejnený 17. 12. 2026; byline overený na verejnej stránke 2026-12-29.
+        'iga-nefropatia-sedem-liekov-proteinuria-egfr-volba-liecby' => ['Arnold B. Alper'],
     ];
 }
