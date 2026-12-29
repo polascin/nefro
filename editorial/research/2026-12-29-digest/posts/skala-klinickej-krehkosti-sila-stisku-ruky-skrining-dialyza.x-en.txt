@@ -1,0 +1,3 @@
+The Clinical Frailty Scale alone misses many frail dialysis patients. Sensitivity rose from 58.3% to 93.8% when grip strength was added, with an AUC of 0.88.
+
+https://nefro.polascin.net/article.php?slug=skala-klinickej-krehkosti-sila-stisku-ruky-skrining-dialyza
