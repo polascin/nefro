@@ -49,6 +49,30 @@ Kódy ukončenia `deploy.sh`: `0` hotovo, `1` brána alebo nasadenie zlyhali
 (produkcia nezmenená), `3` súbory sú nasadené, ale zlyhal UPSERT, PDF alebo
 smoke test.
 
+### Poistka proti zaostávajúcej main
+
+`deploy.sh` nasadenie odmietne (kód `1`, produkcia nezmenená), ak by `HEAD` neobsahoval
+cudzie, už nasadené alebo zálohované commity. Dôvod: 29. 12. 2026 stála produkcia na
+commite, ktorý lokálna `main` nemala, rozdiel vyzeral ako zmazanie a z webu zmizlo šesť
+súborov. Overuje sa:
+
+1. pred bránou, či je bázový commit predkom `HEAD`,
+1. pred bránou, či `HEAD` obsahuje `main` každej zálohy (`git ls-remote`); nedostupná
+   záloha vypíše upozornenie a nasadenie neblokuje,
+1. tesne pred nahratím, či `HEAD` obsahuje commit, na ktorom stojí produkcia. Ak sa
+   nedá zistiť, nasadenie sa odmietne.
+
+Náprava je zlúčenie, nie obídenie. Nasadenie po ňom spustí `post-merge`:
+
+```bash
+git fetch --all && git merge origin/main
+```
+
+Zámerný návrat na staršiu verziu alebo prvé nasadenie na prázdny server povolí
+`NEFRO_DEPLOY_ALLOW_BEHIND=1 hooks/deploy.sh <base-ref>`. Scenáre overuje
+`bash tools/integration/deploy_guard_probe.sh` (bez pripojenia na produkciu, asi 45 s),
+beží aj v integračnej sade.
+
 ### Zálohy (mirrors)
 
 Zoznam remotov, do ktorých sa po commite pushuje, je v `git config nefro.mirrors`

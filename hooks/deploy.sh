@@ -9,6 +9,10 @@ Použitie: hooks/deploy.sh [--dry-run | --remote-commit] [base-ref]
 Bez base-ref nasadí zmeny z posledného commitu. S base-ref nasadí všetky
 zmeny od daného commitu po HEAD. --dry-run iba vypíše plán bez pripojenia.
 --remote-commit vypíše DEPLOY_COMMIT zo servera (na kontrolu driftu) a skončí.
+
+Nasadenie sa odmietne, ak HEAD neobsahuje commit, na ktorom stojí produkcia,
+alebo main niektorej zálohy. NEFRO_DEPLOY_ALLOW_BEHIND=1 to vedome obíde
+(napr. zámerný návrat na staršiu verziu alebo prvé nasadenie).
 EOF
 }
 
@@ -188,34 +192,85 @@ sftp_batch() {
 	return 1
 }
 
-# Vypíše DEPLOY_COMMIT z produkčného deploy_info.php a skončí. Pri neúspechu
-# končí nenulovo, aby si volajúci mohol zvoliť vlastný fallback.
-if ((REMOTE_COMMIT_ONLY)); then
-	setup_sftp
-	RC_BATCH=$(mktemp "${TMPDIR:-/tmp}/nefro_rc_batch_XXXXXX") || exit 1
-	RC_INFO=$(mktemp "${TMPDIR:-/tmp}/nefro_rc_info_XXXXXX") || {
-		rm -f "$RC_BATCH"
+# Vypíše DEPLOY_COMMIT z produkčného deploy_info.php. Beží v podprocese, aby sa
+# dočasné súbory upratali samy a nezmenili trap volajúceho.
+read_remote_commit() (
+	batch=$(mktemp "${TMPDIR:-/tmp}/nefro_rc_batch_XXXXXX") || exit 1
+	info=$(mktemp "${TMPDIR:-/tmp}/nefro_rc_info_XXXXXX") || {
+		rm -f "$batch"
 		exit 1
 	}
-	trap 'rm -f "$RC_BATCH" "$RC_INFO"' EXIT
+	trap 'rm -f "$batch" "$info"' EXIT
 	{
 		printf 'get "%s" "%s"\n' \
 			"$(sftp_escape "$REMOTE_PATH/deploy_info.php")" \
-			"$(sftp_local_path "$RC_INFO")"
+			"$(sftp_local_path "$info")"
 		printf 'quit\n'
-	} >"$RC_BATCH"
-	if ! sftp_batch "$RC_BATCH" >/dev/null; then
+	} >"$batch"
+	if ! sftp_batch "$batch" >/dev/null; then
 		echo "[deploy] Nepodarilo sa načítať vzdialený deploy_info.php." >&2
 		exit 1
 	fi
-	REMOTE_COMMIT=$(sed -n "s/.*DEPLOY_COMMIT'[[:space:]]*,[[:space:]]*'\([0-9a-fA-F]\{4,40\}\)'.*/\1/p" "$RC_INFO" | head -1)
-	if [[ -z $REMOTE_COMMIT ]]; then
+	commit=$(sed -n "s/.*DEPLOY_COMMIT'[[:space:]]*,[[:space:]]*'\([0-9a-fA-F]\{4,40\}\)'.*/\1/p" "$info" | head -1)
+	if [[ -z $commit ]]; then
 		echo "[deploy] Vo vzdialenom deploy_info.php chýba DEPLOY_COMMIT." >&2
 		exit 1
 	fi
-	printf '%s\n' "$REMOTE_COMMIT"
-	exit 0
+	printf '%s\n' "$commit"
+)
+
+# Pri neúspechu končí nenulovo, aby si volajúci mohol zvoliť vlastný fallback.
+if ((REMOTE_COMMIT_ONLY)); then
+	setup_sftp
+	read_remote_commit
+	exit $?
 fi
+
+# --- Poistka proti nasadeniu zo zaostávajúcej main ---
+# 2026-12-29: produkcia stála na commite, ktorý lokálna main neobsahovala. Rozdiel
+# base..HEAD preto vyzeral ako zmazanie a z produkcie zmizlo šesť cudzích súborov.
+contains_commit() {
+	git rev-parse --quiet --verify "${1}^{commit}" >/dev/null 2>&1 &&
+		git merge-base --is-ancestor "$1" "$DEPLOY_HEAD"
+}
+
+refuse_behind() {
+	echo "[deploy] ODMIETNUTÉ: $1" >&2
+	echo "[deploy] Nasadenie by mohlo zmazať alebo vrátiť cudzie zmeny; produkcia nebola zmenená." >&2
+	echo "[deploy] Zosúlaď: git fetch --all && git merge origin/main (nasadenie potom spustí post-merge)." >&2
+	exit 1
+}
+
+check_production_commit() {
+	local commit
+	commit=$(read_remote_commit) || refuse_behind "commit produkcie sa nedá zistiť, bez neho nemožno overiť, čo by sa prepísalo."
+	contains_commit "$commit" || refuse_behind "produkcia stojí na $commit, ktorý HEAD $(git rev-parse --short "$DEPLOY_HEAD") neobsahuje."
+}
+
+check_mirrors() {
+	local mirrors remote listing sha attempt
+	mirrors=$(git config --get nefro.mirrors || echo "server origin")
+	for remote in $mirrors; do
+		git remote get-url "$remote" >/dev/null 2>&1 || continue
+		listing=""
+		for attempt in 1 2 3; do
+			listing=$(GIT_TERMINAL_PROMPT=0 git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=20 \
+				ls-remote "$remote" refs/heads/main 2>/dev/null) && break
+			listing="nedostupné"
+			((attempt < 3)) && sleep "$attempt"
+		done
+		if [[ $listing == nedostupné ]]; then
+			# Vývoj nezávisí od záloh; rozhodujúca je kontrola samotnej produkcie.
+			echo "[deploy] UPOZORNENIE: záloha $remote je nedostupná, jej main sa neporovnala." >&2
+			continue
+		fi
+		sha=${listing%%[[:space:]]*}
+		[[ -z $sha ]] && continue
+		contains_commit "$sha" || refuse_behind "$remote/main (${sha:0:8}) obsahuje commity, ktoré v HEAD chýbajú."
+	done
+}
+
+ALLOW_BEHIND=${NEFRO_DEPLOY_ALLOW_BEHIND:-0}
 
 IGNORE_FILE=${NEFRO_DEPLOY_IGNORE_FILE:-"$REPO_ROOT/hooks/deploy-ignore.txt"}
 declare -a PATHSPECS=(.)
@@ -276,6 +331,9 @@ done
 echo "[deploy] Upload: ${#UPLOADS[@]}, zmazanie: ${#DELETES[@]}"
 
 if ((DRY_RUN)); then
+	if [[ -n $BASE_REF ]] && ! contains_commit "$BASE_REF"; then
+		echo "[deploy] UPOZORNENIE: HEAD neobsahuje $BASE_REF; skutočné nasadenie by sa odmietlo." >&2
+	fi
 	for path in ${UPLOADS[@]+"${UPLOADS[@]}"}; do
 		printf '[deploy] PUT %s\n' "$path"
 	done
@@ -283,6 +341,16 @@ if ((DRY_RUN)); then
 		printf '[deploy] RM  %s\n' "$path"
 	done
 	exit 0
+fi
+
+# Rýchle odmietnutie ešte pred bránou, ktorá trvá minúty.
+if [[ $ALLOW_BEHIND == 1 ]]; then
+	echo "[deploy] UPOZORNENIE: kontrola zaostávania je vypnutá (NEFRO_DEPLOY_ALLOW_BEHIND=1)." >&2
+else
+	if [[ -n $BASE_REF ]]; then
+		contains_commit "$BASE_REF" || refuse_behind "HEAD neobsahuje bázový commit $BASE_REF."
+	fi
+	check_mirrors
 fi
 
 # Integračná sada (Docker) nahrádza GitHub „Regression gate“ na main. Ak ju
@@ -340,6 +408,9 @@ if [[ $(git rev-parse HEAD) != "$DEPLOY_HEAD" || $(git symbolic-ref --quiet --sh
 fi
 
 setup_sftp
+
+# Až tesne pred nahratím: počas brány mohla nasadiť iná relácia alebo počítač.
+[[ $ALLOW_BEHIND == 1 ]] || check_production_commit
 
 BATCH_FILE=$(mktemp "${TMPDIR:-/tmp}/nefro_deploy_batch_XXXXXX") || exit 1
 DEPLOY_INFO=$(mktemp "${TMPDIR:-/tmp}/nefro_deploy_info_XXXXXX") || {

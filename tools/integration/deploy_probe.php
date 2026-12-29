@@ -61,6 +61,10 @@ SHELL);
 #!/usr/local/bin/php
 <?php
 $batch = $argv[array_search('-b', $argv, true) + 1];
+if (preg_match('/^get "[^"]+" "([^"]+)"$/m', file_get_contents($batch), $get)) {
+    file_put_contents($get[1], "<?php\ndefine('DEPLOY_COMMIT', '" . getenv('NEFRO_SHA') . "');\n");
+    exit(0);
+}
 preg_match_all('/^put "([^"]+)" "([^"]+)"$/m', file_get_contents($batch), $matches, PREG_SET_ORDER);
 $payload = [];
 foreach ($matches as $match) { $payload[basename($match[2])] = file_get_contents($match[1]); }
