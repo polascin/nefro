@@ -26,11 +26,7 @@ push_mirrors() {
 	for remote in $mirrors; do
 		git remote get-url "$remote" >/dev/null 2>&1 || continue
 		any=1
-		if git push --quiet "$remote" "HEAD:refs/heads/$BRANCH" 2>/dev/null; then
-			echo "[post-commit] Záloha: $BRANCH -> $remote"
-		else
-			echo "[post-commit] Záloha do $remote zlyhala (produkcie sa to netýka)." >&2
-		fi
+		bash "$REPO_ROOT/hooks/push_mirror.sh" "$remote" "$BRANCH" post-commit || true
 	done
 	((any)) || echo "[post-commit] Žiadny záložný remote nie je nastavený (git config nefro.mirrors)." >&2
 }

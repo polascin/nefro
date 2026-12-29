@@ -60,6 +60,9 @@ Zoznam remotov, do ktorých sa po commite pushuje, je v `git config nefro.mirror
 - `origin`: GitHub, ak ho chceš ponechať ako zrkadlo. Pokiaľ je `main` na GitHube
   chránená, push odmietne a hook to len oznámi.
 
+Push do každej zálohy robí `hooks/push_mirror.sh`: tri pokusy s odstupom 5 a 15 s
+(spojenie na hosting občas prerušovane zlyhá), potom vypíše skutočnú chybu Gitu.
+
 Obnova z repozitára na serveri:
 
 ```bash

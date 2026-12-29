@@ -71,11 +71,7 @@ DEPLOY_RC=$?
 MIRRORS=$(git config --get nefro.mirrors || echo "server origin")
 for remote in $MIRRORS; do
 	git remote get-url "$remote" >/dev/null 2>&1 || continue
-	if git push --quiet "$remote" "HEAD:refs/heads/$BRANCH" 2>/dev/null; then
-		echo "[post-merge] Záloha: $BRANCH -> $remote"
-	else
-		echo "[post-merge] Záloha do $remote zlyhala (produkcie sa to netýka)." >&2
-	fi
+	bash "$REPO_ROOT/hooks/push_mirror.sh" "$remote" "$BRANCH" post-merge || true
 done
 
 exit "$DEPLOY_RC"
