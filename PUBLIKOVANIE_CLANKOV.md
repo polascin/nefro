@@ -44,6 +44,26 @@ poľom `category` a tým, kde sú vypísané.
 > Deterministický postup pre automatizované pridanie aj regeneráciu. Skript je
 > **idempotentný UPSERT** — ten istý súbor sa používa na vloženie aj na úpravu.
 
+### 0) Predletová kontrola (povinná, pred písaním článku)
+
+```bash
+sh tools/publish_preflight.sh
+```
+
+V PowerShelli: `& 'C:\Program Files\Git\bin\sh.exe' tools/publish_preflight.sh`.
+Overí vetvu, hooky, zaostávanie za `origin/main`, nesledované súbory, ktoré by
+prekážali zlúčeniu, dostupnosť zálohy `server` a produkcie a spustí lokálnu bránu.
+Pri chybe najprv odstráň príčinu; bránu neobchádzaj. Dôvod: 28. 12. 2026 sa chyba
+testu zálohovania na Windows ukázala až pri commite hotových článkov.
+
+- Pracovnú kópiu nezakladaj v `.claude/`, vzdialené nástroje tam nemajú povolený
+  zápis. Použi hlavný checkout alebo `tmp/` (ignorovaný Gitom).
+- Pri nahrávaní obrázkov konektorom Google Drive nastav
+  `disableConversionToGoogleType: true`, inak z PNG vznikne dokument Google.
+- Príspevky na sociálne siete zverejni až po HTTP 200 článku.
+- Súhrnné číslo z metaanalýzy uvádzaj v perexe aj v príspevku s tým menovateľom,
+  z ktorého pochádza (napr. „v dvoch štúdiách“), nie s počtom všetkých štúdií.
+
 ### A) Pridať nový článok
 
 1. **Vyber šablónu podľa kategórie** a skopíruj na `add_<slug>_article.php`:
