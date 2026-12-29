@@ -25,6 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'odstranovanie-fosfatov-pri-dialyze' => ['Andrew Davenport'],
         'zamestnanost-pri-dialyze' => ['Erwin I. Campos', 'B. Patricia Mosqueda', 'Josefina Méndez', 'Gina Toribio Castillo', 'Sergio Hernández-Ordóñez', 'Yamile Anaya-Jiménez', 'Elianny S. Polanco', 'Zulma Lara', 'Marcia Abreu', 'Juancarlos Durán P.', 'Miguel Angel Cuevas-Budhart', 'J. Emilio Sánchez-Álvarez', 'Alfonso Ramos-Sánchez'],
         'severska-chodza-pri-dialyze-pocet-krokov' => ['Rita Suri', 'Louise Moist', 'Charmaine E Lok', 'Elham Sabri', 'Lauren Elliott', 'Catherine M Clase', 'Deborah Zimmerman'],
         'hemodiafiltracia-giessen-patdesiat-rokov-trvanie-dialyzy' => ['Volker Wizemann', 'Franz Techert', 'Faeq Husain‐Syed', 'Thiago Reis', 'Claudio Ronco'],
