@@ -1224,5 +1224,13 @@ function getSourceArticleAuthors(): array {
         'hyperonkoticky-albumin-hypoalbuminemia-hemodialyza-hypotenzia' => ['Yoshitaka Furuto', 'Daiki Yoshino', 'Akio Namikawa', 'Dai Sato', 'Yuko Shibuya'],
         // Medscape, rozhovor zverejnený 17. 12. 2026; byline overený na verejnej stránke 2026-12-29.
         'iga-nefropatia-sedem-liekov-proteinuria-egfr-volba-liecby' => ['Arnold B. Alper'],
+        // Medscape News Europe, 17. 12. 2026; autorka podľa bylinu, overené 2026-12-29.
+        'bielkovinove-doplnky-srvatka-kreatin-oblickove-kamene' => ['Nathalie Raffier'],
+        // Subst Use Addctn J 2026, doi 10.1177/29767342261503910, PMID 43131395; autori overení v PubMed 2026-12-29.
+        'agonisty-glp1-zavislost-od-opioidov-buprenorfin-oblicky' => ['Thao Do Vy Le', 'Susan Regan', 'Sarah Elizabeth Wakeman'],
+        // Medscape Medical News, 16. 12. 2026; autorka podľa bylinu, overené 2026-12-29.
+        'alkohol-kanabis-usmernenie-acc-aha-2026-ckd-transplantacia' => ['Lois Anzelowitz Levine'],
+        // Proc Natl Acad Sci U S A 2026, doi 10.1073/pnas.2619192123, PMID 42636373; autori overení v PubMed 2026-12-29.
+        'sars-cov-2-unik-t-lymfocytom-hla-transplantacia-dialyza' => ['Ekaterina D Riumina', 'Evgeniia I Alekseeva', 'Galya V Klink', 'Stepan Feigin', 'Iaroslava Vinogradova', 'Natalia Ivanova', 'Dmitry Dianov', 'Ksenia Zornikova', 'Vassa Davydova', 'Apollinariya Bogolyubova', 'Georgii A Bazykin'],
     ];
 }
