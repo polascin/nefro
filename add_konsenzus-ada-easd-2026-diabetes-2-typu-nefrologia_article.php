@@ -21,7 +21,7 @@ $articles[] = [
     'title'        => 'Konsenzus ADA a EASD 2026: diabetes 2. typu prestáva byť ochorením glykémie',
     'slug'         => 'konsenzus-ada-easd-2026-diabetes-2-typu-nefrologia',
     'author'       => 'MUDr. Ľubomír Polaščín',  // autor projektu; pôvodných autorov zdroja pridaj do source_authors.php (slug → mená)
-    'published_at' => date('Y-m-d H:i:s'),   // ← dátum + čas zverejnenia (upraviť ak treba)
+    'published_at' => '2026-10-02 22:24:46', // pôvodný dátum, text rozšírený 2026-12-29
     'is_top'       => 0,                     // ← 1 ak má byť featured
     'excerpt'      => 'Inhibítor SGLT2 ako základ ochrany obličiek bez ohľadu na albuminúriu, semaglutid a finerenón ako ďalšie vrstvy. Podrobný rozbor konsenzu ADA a EASD 2026 vrátane miest, kde autori sami priznávajú medzery v dôkazoch.',
     'content'      => <<<'HTML'
@@ -40,7 +40,7 @@ $articles[] = [
 <li><strong>Úloha metformínu.</strong> Prestáva byť povinným prvým krokom. Prínos inhibítorov SGLT2 a agonistov GLP-1 pre srdce a obličky sa nelíšil podľa toho, či pacient metformín užíval.</li>
 </ul>
 <p>Pri metformíne sú autori opatrní. Údaje pochádzajú z analýz podskupín, ktoré randomizácia nechráni, a preto ich za definitívne nepovažujú [2]. Metformín naďalej účinne a lacno znižuje glykémiu. Nesmie však byť dôvodom, prečo pacient s CKD čaká na liek chrániaci obličky.</p>
-<h2>Odporúčania pre CKD doslova a v súvislostiach</h2>
+<h2>Odporúčania pre CKD v súvislostiach</h2>
 <p>Dokument definuje CKD odhadovanou glomerulovou filtráciou (eGFR) pod 60 ml/min/1,73 m² alebo albuminúriou, pričom nález treba potvrdiť opakovaným vyšetrením [3]. Pre týchto pacientov formuluje nasledujúce odporúčania [2]:</p>
 <div class="table-responsive" role="region" aria-label="Odporúčania konsenzu ADA a EASD 2026 pre chronickú chorobu obličiek" tabindex="0">
 <table>
