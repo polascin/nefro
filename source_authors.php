@@ -25,6 +25,11 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'iga-nefropatia-remisia-proteinuria-radar' => ['Vladimír Tesař'],
+        'semaglutid-flow-albuminuria-sglt2' => ['Karolína Krátká', 'Ivan Rychlík'],
+        'transplantacia-oblicky-mnohopocetny-myelom-remisia' => ['Silvie Rajnochová Bloudíčková'],
+        'renalna-denervacia-spyral-tri-roky' => ['Věra Čertíková Chábová'],
+        'adpkd-disekcia-aneuryzma-aorty-riziko' => ['Jana Reiterová'],
         'krehkost-sebestacnost-dialyza-v-starobe' => ['Božena Jurašková'],
         'cystatin-c-glukokortikoidy-odhad-filtracie' => ['Marta Kalousová'],
         'pgnmid-depozita-igg-kappa-dokaz-klonu' => ['Martin Tesař', 'Martin Havrda', 'Karolína Krátká', 'Renáta Lažanská', 'Michal Sýkora', 'Eva Honsová', 'Ivan Rychlík'],
