@@ -2,8 +2,9 @@
 declare(strict_types=1);
 
 if (PHP_SAPI !== 'cli') {
-    http_response_code(403);
-    exit;
+    require_once __DIR__ . '/auth.php';
+    requireAdmin();
+    requireAdminMutationConfirmation('Vložiť alebo aktualizovať článok');
 }
 require_once __DIR__ . '/db_config.php';
 require_once __DIR__ . '/article_publisher.php';
