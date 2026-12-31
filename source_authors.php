@@ -29,6 +29,7 @@ function getSourceArticleAuthors(): array {
         'cystatin-c-glukokortikoidy-odhad-filtracie' => ['Marta Kalousová'],
         'pgnmid-depozita-igg-kappa-dokaz-klonu' => ['Martin Tesař', 'Martin Havrda', 'Karolína Krátká', 'Renáta Lažanská', 'Michal Sýkora', 'Eva Honsová', 'Ivan Rychlík'],
         'akutna-hemodialyza-tazka-hyponatriemia' => ['Jakub Štěpán'],
+        'dysfunkcia-fistuly-klinicke-monitorovanie' => ['Shuang-Shuang Fu', 'Yao-Hua Luo', 'Xi Fang'],
         'zacatie-dialyzy-v-tehotenstve-mocovina' => ['Ricardo Silvariño', 'Maria Pia Figueroa', 'Lucia Diz', 'Valentina Zubiaurre', 'Paula Parnizari', 'Paula Oholeguy', 'Cecilia Baccino', 'Sofía San Román', 'Oscar Noboa'],
         'odstranovanie-fosfatov-pri-dialyze' => ['Andrew Davenport'],
         'zamestnanost-pri-dialyze' => ['Erwin I. Campos', 'B. Patricia Mosqueda', 'Josefina Méndez', 'Gina Toribio Castillo', 'Sergio Hernández-Ordóñez', 'Yamile Anaya-Jiménez', 'Elianny S. Polanco', 'Zulma Lara', 'Marcia Abreu', 'Juancarlos Durán P.', 'Miguel Angel Cuevas-Budhart', 'J. Emilio Sánchez-Álvarez', 'Alfonso Ramos-Sánchez'],
