@@ -25,6 +25,22 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'trojkombinacia-diabeticka-choroba-obliciek-albuminuria' => ['Chinese Association of Pathophysiology, Society of Nephrology'],
+        'kfre-kreatinin-cystatin-c-riziko-zlyhania-obliciek' => ['Malou Magnani', 'Merel van Diepen', 'Carolien C H M Maas', 'Antoine Créon', 'Aurora Caldinelli', 'Heather Walker', 'William A Russel', 'Friedo W Dekker', 'Juan-Jesus Carrero', 'Edouard L Fu'],
+        'albuminuria-pred-prepustenim-z-nemocnice' => ['Elnatan Segal', 'Yael Levy', 'Mohamed Ghosheh', 'Tova Lellouche', 'Iddo Z Ben-Dov', 'Talya Wolak'],
+        'finerenon-spironolakton-zachovana-ejekcna-frakcia-diabetes' => ['Ibrahim Kamel', 'Mohamed Doma', 'Ahmed Mahmoud', 'Adham Ramadan', 'Angus Cuthbert', 'Sadaf Esteghamati', 'Ann Pittier', 'Harold Dietzius'],
+        'hyperkaliemia-pri-hemodialyze-kontrola-kvality' => ['Chinese Nephrologist Association', 'Nephrology Committee of Chinese Association of Integrative Medicine', 'Working Group on Quality Management and Control Guideline for Hyperkalemia in Patients Undergoing Hemodialysis'],
+        'peritonealna-dialyza-obezita-inkretiny-zlozenie-tela' => ['Marta Di Giovanni', 'Andrew Davenport'],
+        'presnost-senzorov-glukozy-pocas-hemodialyzy' => ['Elena Gamarra', 'Davide Salera', 'Mariangela Ventresca', 'Martina Bassi', 'Alessandro Torgani', 'Marie-Eve Brodeur', 'Silvia Manuela Teixeira Martins', 'Eleonora Mecatti', 'Silvia Forapianti', 'Davide Giunzioni', 'Pierpaolo Trimboli', 'Antonio Bellasi'],
+        'peritonealna-dialyza-nove-roztoky-monitorovanie' => ['Tiantian Ma', 'Huiping Zhao', 'Wen Tang', 'Shuang Gao', 'Yumeng Qiao', 'Jie Dong'],
+        'brachiocefalicka-fistula-dozrievanie-priechodnost' => ['Maria Carvalho-Ferreira', 'João Rocha-Neves', 'Lara Dias', 'Adelino Leite-Moreira', 'José Oliveira-Pinto'],
+        'radiocefalicka-fistula-predikcia-dozretia' => ['Pin-Chao Feng', 'Pin-Han Chiu', 'Shang-Yu Tsai', 'Yu-Chieh Lu', 'Sheng-Yueh Yu', 'Chi-Hsiao Yeh', 'Ying-Sheng Li'],
+        'auskultacia-cievneho-pristupu-po-angioplastike' => ['Yongsang Kim', 'Su Ho Kim', 'Byeong Uk Jeon', 'Jung Suk Oh'],
+        'biopsia-darcovskej-oblicky-pred-implantaciou' => ['Hay Me Me', 'Carrie Jadlowiec', 'Bassam G Abu Jawdeh', 'Pooja Budhiraja', 'Hasan Khamash', 'Amit Mathur', 'Kunam S Reddy', 'Duke Butterfield', 'Maxwell Smith', 'Raymond Heilman'],
+        'imlifidaza-navrat-protilatok-vcasna-rejekcia' => ['D Kervella', 'F Casanova-Ferrer', 'L Donadeu', 'N Kamar', 'L Couzi', 'M Crespo', 'F Diekmann', 'A Torija', 'A Martínez-Lacalle', 'C Carrera', 'E Crespo', 'M Meneghini', 'I B Torres', 'J Sellares', 'M Perelló', 'J I Zamora', 'N Congy-Jolivet', 'E Wojciechowski', 'M Juvé', 'C Font-Miñarro', 'J Rovira', 'C Arana', 'M J Perez-Saez', 'D Redondo-Pachon', 'J L Caro', 'E Palou', 'F Moreso', 'O Bestard'],
+        'eurotransplant-zhoda-hla-cakanie-na-oblicku' => ['Hans C de Ferrante', 'Geert W Haasnoot', 'Sebastiaan Heidt', 'Marissa van der Linden-van Oevelen', 'Bart M L Smeulders', 'Ineke Tieken', 'Rocio Laguna Goya'],
+        'new-york-register-darcov-odbery-obliciek' => ['Zachary I Joseph', 'Miko E Yu', 'Sumit Mohan'],
+        'esot-imunosupresia-po-transplantacii-oblicky' => ['David Cucchiari', 'Louise Benning', 'Stefan Philip Berger', 'Klemens Budde', 'Caroline Dudreuilh', 'Andreas Kousios', 'Luuk Hilbrands', 'Rainer Oberbauer', 'Fernanda Ortiz', 'Julio Pascual', 'Elvana Rista', 'Olivier Thaunat', 'Rachel Thomas', 'Claire Tinel', 'Maarten Naesens'],
         'oxiris-septicky-sok-aki-studia-pure' => ['Ahmed Mady', 'Waleed Tharwat Aletreby', 'Khaled Sewify', 'Fahad Ali Faqihi', 'Rayan AlShayaa', 'Khaddash N. Issa', 'Saleh Almahwi', 'Jennifer Q. Gano', 'Adel Ali Alkenani', 'Ahmed Shaaban', 'Mohammad Al Odat', 'Abdullah Alquaydheb', 'Abdulrahman Alanazi', 'Basel Almuabbadi', 'Muhammad Asim Rana', 'Basheer Abdelrahman', 'Huda Mhawish', 'Amr El-Husseini', 'Marcus Ewert Broman'],
         'iga-nefropatia-remisia-proteinuria-radar' => ['Vladimír Tesař'],
         'semaglutid-flow-albuminuria-sglt2' => ['Karolína Krátká', 'Ivan Rychlík'],
