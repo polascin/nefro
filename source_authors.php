@@ -25,6 +25,7 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'oxiris-septicky-sok-aki-studia-pure' => ['Ahmed Mady', 'Waleed Tharwat Aletreby', 'Khaled Sewify', 'Fahad Ali Faqihi', 'Rayan AlShayaa', 'Khaddash N. Issa', 'Saleh Almahwi', 'Jennifer Q. Gano', 'Adel Ali Alkenani', 'Ahmed Shaaban', 'Mohammad Al Odat', 'Abdullah Alquaydheb', 'Abdulrahman Alanazi', 'Basel Almuabbadi', 'Muhammad Asim Rana', 'Basheer Abdelrahman', 'Huda Mhawish', 'Amr El-Husseini', 'Marcus Ewert Broman'],
         'iga-nefropatia-remisia-proteinuria-radar' => ['Vladimír Tesař'],
         'semaglutid-flow-albuminuria-sglt2' => ['Karolína Krátká', 'Ivan Rychlík'],
         'transplantacia-oblicky-mnohopocetny-myelom-remisia' => ['Silvie Rajnochová Bloudíčková'],
