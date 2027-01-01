@@ -28,6 +28,7 @@ $rows = [
     [51, 'liecba-obezity-hmotnost-a-oblickove-vysledky', '2026-12-05 11:00:00', 1],
     [52, 'hyperkaliemia-od-odberu-po-patiromer', '2026-12-05 11:00:00', 1],
     [53, 'kreatin-kreatinin-a-merana-filtracia', '2026-12-05 11:00:00', 1],
+    [54, 'ako-overit-zdravotne-rady-umelej-inteligencie', '2026-12-05 11:00:00', 1],
 ];
 foreach ($rows as [$id, $slug, $publishedAt, $isPublished]) {
     $insert->execute([$id, 'Title ' . $id, $slug, 'Public excerpt', $publishedAt, $isPublished]);

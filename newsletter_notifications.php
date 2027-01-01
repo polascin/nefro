@@ -1122,7 +1122,8 @@ if (!function_exists('getWeeklyDigestArticles')) {
                   'sympatikus-a-kognicia-pri-ckd',
                   'liecba-obezity-hmotnost-a-oblickove-vysledky',
                   'hyperkaliemia-od-odberu-po-patiromer',
-                  'kreatin-kreatinin-a-merana-filtracia'
+                  'kreatin-kreatinin-a-merana-filtracia',
+                  'ako-overit-zdravotne-rady-umelej-inteligencie'
               )
             ORDER BY published_at DESC, id DESC");
         $stmt->execute(['since' => $since, 'until' => $until]);
