@@ -89,6 +89,11 @@ foreach (['add_TEMPLATE_article.php', 'add_TEMPLATE_popular_article.php'] as $te
         str_contains((string) file_get_contents($path), 'upsertArticles('),
         $template . ' musí publikovať cez zdieľaný helper upsertArticles().',
     );
+    $source = (string) file_get_contents($path);
+    publicationConsistencyTest(
+        str_contains($source, "'suppress_newsletter' => \$suppressNewsletter") && str_contains($source, 'exit(1);'),
+        $template . ' musí podporovať zákaz rozosielania a ukončiť sa pri chybe.',
+    );
 }
 
 echo "Publication consistency: $checks PASS\n";

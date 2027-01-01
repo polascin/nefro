@@ -314,7 +314,7 @@ if (!function_exists('enqueueArticleNewsletterEmails')) {
             return 0;
         }
 
-        $articleStmt = $pdo->prepare("SELECT id, category FROM articles WHERE id = :id AND is_published = 1 LIMIT 1");
+        $articleStmt = $pdo->prepare("SELECT id, category FROM articles WHERE id = :id AND is_published = 1 AND suppress_newsletter = 0 LIMIT 1");
         $articleStmt->execute(['id' => $articleId]);
         $article = $articleStmt->fetch();
         if (!$article || in_array((string) ($article['category'] ?? ''), ['cheatsheet', 'tool'], true)) {
@@ -428,7 +428,7 @@ if (!function_exists('enqueueArticleNewsletterEmailsNow')) {
             return ['updated' => 0, 'inserted' => 0, 'total' => 0];
         }
 
-        $articleStmt = $pdo->prepare("SELECT id, is_published FROM articles WHERE id = :id LIMIT 1");
+        $articleStmt = $pdo->prepare("SELECT id, is_published FROM articles WHERE id = :id AND suppress_newsletter = 0 LIMIT 1");
         $articleStmt->execute(['id' => $articleId]);
         $article = $articleStmt->fetch();
         if (!$article || (int) ($article['is_published'] ?? 0) !== 1) {
@@ -737,7 +737,7 @@ if (!function_exists('processNlSubQueue')) {
             $stats['selected'] = count($ids);
 
             $itemStmt = $pdo->prepare("SELECT q.id, q.article_id, q.subscriber_id, q.email, q.attempts,
-                a.title, a.slug, a.excerpt, a.is_published,
+                a.title, a.slug, a.excerpt, a.is_published, a.suppress_newsletter,
                 s.verified_at, s.unsubscribed_at
             FROM nl_sub_queue q
             LEFT JOIN articles a ON a.id = q.article_id
@@ -766,6 +766,8 @@ if (!function_exists('processNlSubQueue')) {
             $cancelReason = null;
             if (empty($item['title']) || (int) ($item['is_published'] ?? 0) !== 1) {
                 $cancelReason = 'Článok nie je publikovaný alebo už neexistuje.';
+            } elseif (!empty($item['suppress_newsletter'])) {
+                $cancelReason = 'Článok je vylúčený z rozosielania.';
             } elseif ($item['verified_at'] === null) {
                 $cancelReason = 'E-mail odberateľa nie je overený.';
             } elseif ($item['unsubscribed_at'] !== null) {
@@ -891,7 +893,7 @@ if (!function_exists('processArticleNewsletterQueue')) {
             // Príprava dopytov mimo cyklu pre maximalizáciu výkonu
             $itemStmt = $pdo->prepare("SELECT
                 q.id, q.article_id, q.user_id, q.email, q.attempts,
-                a.title, a.slug, a.excerpt, a.is_published,
+                a.title, a.slug, a.excerpt, a.is_published, a.suppress_newsletter,
                 u.username, u.title_before, u.first_name, u.middle_name,
                 u.last_name, u.title_after, u.email AS user_email,
                 u.newsletter_consent, u.is_active, u.email_verified_at
@@ -946,6 +948,8 @@ if (!function_exists('processArticleNewsletterQueue')) {
             $cancelReason = null;
             if (empty($item['title']) || (int) ($item['is_published'] ?? 0) !== 1) {
                 $cancelReason = 'Článok nie je publikovaný alebo už neexistuje.';
+            } elseif (!empty($item['suppress_newsletter'])) {
+                $cancelReason = 'Článok je vylúčený z rozosielania.';
             } elseif ((int) ($item['newsletter_consent'] ?? 0) !== 1) {
                 $cancelReason = 'Používateľ odvolal súhlas s novinkami.';
             } elseif ((int) ($item['is_active'] ?? 0) !== 1) {
@@ -1111,11 +1115,12 @@ if (!function_exists('getWeeklyDigestArticles')) {
      */
     function getWeeklyDigestArticles(PDO $pdo, string $since, string $until): array
     {
-        // Weekly digest and instant publication alerts are independent.
-        // Daily publishing can suppress instant alerts without hiding public articles here.
+        // Instant alerts alone do not control the digest. Keep historical exclusions
+        // for installations restored from backups predating suppress_newsletter.
         $stmt = $pdo->prepare("SELECT id, title, slug, excerpt, published_at
             FROM articles
             WHERE is_published = 1
+              AND suppress_newsletter = 0
               AND published_at > :since
               AND published_at <= :until
               AND slug NOT IN (
@@ -1129,6 +1134,38 @@ if (!function_exists('getWeeklyDigestArticles')) {
             ORDER BY published_at DESC, id DESC");
         $stmt->execute(['since' => $since, 'until' => $until]);
         return $stmt->fetchAll();
+    }
+}
+
+/**
+ * Check the actual selection and rendered links even for older articles, without
+ * sending mail, advancing the digest cursor or creating a digest run.
+ */
+function verifyArticleNewsletterSuppression(PDO $pdo, string $slug): void
+{
+    $stmt = $pdo->prepare("SELECT a.id, a.published_at, a.suppress_newsletter,
+        (SELECT COUNT(*) FROM article_newsletter_queue WHERE article_id = a.id) AS user_count,
+        (SELECT COUNT(*) FROM nl_sub_queue WHERE article_id = a.id) AS subscriber_count
+        FROM articles a WHERE a.slug = :slug");
+    $stmt->execute(['slug' => $slug]);
+    $article = $stmt->fetch(PDO::FETCH_ASSOC);
+    if (!$article || (int) $article['suppress_newsletter'] !== 1 || empty($article['published_at'])) {
+        throw new RuntimeException("Chýba článok, dátum alebo zákaz rozosielania pre $slug.");
+    }
+    if ((int) $article['user_count'] !== 0 || (int) $article['subscriber_count'] !== 0) {
+        throw new RuntimeException("Vo fronte avíz existuje záznam pre $slug.");
+    }
+
+    $published = new DateTimeImmutable($article['published_at']);
+    $rows = getWeeklyDigestArticles(
+        $pdo,
+        $published->modify('-1 day')->format('Y-m-d H:i:s'),
+        $published->modify('+6 days')->format('Y-m-d H:i:s'),
+    );
+    $link = '/article.php?slug=' . urlencode($slug) . '"';
+    if (in_array((int) $article['id'], array_map('intval', array_column($rows, 'id')), true)
+        || str_contains(buildWeeklyDigestArticlesHtml($rows), $link)) {
+        throw new RuntimeException("Týždenný prehľad obsahuje článok $slug.");
     }
 }
 

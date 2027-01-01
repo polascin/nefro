@@ -22,6 +22,7 @@ require_once __DIR__ . '/pdf_generator.php';
  *                          content, excerpt, published_at, is_top, is_published?).
  * @param string $category  Hodnota stĺpca category ('odborne', 'popularne', 'cheatsheet').
  * @param array  $options   'enqueue_newsletter' => bool (predvol true),
+ *                          'suppress_newsletter' => true zakáže avíza aj týždenný prehľad,
  *                          'regenerate_pdf'     => bool (predvol true),
  *                          'is_published'       => bool|null (predvol null),
  *                          'log_prefix'         => string (predvol 'article_publisher').
@@ -34,7 +35,7 @@ require_once __DIR__ . '/pdf_generator.php';
  *   true/false     — stav sa výslovne nastaví, teda skript zverejní alebo
  *          odpublikuje článok.
  *
- * @return array{inserted:int, updated:int, skipped:int, queued:int, errors:array<string>}
+ * @return array{inserted:int, updated:int, skipped:int, queued:int, errors:array<string>, verified_suppressed:list<string>}
  * @param list<array<string, mixed>> $articles
  * @param array<string, mixed> $options
  */
@@ -44,7 +45,8 @@ function upsertArticles(
     string $category,
     array $options = [],
 ): array {
-    $enqueueNewsletter = (bool) ($options['enqueue_newsletter'] ?? true);
+    $suppressNewsletter = (bool) ($options['suppress_newsletter'] ?? false);
+    $enqueueNewsletter = !$suppressNewsletter && (bool) ($options['enqueue_newsletter'] ?? true);
     $regeneratePdf = (bool) ($options['regenerate_pdf'] ?? true);
     $logPrefix = (string) ($options['log_prefix'] ?? 'article_publisher');
     // null = stav zverejnenia sa pri aktualizácii nemení.
@@ -57,12 +59,13 @@ function upsertArticles(
     $skipped = 0;
     $queued = 0;
     $errors = [];
+    $verifiedSuppressed = [];
 
     $stmt = $pdo->prepare(
         "INSERT INTO articles
-         (title, slug, author, content, excerpt, category, published_at, is_top, is_published)
+         (title, slug, author, content, excerpt, category, published_at, is_top, is_published, suppress_newsletter)
          VALUES
-         (:title, :slug, :author, :content, :excerpt, :category, :published_at, :is_top, :is_published)
+         (:title, :slug, :author, :content, :excerpt, :category, :published_at, :is_top, :is_published, :suppress_newsletter)
          ON DUPLICATE KEY UPDATE
             title = VALUES(title),
             author = VALUES(author),
@@ -70,6 +73,7 @@ function upsertArticles(
             excerpt = VALUES(excerpt),
             category = VALUES(category),
             is_top = VALUES(is_top),
+            suppress_newsletter = GREATEST(suppress_newsletter, VALUES(suppress_newsletter)),
             is_published = IF(:is_published_set = 0, is_published, VALUES(is_published))"
     );
 
@@ -101,6 +105,7 @@ function upsertArticles(
                 'published_at' => (string) ($a['published_at'] ?? date('Y-m-d H:i:s')),
                 'is_top' => (int) ($a['is_top'] ?? 0),
                 'is_published' => $isPublishedValue,
+                'suppress_newsletter' => (int) $suppressNewsletter,
                 // Dôležité: `execute($params)` prepíše hodnotu každého
                 // placeholdera, ktorý v poli chýba (bindValue sa nezachová).
                 // Preto sa parameter posiela priamo v poli.
@@ -109,6 +114,11 @@ function upsertArticles(
 
             // rowCount(): 1 = nový INSERT, 2 = UPDATE existujúceho článku, 0 = bez zmeny.
             $rc = $stmt->rowCount();
+            // Verify on the publishing database, including an unchanged second run.
+            if ($suppressNewsletter) {
+                verifyArticleNewsletterSuppression($pdo, $slug);
+                $verifiedSuppressed[] = $slug;
+            }
             if ($rc === 0) {
                 $skipped++;
                 continue;
@@ -156,5 +166,6 @@ function upsertArticles(
         'skipped' => $skipped,
         'queued' => $queued,
         'errors' => $errors,
+        'verified_suppressed' => $verifiedSuppressed,
     ];
 }

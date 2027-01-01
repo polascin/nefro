@@ -64,6 +64,16 @@ testu zálohovania na Windows ukázala až pri commite hotových článkov.
 - Súhrnné číslo z metaanalýzy uvádzaj v perexe aj v príspevku s tým menovateľom,
   z ktorého pochádza (napr. „v dvoch štúdiách“), nie s počtom všetkých štúdií.
 
+### Bez avíz a newslettera
+
+Pri pokyne „bez avíz a newslettera“ alebo rovnocennom pokyne nastav v odbornej aj pacientskej šablóne `$suppressNewsletter = true;` a ponechaj `'enqueue_newsletter' => false`. V skripte bez tejto premennej odovzdaj funkcii `upsertArticles()` vo voľbách `'suppress_newsletter' => true`. Po opakovanom spustení v produkcii vždy over všetky dotknuté články príkazom `bash tools/verify_article_newsletter.sh SLUG [ĎALŠÍ_SLUG ...]`. Namiesto zástupných názvov uveď skutočné slugy oddelené medzerami. Bez úspešnej kontroly na WebSupporte neoznač úlohu za dokončenú. Samotné „bez avíz“ nemení zaradenie do týždenného prehľadu.
+
+Voľba platí pre celú dávku. Pri rôznych pokynoch rozdeľ články do samostatných volaní. Zákaz sa uloží súčasne s článkom do `articles.suppress_newsletter` a zostane zachovaný aj po bežnej úprave. Nové slugy nepridávaj do zoznamu historických výnimiek. Bez výslovného pokynu zákaz neruš.
+
+Pri každom spustení so zákazom vrátane opakovaného behu bez zmien sa automaticky kontrolujú obidva fronty avíz, výber do prehľadu aj jeho HTML za sedemdňové obdobie zahŕňajúce dátum publikácie. Záverečná kontrola cez SSH vyžaduje aj verejný stav článku. Pre každý slug over ID, kategóriu, `suppress_newsletter=1`, `user_queue=0`, `subscriber_queue=0`, `digest=false` a `digest_html=false`. Pri chybe skontroluj príčinu a overenie zopakuj. Nevymazávaj staré záznamy vo frontoch a nespúšťaj rozosielanie ani zápis do histórie prehľadov.
+
+Pri prvom nasadení na staršiu databázu doplň pred nahratím kódu stĺpec podľa `setup_db.php` príkazom `ALTER TABLE articles ADD COLUMN IF NOT EXISTS suppress_newsletter TINYINT(1) NOT NULL DEFAULT 0`. Pri ďalších článkoch už zmena schémy nie je potrebná.
+
 ### A) Pridať nový článok
 
 1. **Vyber šablónu podľa kategórie** a skopíruj na `add_<slug>_article.php`:
@@ -101,13 +111,12 @@ testu zálohovania na Windows ukázala až pri commite hotových článkov.
    `git add add_<slug>_article.php img/… && git commit -m "content(<sekcia>): <titul>"`
 8. **Spusti na serveri** cez SSH (vloží do DB + podľa skriptu prípadne PDF):
    ```bash
-   ssh -i "$HOME/.ssh/nefro_deploy" -p 26650 uid58858@shell.r1.websupport.sk \
-       "php /data/8/6/868f981d-e598-4e71-b7f5-246f2e180cef/polascin.net/sub/nefro/add_<slug>_article.php"
+   ssh websupport "cd polascin.net/sub/nefro && php add_<slug>_article.php"
    ```
    V šablóne je `'enqueue_newsletter' => false`. Avíza sa **neposielajú**, pokiaľ
    používateľ v tej istej úlohe výslovne nepožiada o zaradenie. Očakávaný výstup
    pri prvom vložení bez avíz: `1 vložených, 0 aktualizovaných` a
-   `Zaradených do fronty avíz: 0`.
+   `Zaradených do fronty avíz: 0`. Zopakuj migráciu. Pri nezmenenom článku očakávaj preskočenie bez nového vloženia. Pri zákaze rozosielania dokonči aj kontrolu podľa časti „Bez avíz a newslettera“.
 9. **Sync PDF do gitu:** `sh sync_article_pdfs.sh` (stiahne PDF zo servera + commitne).
 10. **Over live:** `curl -s "https://nefro.polascin.net/article.php?slug=<slug>"` —
    ⚠️ **nepoužívaj skrátené `-A "Mozilla/5.0"`** — WAF hostingu tento reťazec vyhodnotí

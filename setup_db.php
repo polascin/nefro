@@ -650,6 +650,7 @@ try {
         published_at DATETIME NOT NULL,
         is_top TINYINT(1) NOT NULL DEFAULT 0,
         is_published TINYINT(1) NOT NULL DEFAULT 1,
+        suppress_newsletter TINYINT(1) NOT NULL DEFAULT 0,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         UNIQUE KEY uq_articles_slug (slug),
@@ -904,6 +905,10 @@ try {
     if ($insColLen > 0 && $insColLen < 10) {
         $pdo->exec("ALTER TABLE calculator_results MODIFY COLUMN patient_insurance_code VARCHAR(10) NULL");
         $cliOut("Migrácia: patient_insurance_code rozšírená na VARCHAR(10).\n");
+    }
+
+    if (!columnExists($pdo, 'articles', 'suppress_newsletter')) {
+        $pdo->exec("ALTER TABLE articles ADD COLUMN suppress_newsletter TINYINT(1) NOT NULL DEFAULT 0");
     }
 
     // ── Migrácia: sort_order stĺpec ──────────────────────────────────

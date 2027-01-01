@@ -93,12 +93,12 @@ HTML,
 
 // ── Vkladanie do databázy ──────────────────────────────────────────────────────
 
-// POZOR: každý vložený článok zaradí samostatné avízo pre KAŽDÉHO odberateľa.
-// Pri dávke N článkov to znamená N × počet odberateľov e-mailov naraz
-// (2026-09-09: 12 článkov = 144 e-mailov). Preto je predvolená hodnota `false`.
-// Na `true` prepni vedome — pri jednom článku, ktorý má ísť do newslettera.
+// Pri pokyne „bez avíz a newslettera“ nastav na true pre celú túto dávku.
+// Samotné vypnutie avíz ponechá článok v týždennom prehľade.
+$suppressNewsletter = false;
 $result = upsertArticles($pdo, $articles, 'popularne', [
     'enqueue_newsletter' => false,
+    'suppress_newsletter' => $suppressNewsletter,
     'regenerate_pdf' => true,
     'log_prefix' => 'add_TEMPLATE_popular_article',
 ]);
@@ -124,6 +124,10 @@ if (php_sapi_name() === 'cli') {
         foreach ($errors as $err) {
             echo "  - $err\n";
         }
+        exit(1);
+    }
+    foreach ($result['verified_suppressed'] as $verifiedSlug) {
+        echo "$verifiedSlug: 0 avíz v oboch frontoch, bez odkazu vo výbere aj v HTML týždenného prehľadu.\n";
     }
     echo "──────────────────────────────────────────────────────\n\n";
 } else {

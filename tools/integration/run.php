@@ -272,4 +272,27 @@ integrationCheck(!checkFormRateLimit($pdo, 'integration_limit', '192.0.2.10', 1,
 $pdo->exec("UPDATE form_rate_limit SET blocked_until=NULL, first_attempt=DATE_SUB(NOW(), INTERVAL 61 SECOND) WHERE action='integration_limit'");
 integrationCheck(checkFormRateLimit($pdo, 'integration_limit', '192.0.2.10', 1, 60), 'expired rate window resets using database clock');
 integrationCheck(integrationHttp('/tools/integration/app.ini')['status'] === 403, 'test configuration not exposed by HTTP');
+require_once __DIR__ . '/../../article_publisher.php';
+$pdo->beginTransaction();
+try {
+    foreach (['odborne', 'popularne'] as $category) {
+        $slug = 'integration-quiet-' . $category;
+        $fixture = [['slug' => $slug, 'title' => 'Silent article', 'content' => 'Test', 'excerpt' => 'Test']];
+        $options = ['suppress_newsletter' => true, 'regenerate_pdf' => false];
+        foreach (['inserted', 'skipped'] as $expected) {
+            $res = upsertArticles($pdo, $fixture, $category, $options);
+            integrationCheck($res[$expected] === 1 && !$res['errors'] && $res['queued'] === 0
+                && $res['verified_suppressed'] === [$slug], "$category silent $expected");
+        }
+        $fixture[0]['title'] = 'Updated article';
+        $res = upsertArticles($pdo, $fixture, $category, ['regenerate_pdf' => false]);
+        integrationCheck($res['updated'] === 1 && !$res['errors'], "$category silent flag survives ordinary edit");
+        verifyArticleNewsletterSuppression($pdo, $slug);
+        $id = (int) $pdo->query("SELECT id FROM articles WHERE slug = " . $pdo->quote($slug))->fetchColumn();
+        integrationCheck($id > 0 && enqueueArticleNewsletterEmails($pdo, $id) === 0
+            && enqueueArticleNewsletterEmailsNow($pdo, $id)['total'] === 0, "$category explicit suppression blocks queue entry");
+    }
+} finally {
+    $pdo->rollBack();
+}
 echo "Integration: $checks checks PASS\n";

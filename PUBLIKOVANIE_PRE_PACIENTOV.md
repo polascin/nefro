@@ -20,6 +20,8 @@ pacientov a verejnosť, často s obrázkami.
 
 ---
 
+Pri pokyne „bez avíz a newslettera“ alebo rovnocennom pokyne nastav v odbornej aj pacientskej šablóne `$suppressNewsletter = true;` a ponechaj `'enqueue_newsletter' => false`. V skripte bez tejto premennej odovzdaj funkcii `upsertArticles()` vo voľbách `'suppress_newsletter' => true`. Po opakovanom spustení v produkcii vždy over všetky dotknuté články príkazom `bash tools/verify_article_newsletter.sh SLUG [ĎALŠÍ_SLUG ...]`. Namiesto zástupných názvov uveď skutočné slugy oddelené medzerami. Bez úspešnej kontroly na WebSupporte neoznač úlohu za dokončenú. Samotné „bez avíz“ nemení zaradenie do týždenného prehľadu. Podrobnosti sú v [spoločnom postupe](PUBLIKOVANIE_CLANKOV.md#bez-avíz-a-newslettera).
+
 ## Krok 1 — Vytvor súbor článku
 
 Skopíruj šablónu a premenuj ju podľa slugu článku:
@@ -100,16 +102,14 @@ Po commite sa zmenené súbory **automaticky nahrajú na produkciu** cez SFTP
 Vloženie článku do databázy spustíš cez SSH:
 
 ```bash
-ssh -i "$HOME/.ssh/nefro_deploy" -p 26650 \
-    uid58858@shell.r1.websupport.sk \
-    "php /data/8/6/868f981d-e598-4e71-b7f5-246f2e180cef/polascin.net/sub/nefro/add_co-su-oblicky_article.php"
+ssh websupport "cd polascin.net/sub/nefro && php add_co-su-oblicky_article.php"
 ```
 
 Výpis ukáže, koľko článkov sa vložilo / aktualizovalo a koľko e-mailových avíz
 sa zaradilo do fronty pre odberateľov newslettera.
 
 > Skript je **idempotentný UPSERT** (`INSERT … ON DUPLICATE KEY UPDATE`). Prvé
-> spustenie článok **vloží** (avízo + PDF); ak ho po úprave obsahu spustíš znova,
+> spustenie článok **vloží** a vytvorí PDF bez automatického avíza. Ak ho po úprave obsahu spustíš znova,
 > článok sa **prepíše** (regenerácia obsahu aj PDF) a newsletter sa už neposiela.
 > Po úprave nezabudni `sh sync_article_pdfs.sh` (zosúladí PDF v gite). Alternatíva
 > bez skriptu: **Administrácia → Správa článkov**. Detailný recept pre AI agentov:
