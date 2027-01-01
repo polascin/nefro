@@ -25,6 +25,9 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
  */
 function getSourceArticleAuthors(): array {
     return [
+        'ertugliflozin-perfuzia-okyslicenie-obliciek-rockies' => ['Benthe Ariëns', 'Anne C. Hesp', 'Lars I.P. Snel', 'Anneloes de Boer', 'Weena J. Chen', 'Abraham H. Hulst', 'Jeroen Hermanides', 'Merle M. Krebber', 'Daan J. Touw', 'Anand Srivastava', 'Aart J. Nederveen', 'Pierre J. Saulnier', 'Katie L. Tommerdahl', 'Petter Bjornstad', 'Gozewijn D. Laverman', 'Oliver J. Gurney-Champion', 'Daniël H. van Raalte'],
+        'rituximab-takrolimus-primarna-membranova-nefropatia' => ['Mingwei Jiang', 'Rui Lu', 'Lei Wei', 'Meilan Zhou', 'Yan Yu', 'Lijuan Zhao', 'Yichen Liu', 'Jin Zhao', 'Shiren Sun'],
+        'arteriovenozna-fistula-prietok-srdcove-zlyhavanie' => ['Enrico P. Bertolino', 'Pavel Kibrik', 'Haimanot Wasse', 'Tushar J. Vachharajani', 'Lee Kirksey'],
         'trojkombinacia-diabeticka-choroba-obliciek-albuminuria' => ['Chinese Association of Pathophysiology, Society of Nephrology'],
         'kfre-kreatinin-cystatin-c-riziko-zlyhania-obliciek' => ['Malou Magnani', 'Merel van Diepen', 'Carolien C H M Maas', 'Antoine Créon', 'Aurora Caldinelli', 'Heather Walker', 'William A Russel', 'Friedo W Dekker', 'Juan-Jesus Carrero', 'Edouard L Fu'],
         'albuminuria-pred-prepustenim-z-nemocnice' => ['Elnatan Segal', 'Yael Levy', 'Mohamed Ghosheh', 'Tova Lellouche', 'Iddo Z Ben-Dov', 'Talya Wolak'],
