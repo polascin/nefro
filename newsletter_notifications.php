@@ -1123,7 +1123,8 @@ if (!function_exists('getWeeklyDigestArticles')) {
                   'liecba-obezity-hmotnost-a-oblickove-vysledky',
                   'hyperkaliemia-od-odberu-po-patiromer',
                   'kreatin-kreatinin-a-merana-filtracia',
-                  'ako-overit-zdravotne-rady-umelej-inteligencie'
+                  'ako-overit-zdravotne-rady-umelej-inteligencie',
+                  'doveryhodnost-udajov-nefrologia-umela-inteligencia'
               )
             ORDER BY published_at DESC, id DESC");
         $stmt->execute(['since' => $since, 'until' => $until]);

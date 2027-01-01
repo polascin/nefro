@@ -29,6 +29,7 @@ $rows = [
     [52, 'hyperkaliemia-od-odberu-po-patiromer', '2026-12-05 11:00:00', 1],
     [53, 'kreatin-kreatinin-a-merana-filtracia', '2026-12-05 11:00:00', 1],
     [54, 'ako-overit-zdravotne-rady-umelej-inteligencie', '2026-12-05 11:00:00', 1],
+    [55, 'doveryhodnost-udajov-nefrologia-umela-inteligencia', '2026-12-05 11:00:00', 1],
 ];
 foreach ($rows as [$id, $slug, $publishedAt, $isPublished]) {
     $insert->execute([$id, 'Title ' . $id, $slug, 'Public excerpt', $publishedAt, $isPublished]);
@@ -39,7 +40,7 @@ for ($id = 10; $id < 50; ++$id) {
 $expectedIds = array_merge([7, 5, 4], range(49, 10), [3]);
 $articles = getWeeklyDigestArticles($pdo, $start, $end);
 if (array_map('intval', array_column($articles, 'id')) !== $expectedIds) {
-    throw new RuntimeException('Weekly digest must include all public articles in (start, end], independently of type or instant alerts.');
+    throw new RuntimeException('Weekly digest must include all public articles in (start, end] except explicit exclusions, independently of type or instant alerts.');
 }
 $following = getWeeklyDigestArticles($pdo, $end, '2026-12-14 08:00:00');
 if (array_map('intval', array_column($following, 'id')) !== [8]) {
